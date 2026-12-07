@@ -41,7 +41,7 @@ if (list) {
       for (const module of matching.slice(page * pageSize, (page + 1) * pageSize)) {
         const link = document.createElement('a');
         link.className = 'module';
-        link.href = 'https://alexknip-producer.github.io/compute-blackbox/editor.html#library';
+        link.href = 'https://alexknip-volgastimme.github.io/compute-blackbox/editor.html#library';
         link.setAttribute('aria-label', `${module.name}, ${module.category}, open LLFX library`);
         const label = document.createElement('div');
         const name = document.createElement('strong');
