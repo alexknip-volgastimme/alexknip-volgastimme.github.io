@@ -60,7 +60,6 @@ def project_sections():
 
     future = section('LLFX on the desktop', '<p>Can a DAW host the same LLFX modules as the pedal? The investigation covers running several modules in series and splitting the signal between parallel paths.</p>')
     future += section('Time stretching', f'<p>STRECKWERK explores the artifacts of stretching a note during live playing. The existing <a href="{COMPUTE}/tree/main/modules/pedal-effects/streckwerk">LLFX implementation</a> captures a short fragment on the attack and plays it back as a loop or a granular stretch.</p>')
-    future += section('Digital audio degradation', f'<p>ZERFALL investigates the sound of early digital compression and noise reduction. The related <a href="{COMPUTE}/tree/main/modules/pedal-effects/zerfallmaschine">ZERFALLMASCHINE module</a> splits the input into 20 bands and gates each one separately.</p>')
     future += section('Articulated instrumental sound', '<p>STIMMASCHINE already shapes the formants of an external signal. One open question is how a line of text could control that articulation while the musician plays.</p>')
     future += section('Embedded audio', '<p>Another line of research is affordable audio hardware that can correct for the acoustics of the room in which it plays.</p>')
     return {'stimm': stimm, 'compute': compute, 'status': status, 'future': future}

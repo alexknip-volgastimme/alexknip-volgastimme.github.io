@@ -54,9 +54,12 @@ def wordmark(name):
     return '<span class="llfx-wordmark">LLFX</span>' if name == 'LLFX' else name
 
 
+COMPUTE_WARNING = '<div class="development-warning"><strong>COMPUTE is still in active development.</strong><span>Use at your own risk or wait for the final release.</span></div>'
+
+
 def project_row(name, category, description, url):
     return f'''<a class="project-row" href="{url}"><span class="eyebrow">{category}</span>
-<div><h2>{wordmark(name)}</h2><p>{description}</p></div><span class="row-arrow" aria-hidden="true">→</span></a>'''
+<div><h2>{wordmark(name)}</h2><p>{description}</p>{COMPUTE_WARNING if name == "COMPUTE" else ""}</div><span class="row-arrow" aria-hidden="true">→</span></a>'''
 
 
 def home():
@@ -99,7 +102,7 @@ def catalog():
         'STIMMASCHINE': 'External-input formant modulation', 'KENTAUR': 'Overdrive with parallel blend',
         'RITMIK AMP': 'Four-channel preamp', 'CAB IR': 'Impulse-response cabinet convolution',
         'CAB OPEN': 'Algorithmic speaker models', 'NAM': 'Experimental capture playback',
-        'STRECKWERK': 'Attack-triggered loops and granular stretch', 'ZERFALLMASCHINE': '20-band spectral gate',
+        'STRECKWERK': 'Attack-triggered loops and granular stretch',
     }
     rows = []
     for module in data['modules']:
@@ -125,7 +128,7 @@ def build():
     stimm = intro('STIMMVERK', 'VST3 instrument', 'Virtual analog vocal synthesis. Enter a line of text, play its syllables on a keyboard, or hold a chord while the voice speaks.',
                   f'<div class="links"><a href="{MANUAL}">Player’s manual ↗</a><a href="#availability">Availability ↓</a></div>')
     compute = intro('COMPUTE', 'Firmware / M-VAVE Black Box', 'Open-source firmware for the Black Box pedal. Build a low-latency effects chain, save it as a preset and switch scenes with the footswitches.',
-                    f'<div class="links"><a href="{EDITOR}">Sound Editor ↗</a><a href="#development">Compatibility and installation ↓</a></div>')
+                    COMPUTE_WARNING + f'<div class="links"><a href="{EDITOR}">Sound Editor ↗</a><a href="#development">Compatibility and installation ↓</a></div>')
     llfx = intro('LLFX', 'Effects library', 'Each LLFX module adds an effect and its controls to COMPUTE. Install and update effects individually. Micro presets recall a module’s settings, while LLP presets recall a whole rig.',
                  f'<div class="links"><a href="#catalog">Browse the catalog ↓</a><a href="{COMPUTE}/tree/main/sdk/llfx">LLFX SDK ↗</a></div>')
     features = ''.join(f'<article class="module-feature"><div><p class="eyebrow">{kind}</p><h3>{name}</h3></div><div><p>{desc}</p><a href="{COMPUTE}/tree/main/modules/pedal-effects/{folder}">Module source ↗</a></div></article>' for name, kind, desc, folder in MODULES)

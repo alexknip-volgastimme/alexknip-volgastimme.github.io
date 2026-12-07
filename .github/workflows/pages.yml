@@ -21,7 +21,8 @@ jobs:
         run: |
           if curl -fsSL --retry 2 https://raw.githubusercontent.com/alexknip-volgastimme/compute-blackbox/main/web/modules/catalog.json -o /tmp/catalog.json &&
              python3 -c 'import json; m=json.load(open("/tmp/catalog.json"))["modules"]; assert isinstance(m,list) and m and all(all(isinstance(x.get(k),str) and x[k] for k in ("name","category","file")) for x in m)'; then
-            cp /tmp/catalog.json assets/catalog.json
+            # Keep the unreleased module out of the public catalog.
+            python3 -c 'import json; d=json.load(open("/tmp/catalog.json")); d["modules"]=[m for m in d["modules"] if m.get("id") != 1515341389 and m["name"].casefold() != "zerfallmaschine"]; print(json.dumps(d, ensure_ascii=False, indent=2))' > assets/catalog.json
           else
             echo "Using checked-in catalog"
           fi
