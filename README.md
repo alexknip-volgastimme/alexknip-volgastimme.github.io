@@ -5,3 +5,5 @@ A static, dependency-free website for GitHub Pages. Edit page content in `build.
 To publish, configure GitHub Pages to use GitHub Actions as its source and push to `main`.
 
 The STIMMVERK wordmark is adapted from the vector paths in the STIMMVERK editor (GPL-3.0-only). Iosevka Aile is licensed under the SIL Open Font License; see assets/fonts/Iosevka-OFL.txt.
+
+Share Tech Mono is licensed under the SIL Open Font License; see assets/fonts/ShareTechMono-OFL.txt.
