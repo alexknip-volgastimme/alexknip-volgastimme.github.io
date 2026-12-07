@@ -12,3 +12,4 @@
 .hero-copy .hero-support{margin-top:20px}
 
 @font-face{font-family:'Share Tech Mono';src:url('fonts/ShareTechMono-LLFX.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}.llfx-wordmark{font-family:'Share Tech Mono',monospace!important;font-weight:400!important;letter-spacing:.025em!important}
+.project-row .stimm-wordmark img{height:55px}@media(max-width:500px){.project-row .stimm-wordmark img{height:clamp(26px,8.8vw,35px)}}
