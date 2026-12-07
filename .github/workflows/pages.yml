@@ -19,7 +19,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Refresh LLFX metadata
         run: |
-          curl -fsSL https://raw.githubusercontent.com/alexknip-volgastimme/compute-blackbox/main/web/modules/catalog.json -o /tmp/catalog.json && python3 -c 'import json; d=json.load(open("/tmp/catalog.json")); assert isinstance(d["modules"], list) and d["modules"]' && cp /tmp/catalog.json assets/catalog.json || echo 'Using checked-in catalog'
+          if curl -fsSL --retry 2 https://raw.githubusercontent.com/alexknip-volgastimme/compute-blackbox/main/web/modules/catalog.json -o /tmp/catalog.json &&
+             python3 -c 'import json; m=json.load(open("/tmp/catalog.json"))["modules"]; assert isinstance(m,list) and m and all(all(isinstance(x.get(k),str) and x[k] for k in ("name","category","file")) for x in m)'; then
+            cp /tmp/catalog.json assets/catalog.json
+          else
+            echo "Using checked-in catalog"
+          fi
+      - name: Generate static pages
+        run: python3 build.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

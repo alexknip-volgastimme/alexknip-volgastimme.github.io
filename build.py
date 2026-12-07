@@ -1,20 +1,146 @@
-from pathlib import Path
-from html import escape
+"""Generate the static site. Run from any directory with python3 build.py."""
 from hashlib import sha256
+from html import escape
 import json
-root=Path(__file__).parent
-base='https://github.com/alexknip-producer/'
-nav=[('HOME','index.html'),('STIMMVERK','stimmverk.html'),('COMPUTE','compute.html'),('LLFX','llfx.html'),('WORKBENCH','workbench.html'),('FUTURE PROJECTS','future.html')]
-def layout(title,desc,content,active):
- css_version = sha256((root / 'assets/style.css').read_bytes()).hexdigest()[:12]
- links=''.join(f'<a {"aria-current=page" if p==active else ""} href="{p}">{n}</a>' for n,p in nav)
- return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} — VOLGASTIMME</title><meta name="description" content="{escape(desc)}"><meta property="og:type" content="website"><meta property="og:title" content="{escape(title)} — VOLGASTIMME"><meta property="og:description" content="{escape(desc)}"><meta property="og:image" content="assets/og.png"><meta name="theme-color" content="#101214"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="assets/fonts/IosevkaAile-Regular-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/style.css?v={css_version}"></head><body><a class="skip" href="#main">Skip to content</a><header class="header"><a class="brand" href="index.html" aria-label="Volgastimme home">VOLGA<span>STIMME</span><i></i></a><nav aria-label="Main navigation">{links}<a class="support" href="https://web.tribute.tg/e/20G">SUPPORT VOLGASTIMME <span>↗</span></a></nav></header><main id="main">{content}</main><footer><div class="footer-brand">VOLGA<span>STIMME</span><i></i></div><div>INDEPENDENT AUDIO PROJECT<br>INSTRUMENTS · DSP · SOUND</div><div><a href="https://web.tribute.tg/e/20G">Support VOLGASTIMME ↗</a><br><span>Voluntary support for independent development.</span><br><span>© VOLGASTIMME / ALEX KNIP</span></div></footer><script src="assets/site.js" defer></script></body></html>'''
-pages={}
-pages['index.html']=('Independent audio instruments','Independent instruments, audio technology and experimental DSP.', '''<section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="mark"></span> INDEPENDENT AUDIO PROJECT </div><h1>VOLGA<em>STIMME</em></h1><p>An independent laboratory for musical instruments, audio technology and experimental DSP.</p><a class="hero-support" href="https://web.tribute.tg/e/20G" aria-label="Donate — Support VOLGASTIMME"><span>DONATE</span> <span>SUPPORT VOLGASTIMME</span></a><a class="text-link hero-explore" href="#projects">EXPLORE THE PROJECTS <span>↓</span></a></div><div class="hero-art"><img src="assets/volga-grey.jpg" alt="The Volga under an overcast sky"></div></section><section id="projects" class="projects"><a class="project-row" href="stimmverk.html"><span class="project-type">VST3 INSTRUMENT</span><div><h3 class="stimm-wordmark"><img src="assets/stimmverk-wordmark.svg" alt="STIMMVERK"></h3><p>Virtual analog vocal synthesis.</p></div><span class="project-go">VIEW PROJECT ↗</span></a><a class="project-row" href="compute.html"><span class="project-type">FIRMWARE / HARDWARE</span><div><h3 class="compute-wordmark"><img src="assets/compute-wordmark.svg" alt="COMPUTE"></h3><p>Lowest possible latency modular effects platform for the Black Box.</p></div><span class="project-go">VIEW PROJECT ↗</span></a><a class="project-row" href="llfx.html"><span class="project-type">EFFECTS LIBRARY</span><div><h3 class="llfx-wordmark">LLFX</h3><p>Independently installable DSP modules.</p></div><span class="project-go">VIEW CATALOG ↗</span></a><a class="project-row future-row" href="future.html"><span class="project-type">EXPERIMENTS</span><div><h3>FUTURE PROJECTS</h3><p>More work in progress.</p></div><span class="project-go">EXPLORE ↗</span></a></section><section class="image-study"><div class="study-heading"><span class="eyebrow">VOLGASTIMME / VISUAL STUDIES</span></div><div class="study-grid"><figure class="study-graphic"><img src="assets/stiii.png" alt="Four graphic studies of voice and sound"></figure><figure><img src="assets/spectr-extended.png" alt="A sound waveform on a pale background"></figure><figure><img src="assets/volga-evening.jpg" alt="The Volga at dusk"></figure><figure><img src="assets/volga-sunset.jpg" alt="Sunset over the Volga"></figure></div></section><section class="closing"><span class="eyebrow">VOLGASTIMME</span><h2>Independent audio<br>research<span>.</span></h2><a href="https://web.tribute.tg/e/20G">Support VOLGASTIMME ↗</a></section>''')
-pages['stimmverk.html']=('STIMMVERK','A virtual analog vocal synthesizer.','''<section class="page-intro"><div class="eyebrow"><span class="mark"></span> VIRTUAL ANALOG VOCAL SYNTHESIS / INSTRUMENT</div><h1 class="stimm-wordmark"><img src="assets/stimmverk-wordmark.svg" alt="STIMMVERK"></h1><div class="intro-grid"><p class="lead">Virtual analog vocal synthesis.</p><p>Words from a line of text. Melody and rhythm from a keyboard. STIMMVERK is a vocal synthesizer that brings speech and music into the same instrument.</p></div></section><figure class="image-panel stimm-image"><img src="assets/stimmverk-voice.png" alt="STIMMVERK voice panel and lyric editor"></figure><section class="detail-grid"><div><span class="eyebrow">THE INSTRUMENT</span><h2>Five voices.<br>One line of text.</h2></div><div class="body-copy"><p>Each note can carry a syllable, or a single held key can set a whole line in motion in SPEAK mode. Five voice models offer distinct approaches to singing and speech synthesis.</p><p>Shape sustained vowels with Shift, spread entrances with Choir, or use an external signal as the source for articulated sound.</p><div class="facts"><div><span>FORMAT</span>VST3</div><div><span>PLATFORM</span>Windows x64</div><div><span>STATUS</span>1.0 in development</div></div><div class="links"><a href="https://github.com/alexknip-producer/stimmverk-downloads">PUBLIC PROJECT PAGE ↗</a><a href="https://github.com/alexknip-producer/stimmverk-downloads/blob/main/manual/USAGE.en.md">PLAYER’S MANUAL ↗</a></div><p class="note">The first public download will appear on the project page when available.</p></div></section>''')
-pages['compute.html']=('COMPUTE','Modular low-latency firmware for the M-VAVE Black Box.','''<section class="page-intro"><div class="eyebrow"><span class="mark"></span> FIRMWARE / M-VAVE BLACK BOX</div><h1 class="compute-wordmark"><img src="assets/compute-wordmark.svg" alt="COMPUTE"></h1><div class="intro-grid"><p class="lead">Modular firmware<br>for Black Box.</p><p>Independent, open-source firmware for the M-VAVE Black Box. A modular low-latency audio engine, a live performance interface and independently installable effects.</p></div></section><figure class="image-panel compute-image"><img src="assets/compute-hero.webp" alt="Illustration of the COMPUTE interface on a Black Box pedal"></figure><section class="detail-grid"><div><span class="eyebrow">THE PLATFORM</span><h2>Build your own<br>signal path.</h2></div><div class="body-copy"><p>Combine LLFX modules, save presets and performance scenes, and edit on the device or in the browser. The engine runs at 48 kHz, with resources and latency depending on the active effects and configuration.</p><div class="facts"><div><span>ENGINE</span>48 kHz modular DSP</div><div><span>CONTROL</span>Pedal & browser</div><div><span>STATUS</span>Development preview</div></div><div class="links"><a href="https://alexknip-volgastimme.github.io/compute-blackbox/">WEB INSTALLER ↗</a><a href="https://alexknip-volgastimme.github.io/compute-blackbox/editor.html">SOUND EDITOR ↗</a><a href="https://github.com/alexknip-producer/compute-blackbox">DOCUMENTATION & BUILDS ↗</a><a href="llfx.html">EXPLORE LLFX ↗</a></div><div class="notice"><strong>Before installing</strong><p>COMPUTE is a pre-alpha development preview. Hardware compatibility depends on the internal layout; factory V22 and later use a different layout and must not be flashed with these packages. Read the <a href="https://github.com/alexknip-producer/compute-blackbox#hardware-compatibility-and-limitations">compatibility and limitations</a> first.</p></div></div></section><figure class="editor-figure"><img src="assets/compute-editor.png" alt="COMPUTE Sound Editor showing PITSCHMASCHINE parameters"></figure>''')
-pages['llfx.html']=('LLFX','A catalog of independently installable low-latency effects modules.','''<section class="page-intro catalog-intro"><div class="eyebrow"><span class="mark"></span> EFFECTS / MODULE LIBRARY</div><h1 class="llfx-wordmark">LLFX<span>.</span></h1><div class="intro-grid"><p class="lead">Low-latency<br>effects modules.</p><p>LLFX modules bring their own DSP and controls. Install, update and combine compatible effects independently in COMPUTE. Explore the catalog by category.</p></div><div class="links"><a href="https://alexknip-volgastimme.github.io/compute-blackbox/editor.html#library">OPEN LLFX LIBRARY ↗</a><a href="https://github.com/alexknip-producer/compute-blackbox/tree/main/sdk/llfx">LLFX SDK ↗</a></div></section><section class="catalog"><div class="catalog-head"><div><span class="eyebrow">MODULE INDEX</span><h2>Module catalog.</h2></div><p>Catalog data from the COMPUTE project. Available capacity depends on the device and signal chain.</p></div><div id="filters" class="filters" aria-label="Filter modules by category"></div><div class="list-head"><span>MODULE</span><span>CATEGORY</span><span>ORIGIN</span><span></span></div><div id="module-list"></div><noscript><p>Enable JavaScript to filter the catalog, or <a href="https://github.com/alexknip-producer/compute-blackbox/blob/main/web/modules/catalog.json">view the source metadata</a>.</p></noscript><p class="note">Install compatible modules through the <a href="https://alexknip-volgastimme.github.io/compute-blackbox/editor.html#library">COMPUTE library</a>. Individual modules and their origins are listed in the source catalog.</p></section>''')
-pages['future.html']=('Future projects','Future and experimental work from VOLGASTIMME.','''<section class="page-intro future-intro"><div class="eyebrow"><span class="mark"></span> RESEARCH / EXPERIMENTS</div><h1>FUTURE<br>PROJECTS<span>.</span></h1><div class="intro-grid"><p class="lead">Work in progress.</p><p>New work begins with experimentation. Projects will appear here when they are ready to be shared.</p></div><a class="text-link" href="index.html#projects">EXPLORE CURRENT PROJECTS <span>↗</span></a></section>''')
-from editorial import apply
-apply(pages)
-for file,(title,desc,content) in pages.items(): (root/file).write_text(layout(title,desc,content,'workbench.html' if file.startswith('note-') else file),encoding='utf8')
+from pathlib import Path
+from urllib.parse import quote
+
+from editorial import NOTES, MODULES, COMPUTE, MANUAL, SUPPORT, note_links, project_sections
+
+ROOT = Path(__file__).resolve().parent
+SITE = 'https://alexknip-volgastimme.github.io/volgastimme-site/'
+EDITOR = 'https://alexknip-volgastimme.github.io/compute-blackbox/editor.html'
+NAV = [('Home', 'index.html'), ('STIMMVERK', 'stimmverk.html'), ('COMPUTE', 'compute.html'),
+       ('LLFX', 'llfx.html'), ('Workbench', 'workbench.html'), ('Future projects', 'future.html')]
+
+
+def asset(path):
+    digest = sha256((ROOT / path).read_bytes()).hexdigest()[:12]
+    return f'{path}?v={digest}'
+
+
+def layout(filename, title, description, body):
+    links = []
+    for label, url in NAV:
+        current = ' aria-current="page"' if filename == url else ''
+        if filename in NOTES and url == 'workbench.html':
+            current = ' aria-current="location"'
+        links.append(f'<a href="{url}"{current}>{label}</a>')
+    page_title = escape(title if filename == 'index.html' else title + ' — VOLGASTIMME')
+    canonical = SITE + ('' if filename == 'index.html' else filename)
+    return f'''<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{page_title}</title><meta name="description" content="{escape(description)}">
+<link rel="canonical" href="{canonical}"><meta property="og:url" content="{canonical}">
+<meta property="og:type" content="{'article' if filename in NOTES else 'website'}"><meta property="og:title" content="{page_title}">
+<meta property="og:description" content="{escape(description)}"><meta property="og:image" content="{SITE}assets/og.png">
+<meta name="theme-color" content="#101214"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/aile-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{asset('assets/style.css')}"><script src="{asset('assets/site.js')}" defer></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="header"><a class="brand" href="index.html" aria-label="Volgastimme home">VOLGA<span>STIMME</span></a>
+<button class="menu-toggle" hidden aria-controls="primary-nav" aria-expanded="false">Menu</button>
+<nav id="primary-nav" aria-label="Main navigation">{''.join(links)}<a class="support" href="{SUPPORT}">Support VOLGASTIMME ↗</a></nav></header>
+<main id="main" tabindex="-1">{body}</main>
+<footer><div><a class="brand" href="index.html">VOLGA<span>STIMME</span></a><p>© Alex Knip</p></div><div><a href="{SUPPORT}">Support VOLGASTIMME ↗</a><p>Donations support independent development.</p></div></footer>
+</body></html>
+'''
+
+
+def wordmark(name):
+    if name in ('STIMMVERK', 'COMPUTE'):
+        return f'<img class="wordmark {name.lower()}" src="assets/{name.lower()}-wordmark.svg" alt="{name}">'
+    return '<span class="llfx-wordmark">LLFX</span>' if name == 'LLFX' else name
+
+
+def project_row(name, category, description, url):
+    return f'''<a class="project-row" href="{url}"><span class="eyebrow">{category}</span>
+<div><h2>{wordmark(name)}</h2><p>{description}</p></div><span class="row-arrow" aria-hidden="true">→</span></a>'''
+
+
+def home():
+    projects = [
+        ('STIMMVERK', 'VST3 instrument', 'Virtual analog vocal synthesis. Play a line of text one syllable at a time.', 'stimmverk.html'),
+        ('COMPUTE', 'Pedal firmware', 'A modular effects platform for the M-VAVE Black Box, designed to keep input-to-output latency low.', 'compute.html'),
+        ('LLFX', 'Effects library', 'Individual DSP modules for COMPUTE, from amp models to granular pitch effects.', 'llfx.html'),
+        ('Future projects', 'Research', 'Experiments in desktop DSP, time stretching and embedded audio.', 'future.html'),
+    ]
+    gallery = [('voice-study.webp', 'Four graphic studies of voice and sound'), ('spectrum-study.webp', 'Abstract blue-gray signal study'),
+               ('volga-evening.jpg', 'The Volga at dusk'), ('volga-sunset.jpg', 'Sunset over the Volga')]
+    return f'''<section class="hero"><div class="hero-copy"><h1>VOLGA<em>STIMME</em></h1>
+<p>I’m Alex Knip, a musician and live sound engineer based in Saratov, Russia. VOLGASTIMME is my audio laboratory.</p>
+<p>I build vocal synthesizers, effects and firmware for musical instruments.</p>
+<div class="hero-actions"><a class="hero-support" href="{SUPPORT}"><span>Donate</span><span>Support VOLGASTIMME</span></a>
+<a class="text-link" href="#projects">Explore the projects <span aria-hidden="true">↓</span></a></div></div>
+<div class="hero-art"><img src="assets/volga-grey.jpg" alt="The Volga under an overcast sky" width="961" height="1280" fetchpriority="high"></div></section>
+<section class="projects wrap" id="projects" aria-label="Projects">{''.join(project_row(*p) for p in projects)}</section>
+<section class="image-study"><h2 class="eyebrow">Visual studies</h2><div class="study-grid">
+{''.join(f'<img src="assets/{src}" alt="{alt}" loading="lazy" decoding="async">' for src, alt in gallery)}</div></section>
+<section class="wrap selected-notes"><h2>Selected notes</h2>{note_links(['note-vs6.html', 'note-latency.html', 'note-articulation.html'])}
+<a class="text-link" href="workbench.html">All Workbench notes →</a></section>'''
+
+
+def intro(title, label, lead, links=''):
+    return f'''<header class="page-intro wrap"><div class="eyebrow">{label}</div><h1>{wordmark(title)}</h1>
+<p class="intro-text">{lead}</p>{links}</header>'''
+
+
+def figure(src, alt, size, kind):
+    w, h = size
+    return f'''<figure class="image-panel {kind}"><a href="assets/{src}" aria-label="View full-size image: {alt}"><img src="assets/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy"></a></figure>'''
+
+
+def catalog():
+    data = json.loads((ROOT / 'assets/catalog.json').read_text())
+    summaries = {
+        'PITSCHMASCHINE': 'Pitch shifter and 16-step sequencer', 'GLITSCHMASCHINE': 'Stereo stutter and freeze',
+        'NEBELMASCHINE': 'Granular freeze', 'SCHWARZLOCH': 'Modulated stereo reverb',
+        'STIMMASCHINE': 'External-input formant modulation', 'KENTAUR': 'Overdrive with parallel blend',
+        'RITMIK AMP': 'Four-channel preamp', 'CAB IR': 'Impulse-response cabinet convolution',
+        'CAB OPEN': 'Algorithmic speaker models', 'NAM': 'Experimental capture playback',
+        'STRECKWERK': 'Attack-triggered loops and granular stretch', 'ZERFALLMASCHINE': '20-band spectral gate',
+    }
+    rows = []
+    for module in data['modules']:
+        name, category, origin = (escape(module.get(k) or '—') for k in ('name', 'category', 'origin'))
+        url = 'https://alexknip-volgastimme.github.io/compute-blackbox/modules/' + quote(module['file'])
+        summary = summaries.get(module['name'])
+        detail = f'<small>{summary}</small>' if summary else ''
+        rows.append(f'<tr><th scope="row">{name}{detail}</th><td>{category}</td><td>{origin}</td><td><a href="{url}" aria-label="Download {name} LLFX package">.llfx ↓</a></td></tr>')
+    categories = sorted({m['category'] for m in data['modules']})
+    options = ''.join(f'<option>{escape(category)}</option>' for category in categories)
+    return f'''<section class="wrap catalog" id="catalog"><h2>Module catalog</h2>
+<p>Download a package below or install it from the <a href="{EDITOR}#library">COMPUTE library</a>.</p>
+<div class="catalog-tools" hidden><div><label for="module-search">Find a module</label><input type="search" id="module-search" placeholder="Module name"></div>
+<div><label for="module-category">Category</label><select id="module-category"><option value="">All categories</option>{options}</select></div></div>
+<p class="catalog-status" role="status" id="catalog-status"></p>
+<table><thead><tr><th scope="col">Module</th><th scope="col">Category</th><th scope="col">Origin</th><th scope="col">Package</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
+<nav class="catalog-pages" aria-label="Catalog pages" hidden><button type="button" id="prev">← Previous</button><button type="button" id="next">Next →</button></nav>
+</section>'''
+
+
+def build():
+    sections = project_sections()
+    stimm = intro('STIMMVERK', 'VST3 instrument', 'Virtual analog vocal synthesis. Enter a line of text, play its syllables on a keyboard, or hold a chord while the voice speaks.',
+                  f'<div class="links"><a href="{MANUAL}">Player’s manual ↗</a><a href="#availability">Availability ↓</a></div>')
+    compute = intro('COMPUTE', 'Firmware / M-VAVE Black Box', 'Open-source firmware for the Black Box pedal. Build a low-latency effects chain, save it as a preset and switch scenes with the footswitches.',
+                    f'<div class="links"><a href="{EDITOR}">Sound Editor ↗</a><a href="#development">Compatibility and installation ↓</a></div>')
+    llfx = intro('LLFX', 'Effects library', 'Each LLFX module adds an effect and its controls to COMPUTE. Install and update effects individually. Micro presets recall a module’s settings, while LLP presets recall a whole rig.',
+                 f'<div class="links"><a href="#catalog">Browse the catalog ↓</a><a href="{COMPUTE}/tree/main/sdk/llfx">LLFX SDK ↗</a></div>')
+    features = ''.join(f'<article class="module-feature"><div><p class="eyebrow">{kind}</p><h3>{name}</h3></div><div><p>{desc}</p><a href="{COMPUTE}/tree/main/modules/pedal-effects/{folder}">Module source ↗</a></div></article>' for name, kind, desc, folder in MODULES)
+    pages = {
+        'index.html': ('VOLGASTIMME — Independent audio laboratory', 'Musical instruments, effects and embedded audio by Alex Knip.', home()),
+        'stimmverk.html': ('STIMMVERK', 'Virtual analog vocal synthesis for text and keyboard.', stimm + figure('stimmverk-voice.png', 'STIMMVERK voice panel and lyric editor', (1000,650), 'voice-panel') + sections['stimm']),
+        'compute.html': ('COMPUTE', 'Low-latency modular firmware for the M-VAVE Black Box pedal.', compute + figure('compute-hero.webp', 'Illustration of the COMPUTE interface on a Black Box pedal', (560,420), 'pedal-panel') + sections['compute'] + figure('compute-editor.png', 'COMPUTE Sound Editor showing PITSCHMASCHINE parameters', (1034,1301), 'editor-panel') + sections['status']),
+        'llfx.html': ('LLFX', 'Browse and download individual DSP modules for COMPUTE.', llfx + '<section class="wrap selected-modules"><h2>Selected modules</h2>' + features + f'<p class="attribution">The library includes original COMPUTE effects and adaptations from EttoreBox and OpenPocket. NEBELMASCHINE uses the NEBULA granular core. RITMIK AMP draws on 0xFX and Swanky Amp. The <a href="{COMPUTE}/blob/main/NOTICE.md">project notices</a> and module sources list credits and licenses.</p></section>' + catalog()),
+        'future.html': ('Future projects', 'Research directions in desktop, live and embedded audio.', intro('Future projects', 'Research', 'Ongoing experiments in processing live sound, on the desktop and on embedded hardware.') + sections['future']),
+        'workbench.html': ('Workbench', 'Notes on designing and playing the instruments.', intro('Workbench', 'Laboratory notes', 'Design notes on speech synthesis, musical articulation and audio processing.') + '<section class="wrap workbench-index" aria-label="All notes">' + note_links() + '</section>'),
+        **NOTES,
+    }
+    for filename, (title, desc, body) in pages.items():
+        (ROOT / filename).write_text(layout(filename, title, desc, body), encoding='utf-8')
+
+
+if __name__ == '__main__':
+    build()
