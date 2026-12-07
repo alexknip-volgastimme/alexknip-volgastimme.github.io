@@ -8,3 +8,4 @@
 .project-row :is(.stimm-wordmark,.compute-wordmark) img{width:auto;height:50px;max-width:100%;object-fit:contain;object-position:left center}
 .page-intro h1:is(.stimm-wordmark,.compute-wordmark) img{width:auto;height:100px;max-width:100%;object-fit:contain;object-position:left center}
 @media(max-width:500px){.project-row :is(.stimm-wordmark,.compute-wordmark) img{width:auto;height:clamp(24px,8vw,32px);max-width:100%}.page-intro h1:is(.stimm-wordmark,.compute-wordmark) img{width:auto;height:clamp(32px,10vw,50px);max-width:100%}}
+.header nav .support{border:1px solid #8198b5;padding:10px 13px!important;color:#e1e2dd;background:#292f36;transition:background .15s,color .15s}.header nav .support:hover{background:#e1e2dd;color:#101214}
