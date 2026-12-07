@@ -59,7 +59,7 @@ COMPUTE_WARNING = '<div class="development-warning"><strong>COMPUTE is still in 
 
 def project_row(name, category, description, url):
     return f'''<a class="project-row" href="{url}"><span class="eyebrow">{category}</span>
-<div><h2>{wordmark(name)}</h2><p>{description}</p>{COMPUTE_WARNING if name == "COMPUTE" else ""}</div><span class="row-arrow" aria-hidden="true">→</span></a>'''
+<div><h2>{wordmark(name)}</h2><p>{description}</p></div><span class="row-arrow" aria-hidden="true">→</span></a>'''
 
 
 def home():
