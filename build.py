@@ -64,7 +64,7 @@ def project_row(name, category, description, url):
 
 def home():
     projects = [
-        ('STIMMVERK', 'VST3 instrument', 'Virtual analog vocal synthesis. Play a line of text one syllable at a time.', 'stimmverk.html'),
+        ('STIMMVERK', 'VST3 instrument', 'Virtual analog vocal synthesis. Each keyboard note voices a syllable of text.', 'stimmverk.html'),
         ('COMPUTE', 'Pedal firmware', 'A modular effects platform for the M-VAVE Black Box, designed to keep input-to-output latency low.', 'compute.html'),
         ('LLFX', 'Effects library', 'Individual DSP modules for COMPUTE, from amp models to granular pitch effects.', 'llfx.html'),
         ('Future projects', 'Research', 'Experiments in desktop DSP, time stretching and embedded audio.', 'future.html'),
@@ -113,7 +113,7 @@ def catalog():
     categories = sorted({m['category'] for m in data['modules']})
     options = ''.join(f'<option>{escape(category)}</option>' for category in categories)
     return f'''<section class="wrap catalog" id="catalog"><h2>Module catalog</h2>
-<p>Download a package below or install it from the <a href="{EDITOR}#library">COMPUTE library</a>.</p>
+<p>Packages are available here and through the <a href="{EDITOR}#library">COMPUTE library</a>.</p>
 <div class="catalog-tools" hidden><div><label for="module-search">Find a module</label><input type="search" id="module-search" placeholder="Module name"></div>
 <div><label for="module-category">Category</label><select id="module-category"><option value="">All categories</option>{options}</select></div></div>
 <p class="catalog-status" role="status" id="catalog-status"></p>
@@ -124,11 +124,11 @@ def catalog():
 
 def build():
     sections = project_sections()
-    stimm = intro('STIMMVERK', 'VST3 instrument', 'Virtual analog vocal synthesis. Enter a line of text, play its syllables on a keyboard, or hold a chord while the voice speaks.',
+    stimm = intro('STIMMVERK', 'VST3 instrument', 'Virtual analog vocal synthesis. Keyboard notes can trigger individual syllables, and a held chord can carry a spoken phrase.',
                   f'<div class="links"><a href="{MANUAL}">Player’s manual ↗</a><a href="#availability">Availability ↓</a></div>')
-    compute = intro('COMPUTE', 'Firmware / M-VAVE Black Box', 'Open-source firmware for the Black Box pedal. Build a low-latency effects chain, save it as a preset and switch scenes with the footswitches.',
+    compute = intro('COMPUTE', 'Firmware / M-VAVE Black Box', 'Open-source firmware for the Black Box pedal. Presets store low-latency effects chains, and the footswitches switch between scenes.',
                     COMPUTE_WARNING + f'<div class="links"><a href="{EDITOR}">Sound Editor ↗</a><a href="#development">Compatibility and installation ↓</a></div>')
-    llfx = intro('LLFX', 'Effects library', 'Each LLFX module adds an effect and its controls to COMPUTE. Install and update effects individually. Micro presets recall a module’s settings, while LLP presets recall a whole rig.',
+    llfx = intro('LLFX', 'Effects library', 'Each LLFX module adds an effect and its controls to COMPUTE. Each effect installs and updates independently. Micro presets recall a module’s settings, while LLP presets recall a whole rig.',
                  f'<div class="links"><a href="#catalog">Browse the catalog ↓</a><a href="{COMPUTE}/tree/main/sdk/llfx">LLFX SDK ↗</a></div>')
     features = ''.join(f'<article class="module-feature"><div><p class="eyebrow">{kind}</p><h3>{name}</h3></div><div><p>{desc}</p><a href="{COMPUTE}/tree/main/modules/pedal-effects/{folder}">Module source ↗</a></div></article>' for name, kind, desc, folder in MODULES)
     pages = {
