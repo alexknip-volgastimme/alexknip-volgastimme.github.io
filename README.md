@@ -3,3 +3,5 @@
 A static, dependency-free website for GitHub Pages. Edit page content in `build.py`, run `python3 build.py`, and commit the generated HTML. Styles and the LLFX filter live in `assets/`. The deployment workflow refreshes the LLFX catalog from COMPUTE, falling back to the checked-in snapshot if unavailable. Images of product interfaces are from the respective public project repositories. Relative paths support both project Pages and a custom domain.
 
 To publish, configure GitHub Pages to use GitHub Actions as its source and push to `main`.
+
+The STIMMVERK wordmark is adapted from the vector paths in the STIMMVERK editor (GPL-3.0-only). Iosevka Aile is licensed under the SIL Open Font License; see assets/fonts/Iosevka-OFL.txt.

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1413 195" role="img" aria-label="STIMMVERK">
+<title>STIMMVERK</title>
+<g fill="#efca91">
+<path d="M30 0H129V31H39L31 38V70L39 78H103L133 107V165L103 195H0V164H93L102 156V123L94 115H30L0 85V30Z"/>
+<path d="M155 0h136v33h-51v162h-34V33h-51z"/><path d="M313 0h34v195h-34z"/>
+<path d="M369 0h35l40 56 40-56h36v195h-36V56l-40 53-40-53v139h-35z"/>
+<path d="M541 0h35l40 56 40-56h36v195h-36V56l-40 53-40-53v139h-35z"/>
+<path d="M726 0h36l37 143L836 0h36l-54 195h-38z"/>
+<path d="M894 0h119v32h-75v49h58v31h-58v52h75v31H894z"/>
+<path fill-rule="evenodd" d="M1035 0h104l29 28v63l-26 26 27 78h-35l-27-76h-38v76h-34z M1069 32v56h58l7-7V39l-7-7z"/>
+<path d="M1189 0h34v79l63-79h41l-75 92 77 103h-42l-55-75-9 12v63h-34z"/>
+</g><path fill="#c61924" d="M1349 175h64v20h-64z"/>
+</svg>
