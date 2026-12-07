@@ -8,7 +8,7 @@ from urllib.parse import quote
 from editorial import NOTES, MODULES, COMPUTE, MANUAL, SUPPORT, note_links, project_sections
 
 ROOT = Path(__file__).resolve().parent
-SITE = 'https://alexknip-volgastimme.github.io/volgastimme-site/'
+SITE = 'https://alexknip-volgastimme.github.io/'
 EDITOR = 'https://alexknip-volgastimme.github.io/compute-blackbox/editor.html'
 NAV = [('Home', 'index.html'), ('STIMMVERK', 'stimmverk.html'), ('COMPUTE', 'compute.html'),
        ('LLFX', 'llfx.html'), ('Workbench', 'workbench.html'), ('Future projects', 'future.html')]
