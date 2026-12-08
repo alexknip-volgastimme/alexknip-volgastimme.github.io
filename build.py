@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from urllib.parse import quote
 
-from editorial import NOTES, MODULES, COMPUTE, MANUAL, SUPPORT, note_links, project_sections
+from editorial import NOTES, MODULES, STIMM, COMPUTE, MANUAL, SUPPORT, note_links, project_sections
 
 ROOT = Path(__file__).resolve().parent
 SITE = 'https://alexknip-volgastimme.github.io/'
@@ -125,7 +125,7 @@ def catalog():
 def build():
     sections = project_sections()
     stimm = intro('STIMMVERK', 'VST3 instrument', 'Virtual analog vocal synthesis. Keyboard notes can trigger individual syllables, and a held chord can carry a spoken phrase.',
-                  f'<div class="links"><a href="{MANUAL}">Player’s manual ↗</a><a href="#availability">Availability ↓</a></div>')
+                  f'<div class="links"><a href="{MANUAL}">Player’s manual ↗</a><a href="{STIMM}#downloads">Downloads ↗</a></div>')
     compute = intro('COMPUTE', 'Firmware / M-VAVE Black Box', 'Open-source firmware for the Black Box pedal. Presets store low-latency effects chains, and the footswitches switch between scenes.',
                     COMPUTE_WARNING + f'<div class="links"><a href="{EDITOR}">Sound Editor ↗</a><a href="#development">Compatibility and installation ↓</a></div>')
     llfx = intro('LLFX', 'Effects library', 'Each LLFX module adds an effect and its controls to COMPUTE. Each effect installs and updates independently. Micro presets recall a module’s settings, while LLP presets recall a whole rig.',
