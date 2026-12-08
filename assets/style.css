@@ -49,7 +49,7 @@ h2 { font-size: clamp(29px, 3.2vw, 50px); }
 .brand span { color: var(--blue); }
 .brand::after { content: ''; display: inline-block; width: 5px; height: 5px; margin-left: 4px; background: var(--accent); }
 .header nav, .links, .hero-actions { display: flex; align-items: center; gap: clamp(10px, 1.55vw, 26px); }
-.header nav a, .menu-toggle, .eyebrow, .text-link, .links a, .hero-support, .module-feature a {
+.header nav a, .menu-toggle, .eyebrow, .text-link, .links a, .module-feature a {
   font-size: 12px; font-weight: 500; letter-spacing: .075em; text-transform: uppercase;
 }
 .header nav a { padding-block: 12px; white-space: nowrap; }
@@ -64,10 +64,6 @@ h2 { font-size: clamp(29px, 3.2vw, 50px); }
 .hero-copy p { max-width: 43ch; font-size: clamp(17px, 1.4vw, 22px); }
 .hero-copy p + p { color: var(--muted); margin-top: .75em; }
 .hero-actions { flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 32px; }
-.hero-support { display: inline-flex; color: #fff; text-decoration: none; letter-spacing: .055em; }
-.hero-support span { padding: 10px 13px; background: #293b4d; }
-.hero-support span + span { background: #637f98; }
-.hero-support:hover { filter: brightness(1.15); color: white; }
 .hero-art { position: relative; min-width: 0; }
 .hero-art img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 70%; }
 .text-link, .links a, .module-feature a { display: inline-block; line-height: 1.5; padding-block: 7px; text-decoration: none; border-bottom: 1px solid #75818b; }
@@ -184,5 +180,10 @@ button:disabled { opacity: .45; cursor: default; }
 .development-warning strong { display: block; font-size: clamp(22px, 2.4vw, 36px); }
 .development-warning span { display: block; margin-top: 5px; font-size: clamp(16px, 1.4vw, 21px); }
 
-.boosty-link { color: var(--muted); font-size: 14px; text-underline-offset: .2em; }
-.footer-support { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+
+.support-label { margin-bottom: 8px; }
+.support-buttons { display: inline-grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.support-buttons a { display: grid; place-items: center; min-width: 96px; min-height: 44px; padding: 8px 16px; background: #394959; color: #fff; font-size: 15px; text-decoration: none; }
+.support-buttons a:first-child { background: #506477; }
+.support-buttons a:hover { filter: brightness(1.15); }
+.editorial-body > .support-buttons { margin-top: 20px; }

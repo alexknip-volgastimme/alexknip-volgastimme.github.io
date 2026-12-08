@@ -10,6 +10,8 @@ MANUAL = STIMM + '/blob/main/manual/USAGE.en.md'
 HISTORY = 'https://www.juliensauctions.com/en/articles/florian-schneider-new-documents-reveal-the-dna-of-robot-pop'
 SUPPORT = 'https://web.tribute.tg/e/20G'
 BOOSTY = 'https://boosty.to/volgastimme/donate'
+SUPPORT_BUTTONS = f'<div class="support-buttons" role="group" aria-label="Support VOLGASTIMME"><a href="{SUPPORT}">Tribute</a><a href="{BOOSTY}">Boosty</a></div>'
+
 
 
 def section(heading, text, anchor=''):
@@ -52,7 +54,7 @@ def project_sections():
     stimm += section('Reconstructing the VS-6', '''<p>Gagnon’s patent gave VT06 its signal path. Recordings helped set the timing. In the German word <em>zwei</em>, a slightly longer hiss pushes the vowel later against the beat. In <em>drei</em>, the second formant rises in just 10–20 milliseconds.</p><p><a href="note-vs6.html">How the model was tuned →</a></p>''')
     stimm += section('The machine choir', '''<p>Each note triggers one syllable. Its vowel lasts as long as the key is held. Unison layers voices on a note. Choir staggers their consonants, Detune spreads their pitches, and Image places them across the stereo field.</p><p><a href="note-articulation.html">Articulation and polyphony →</a></p>''')
     stimm += section('External input', f'''<p>A sustained Orchestron Choir or Strings chord at the sidechain input supplies the tone and harmony. Notes played into STIMMVERK articulate the words. MIDI CH2 also lets separate MIDI parts control articulation and harmony.</p><p><a href="{MANUAL}#external-input">External input in the manual ↗</a></p>''')
-    stimm += section('Availability', f'''<p>STIMMVERK 1.0 is a VST3 instrument for Windows x64. Download the Windows installer from the project page, along with source code, checksums and documentation.</p><div class="links"><a href="{STIMM}#downloads">Download STIMMVERK ↗</a><a href="{MANUAL}">Player’s manual ↗</a><a href="{SUPPORT}">Support via Tribute ↗</a><a href="{BOOSTY}">Support via Boosty ↗</a></div>''', 'availability')
+    stimm += section('Availability', f'''<p>STIMMVERK 1.0 is a VST3 instrument for Windows x64. Download the Windows installer from the project page, along with source code, checksums and documentation.</p><div class="links"><a href="{STIMM}#downloads">Download STIMMVERK ↗</a><a href="{MANUAL}">Player’s manual ↗</a></div>{SUPPORT_BUTTONS}''', 'availability')
 
     compute = section('The hardware', '''<p>The M-VAVE Black Box is a compact multi-effects pedal with footswitches, a display and USB. COMPUTE replaces the factory firmware on supported units, so musicians can change the processing and controls on the hardware they already own. The project is independent of M-VAVE.</p>''')
     compute += section('Audio engine', '''<p>The LL Modular Engine processes audio at 48 kHz. Each effect uses part of the pedal’s processing time and memory. MINIMAL adapts the DMA buffer to the active chain. FIXED lets the player choose a buffer size.</p><p>A preliminary input-to-output test measured <strong>0.792 ms</strong> with three effects active at 48 kHz and DMA8. All four impulses returned 38 samples after subtracting the RME reference offset. Other effects and buffer settings can give different results.</p><p><a href="note-latency.html">How latency was measured →</a></p>''')

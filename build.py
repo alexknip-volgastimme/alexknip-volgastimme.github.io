@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from urllib.parse import quote
 
-from editorial import NOTES, MODULES, STIMM, COMPUTE, MANUAL, SUPPORT, BOOSTY, note_links, project_sections
+from editorial import NOTES, MODULES, STIMM, COMPUTE, MANUAL, SUPPORT_BUTTONS, note_links, project_sections
 
 ROOT = Path(__file__).resolve().parent
 SITE = 'https://alexknip-volgastimme.github.io/'
@@ -41,9 +41,9 @@ def layout(filename, title, description, body):
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="header"><a class="brand" href="index.html" aria-label="Volgastimme home">VOLGA<span>STIMME</span></a>
 <button class="menu-toggle" hidden aria-controls="primary-nav" aria-expanded="false">Menu</button>
-<nav id="primary-nav" aria-label="Main navigation">{''.join(links)}<a class="support" href="{SUPPORT}">Support VOLGASTIMME ↗</a></nav></header>
+<nav id="primary-nav" aria-label="Main navigation">{''.join(links)}<a class="support" href="#support">Support VOLGASTIMME</a></nav></header>
 <main id="main" tabindex="-1">{body}</main>
-<footer><div><a class="brand" href="index.html">VOLGA<span>STIMME</span></a><p>© Alex Knip</p></div><div><div class="footer-support"><a href="{SUPPORT}">Support via Tribute ↗</a><a href="{BOOSTY}">Boosty ↗</a></div><p>Donations support independent development.</p></div></footer>
+<footer id="support"><div><a class="brand" href="index.html">VOLGA<span>STIMME</span></a><p>© Alex Knip</p></div><div>{SUPPORT_BUTTONS}<p>Donations support independent development.</p></div></footer>
 </body></html>
 '''
 
@@ -73,7 +73,7 @@ def home():
                ('volga-evening.jpg', 'The Volga at dusk'), ('volga-sunset.jpg', 'Sunset over the Volga')]
     return f'''<section class="hero"><div class="hero-copy"><h1>VOLGA<em>STIMME</em></h1>
 <p>VOLGASTIMME is an independent audio project by Alex Knip, a musician and live sound engineer based in Saratov, Russia.</p><p>The projects presented here cover speech synthesis, musical effects, embedded audio systems and experimental digital signal processing.</p>
-<div class="hero-actions"><a class="hero-support" href="{SUPPORT}"><span>Donate</span><span>Support VOLGASTIMME</span></a><a class="boosty-link" href="{BOOSTY}">Also on Boosty ↗</a>
+<div class="hero-actions"><div><div class="eyebrow support-label">Support VOLGASTIMME</div>{SUPPORT_BUTTONS}</div>
 <a class="text-link" href="#projects">Explore the projects <span aria-hidden="true">↓</span></a></div></div>
 <div class="hero-art"><img src="assets/volga-grey.jpg" alt="The Volga under an overcast sky" width="961" height="1280" fetchpriority="high"></div></section>
 <section class="projects wrap" id="projects" aria-label="Projects">{''.join(project_row(*p) for p in projects)}</section>
