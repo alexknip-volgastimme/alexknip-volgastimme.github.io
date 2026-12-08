@@ -10,4 +10,10 @@ Share Tech Mono is licensed under the SIL Open Font License; see assets/fonts/Sh
 
 Workbench notes are maintained in editorial.py as entries in NOTES; run python3 build.py to generate the index and individual pages.
 
-[![Tribute](https://img.shields.io/badge/Tribute-506477?style=for-the-badge)](https://web.tribute.tg/e/20G) [![Boosty](https://img.shields.io/badge/Boosty-394959?style=for-the-badge)](https://boosty.to/volgastimme/donate)
+<details>
+<summary><img alt="Donate / Support VOLGASTIMME" src="https://img.shields.io/badge/DONATE-SUPPORT%20VOLGASTIMME-506477?style=for-the-badge&amp;labelColor=293B4D"></summary>
+
+- [Tribute (TG)](https://web.tribute.tg/e/20G)
+- [Boosty](https://boosty.to/volgastimme/donate)
+
+</details>
