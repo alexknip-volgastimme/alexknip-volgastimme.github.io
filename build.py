@@ -41,7 +41,7 @@ def layout(filename, title, description, body):
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="header"><a class="brand" href="index.html" aria-label="Volgastimme home">VOLGA<span>STIMME</span></a>
 <button class="menu-toggle" hidden aria-controls="primary-nav" aria-expanded="false">Menu</button>
-<nav id="primary-nav" aria-label="Main navigation">{''.join(links)}<a class="support" href="#support">Support VOLGASTIMME</a></nav></header>
+<nav id="primary-nav" aria-label="Main navigation">{''.join(links)}</nav></header>
 <main id="main" tabindex="-1">{body}</main>
 <footer id="support"><div><a class="brand" href="index.html">VOLGA<span>STIMME</span></a><p>© Alex Knip</p></div><div>{SUPPORT_MENU}<p>Donations support independent development.</p></div></footer>
 </body></html>
@@ -71,7 +71,7 @@ def home():
     ]
     gallery = [('voice-study.webp', 'Four graphic studies of voice and sound'), ('spectrum-study.webp', 'Abstract blue-gray signal study'),
                ('volga-evening.jpg', 'The Volga at dusk'), ('volga-sunset.jpg', 'Sunset over the Volga')]
-    return f'''<section class="hero"><div class="hero-copy"><h1>VOLGA<em>STIMME</em></h1>
+    return f'''<section class="hero"><div class="hero-copy"><h1><img src="assets/volgastimme-wordmark.svg" width="9255" height="1484" alt="VOLGASTIMME"></h1>
 <p>VOLGASTIMME is an independent audio project by Alex Knip, a musician and live sound engineer based in Saratov, Russia.</p><p>The projects presented here cover speech synthesis, musical effects, embedded audio systems and experimental digital signal processing.</p>
 <div class="hero-actions">{SUPPORT_MENU}
 <a class="text-link" href="#projects">Explore the projects <span aria-hidden="true">↓</span></a></div></div>

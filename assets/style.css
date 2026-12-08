@@ -54,13 +54,12 @@ h2 { font-size: clamp(29px, 3.2vw, 50px); }
 }
 .header nav a { padding-block: 12px; white-space: nowrap; }
 .header nav [aria-current] { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--blue); }
-.header .support { padding: 7px 12px; background: var(--steel); border: 1px solid #536478; }
 .menu-toggle { display: none; background: transparent; padding: 8px 12px; border: 1px solid var(--rule); }
 .eyebrow { color: #a7b5c3; }
 .hero { display: grid; grid-template-columns: 57fr 43fr; border-bottom: 1px solid var(--rule); }
 .hero-copy { align-self: center; padding: clamp(64px, 7vw, 120px) var(--gutter); min-width: 0; }
-.hero h1 { margin-bottom: clamp(26px, 3vw, 45px); font-size: clamp(42px, 7.1vw, 122px); letter-spacing: -.06em; white-space: nowrap; }
-.hero h1 em { color: var(--blue); font-style: normal; }
+.hero h1 { margin-bottom: clamp(26px, 3vw, 45px); }
+.hero h1 img { display: block; width: min(100%, 790px); height: auto; }
 .hero-copy p { max-width: 43ch; font-size: clamp(17px, 1.4vw, 22px); }
 .hero-copy p + p { color: var(--muted); margin-top: .75em; }
 .hero-actions { flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 32px; }
@@ -144,7 +143,6 @@ button:disabled { opacity: .45; cursor: default; }
 @media (max-width: 700px) {
   .hero { grid-template-columns: 1fr; }
   .hero-copy { padding-block: 36px 29px; }
-  .hero h1 { font-size: clamp(44px, 13.4vw, 90px); }
   .hero-art { height: clamp(150px, 43vw, 260px); }
   .hero-art img { object-position: center 66%; }
   .hero-actions { margin-top: 20px; gap: 6px; }
@@ -159,7 +157,6 @@ button:disabled { opacity: .45; cursor: default; }
 @media (max-width: 480px) {
   body { font-size: 17px; }
   .header nav { display: grid; grid-template-columns: 1fr 1fr; }
-  .header .support { grid-column: 1 / -1; justify-self: start; margin-top: 4px; }
   .catalog-tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
   .catalog-tools input, .catalog-tools select { width: 100%; }
   td, th { padding: 9px 3px; font-size: 13px; }
