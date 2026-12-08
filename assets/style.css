@@ -66,7 +66,7 @@ h2 { font-size: clamp(29px, 3.2vw, 50px); }
 .hero-actions { flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 32px; }
 .hero-support { display: inline-flex; color: #fff; text-decoration: none; letter-spacing: .055em; }
 .hero-support span { padding: 10px 13px; background: #293b4d; }
-.hero-support span + span { background: #526a80; }
+.hero-support span + span { background: #637f98; }
 .hero-support:hover { filter: brightness(1.15); color: white; }
 .hero-art { position: relative; min-width: 0; }
 .hero-art img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 70%; }
@@ -183,3 +183,6 @@ button:disabled { opacity: .45; cursor: default; }
 }
 .development-warning strong { display: block; font-size: clamp(22px, 2.4vw, 36px); }
 .development-warning span { display: block; margin-top: 5px; font-size: clamp(16px, 1.4vw, 21px); }
+
+.boosty-link { color: var(--muted); font-size: 14px; text-underline-offset: .2em; }
+.footer-support { display: flex; flex-wrap: wrap; gap: 8px 22px; }
