@@ -72,7 +72,7 @@ def home():
     gallery = [('voice-study.webp', 'Four graphic studies of voice and sound'), ('spectrum-study.webp', 'Abstract blue-gray signal study'),
                ('volga-evening.jpg', 'The Volga at dusk'), ('volga-sunset.jpg', 'Sunset over the Volga')]
     return f'''<section class="hero"><div class="hero-copy"><h1><img src="assets/volgastimme-wordmark.svg" width="9255" height="1484" alt="VOLGASTIMME"></h1>
-<p>VOLGASTIMME is an independent audio project by Alex Knip, a musician and live sound engineer based in Saratov, Russia.</p><p>The projects presented here cover speech synthesis, musical effects and experimental digital signal processing.</p>
+<p>VOLGASTIMME is an independent audio project by Alex Knip, a musician and live sound engineer based in Saratov, Russia.</p><p>The projects presented here cover classic speech / vocal synthesis, musical effects and experimental digital signal processing.</p>
 <div class="hero-actions">{SUPPORT_MENU}
 <a class="text-link" href="#projects">Explore the projects <span aria-hidden="true">↓</span></a></div></div>
 <div class="hero-art"><img src="assets/volga-grey.jpg" alt="The Volga under an overcast sky" width="961" height="1280" fetchpriority="high"></div></section>
