@@ -67,12 +67,12 @@ def home():
         ('STIMMVERK', 'VST3 instrument', 'Virtual analog vocal synthesis. Each keyboard note voices a syllable of text.', 'stimmverk.html'),
         ('COMPUTE', 'Pedal firmware', 'A modular effects platform for the M-VAVE Black Box, designed to keep input-to-output latency low.', 'compute.html'),
         ('LLFX', 'Effects library', 'Individual DSP modules for COMPUTE, from amp models to granular pitch effects.', 'llfx.html'),
-        ('Future projects', 'Research', 'Experiments in desktop DSP, time stretching and embedded audio.', 'future.html'),
+        ('Future projects', 'Research', 'Experiments in desktop DSP and time stretching.', 'future.html'),
     ]
     gallery = [('voice-study.webp', 'Four graphic studies of voice and sound'), ('spectrum-study.webp', 'Abstract blue-gray signal study'),
                ('volga-evening.jpg', 'The Volga at dusk'), ('volga-sunset.jpg', 'Sunset over the Volga')]
     return f'''<section class="hero"><div class="hero-copy"><h1><img src="assets/volgastimme-wordmark.svg" width="9255" height="1484" alt="VOLGASTIMME"></h1>
-<p>VOLGASTIMME is an independent audio project by Alex Knip, a musician and live sound engineer based in Saratov, Russia.</p><p>The projects presented here cover speech synthesis, musical effects, embedded audio systems and experimental digital signal processing.</p>
+<p>VOLGASTIMME is an independent audio project by Alex Knip, a musician and live sound engineer based in Saratov, Russia.</p><p>The projects presented here cover speech synthesis, musical effects and experimental digital signal processing.</p>
 <div class="hero-actions">{SUPPORT_MENU}
 <a class="text-link" href="#projects">Explore the projects <span aria-hidden="true">↓</span></a></div></div>
 <div class="hero-art"><img src="assets/volga-grey.jpg" alt="The Volga under an overcast sky" width="961" height="1280" fetchpriority="high"></div></section>
@@ -132,11 +132,11 @@ def build():
                  f'<div class="links"><a href="#catalog">Browse the catalog ↓</a><a href="{COMPUTE}/tree/main/sdk/llfx">LLFX SDK ↗</a></div>')
     features = ''.join(f'<article class="module-feature"><div><p class="eyebrow">{kind}</p><h3>{name}</h3></div><div><p>{desc}</p><a href="{COMPUTE}/tree/main/modules/pedal-effects/{folder}">Module source ↗</a></div></article>' for name, kind, desc, folder in MODULES)
     pages = {
-        'index.html': ('VOLGASTIMME — Independent audio laboratory', 'Musical instruments, effects and embedded audio by Alex Knip.', home()),
+        'index.html': ('VOLGASTIMME — Independent audio laboratory', 'Musical instruments and effects by Alex Knip.', home()),
         'stimmverk.html': ('STIMMVERK', 'Virtual analog vocal synthesis for text and keyboard.', stimm + figure('stimmverk-voice.png', 'STIMMVERK voice panel and lyric editor', (1000,650), 'voice-panel') + sections['stimm']),
         'compute.html': ('COMPUTE', 'Low-latency modular firmware for the M-VAVE Black Box pedal.', compute + figure('compute-hero.webp', 'Illustration of the COMPUTE interface on a Black Box pedal', (560,420), 'pedal-panel') + sections['compute'] + figure('compute-editor.png', 'COMPUTE Sound Editor showing PITSCHMASCHINE parameters', (1034,1301), 'editor-panel') + sections['status']),
         'llfx.html': ('LLFX', 'Browse and download individual DSP modules for COMPUTE.', llfx + '<section class="wrap selected-modules"><h2>Selected modules</h2>' + features + f'<p class="attribution">The library includes original COMPUTE effects and adaptations from EttoreBox and OpenPocket. NEBELMASCHINE uses the NEBULA granular core. RITMIK AMP draws on 0xFX and Swanky Amp. The <a href="{COMPUTE}/blob/main/NOTICE.md">project notices</a> and module sources list credits and licenses.</p></section>' + catalog()),
-        'future.html': ('Future projects', 'Research directions in desktop, live and embedded audio.', intro('Future projects', 'Research', 'Ongoing experiments in processing live sound, on the desktop and on embedded hardware.') + sections['future']),
+        'future.html': ('Future projects', 'Research into desktop effects and live sound processing.', intro('Future projects', 'Research', 'Experiments in running LLFX in a DAW, stretching notes and shaping instrumental sounds during performance.') + sections['future']),
         'workbench.html': ('Workbench', 'Notes on designing and playing the instruments.', intro('Workbench', 'Laboratory notes', 'Design notes on speech synthesis, musical articulation and audio processing.') + '<section class="wrap workbench-index" aria-label="All notes">' + note_links() + '</section>'),
         **NOTES,
     }
