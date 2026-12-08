@@ -11,7 +11,7 @@ HISTORY = 'https://www.juliensauctions.com/en/articles/florian-schneider-new-doc
 SUPPORT = 'https://web.tribute.tg/e/20G'
 BOOSTY = 'https://boosty.to/volgastimme/donate'
 SUPPORT_MENU = f'''<details class="support-menu"><summary><span>Donate</span> Support VOLGASTIMME</summary>
-<div class="support-options"><a href="{SUPPORT}">Tribute (TG)</a><a href="{BOOSTY}">Boosty</a></div></details>'''
+<div class="support-options"><a href="{SUPPORT}" aria-label="Tribute via Telegram">Tribute<img src="assets/telegram.svg" width="18" height="18" alt=""></a><a href="{BOOSTY}">Boosty<img src="assets/web.svg" width="18" height="18" alt=""></a></div></details>'''
 
 
 

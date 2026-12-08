@@ -188,7 +188,7 @@ button:disabled { opacity: .45; cursor: default; }
 .support-menu summary::after { content: ''; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
 .support-menu[open] summary::after { transform: rotate(225deg); }
 .support-options { display: grid; gap: 1px; margin-top: 2px; }
-.support-options a { padding: 10px 12px; background: #293b4d; color: white; font-size: 15px; text-decoration: none; }
+.support-options a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; background: #293b4d; color: white; font-size: 15px; text-decoration: none; }
 .support-options a:first-child { background: #394959; }
 .support-options a:hover { background: #506477; }
 .editorial-body > .support-menu { margin-top: 20px; }
