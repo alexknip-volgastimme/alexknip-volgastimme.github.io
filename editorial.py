@@ -50,7 +50,7 @@ MODULES = [
 
 
 def project_sections():
-    stimm = section('Origins', f'''<p>Florian Schneider described feeding a synthesizer through a speech synthesizer’s vocal tract in his correspondence with Votrax engineer Richard Gagnon. Those experiments informed STIMMVERK’s external input.</p><p><a href="{HISTORY}">Letters and diagrams from the Gagnon archive ↗</a></p>''')
+    stimm = section('Origins', f'''<p>For Florian Schneider of Kraftwerk, the Votrax VS-6 was part of a long search for a way to play an electronic voice as a musical instrument. In his letters to Votrax engineer Richard Gagnon, he described giving another synthesizer a voice by feeding its sound through a synthetic vocal tract. That search eventually led Schneider to the Robovox. The idea behind the Robovox inspired me to build STIMMVERK.</p><p><a href="{HISTORY}">Letters and diagrams from the Gagnon archive ↗</a></p>''')
     stimm += '''<div class="stimm-studies wrap">
 <img src="assets/stimmverk-studies/panels.webp" width="491" height="747" loading="lazy" decoding="async" alt="Four pale panels crossed by a broken red line">
 <img src="assets/stimmverk-studies/profiles.webp" width="491" height="748" loading="lazy" decoding="async" alt="Overlapping vocal profiles in ivory, gray and red">

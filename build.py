@@ -124,7 +124,7 @@ def catalog():
 
 def build():
     sections = project_sections()
-    stimm = intro('STIMMVERK', 'VST3 instrument', 'Virtual analog vocal synthesis. Keyboard notes can trigger individual syllables, and a held chord can carry a spoken phrase.',
+    stimm = intro('STIMMVERK', 'VST3 instrument', 'STIMMVERK builds on the analogue vocal tracts and speech chips of the 20th century and takes them into polyphony. Play a syllable with each note, or hold a chord and let a whole choir speak the line.',
                   f'<div class="links"><a href="{MANUAL}">Player’s manual ↗</a><a href="{STIMM}#downloads">Downloads ↗</a></div>')
     compute = intro('COMPUTE', 'Firmware / M-VAVE Black Box', 'Open-source firmware for the Black Box pedal. Presets store low-latency effects chains, and the footswitches switch between scenes.',
                     COMPUTE_WARNING + f'<div class="links"><a href="{EDITOR}">Sound Editor ↗</a><a href="#development">Compatibility and installation ↓</a></div>')
