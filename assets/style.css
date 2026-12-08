@@ -192,3 +192,13 @@ button:disabled { opacity: .45; cursor: default; }
 .support-options a:first-child { background: #394959; }
 .support-options a:hover { background: #506477; }
 .editorial-body > .support-menu { margin-top: 20px; }
+
+.stimm-studies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(8px, 1.4vw, 20px);
+  max-width: 1000px;
+  margin-bottom: clamp(28px, 4vw, 64px);
+}
+.stimm-studies img { display: block; width: 100%; height: auto; }

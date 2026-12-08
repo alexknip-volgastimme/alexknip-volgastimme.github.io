@@ -51,8 +51,16 @@ MODULES = [
 
 def project_sections():
     stimm = section('Origins', f'''<p>Florian Schneider described feeding a synthesizer through a speech synthesizer’s vocal tract in his correspondence with Votrax engineer Richard Gagnon. Those experiments informed STIMMVERK’s external input.</p><p><a href="{HISTORY}">Letters and diagrams from the Gagnon archive ↗</a></p>''')
+    stimm += '''<div class="stimm-studies wrap">
+<img src="assets/stimmverk-studies/panels.webp" width="491" height="747" loading="lazy" decoding="async" alt="Four pale panels crossed by a broken red line">
+<img src="assets/stimmverk-studies/profiles.webp" width="491" height="748" loading="lazy" decoding="async" alt="Overlapping vocal profiles in ivory, gray and red">
+</div>'''
     stimm += section('Voice models', f'''<p><strong>VOICE</strong> is a singing formant synthesizer with roots in JIANT, Felucca and FM-1. <strong>VT06</strong> reconstructs the five-stage vocal tract of the Votrax VS-6. <strong>VT06HF</strong> extends its bandwidth and uses a different output EQ.</p><p><strong>SV01</strong> models the Votrax SC-01 speech chip. <strong>SV02</strong> models the SSI-263A. These two voices need separate ROM data, which the distribution excludes.</p><p><a href="{MANUAL}#voice-models">Voice models in the manual ↗</a></p>''')
     stimm += section('Reconstructing the VS-6', '''<p>Gagnon’s patent gave VT06 its signal path. Recordings helped set the timing. In the German word <em>zwei</em>, a slightly longer hiss pushes the vowel later against the beat. In <em>drei</em>, the second formant rises in just 10–20 milliseconds.</p><p><a href="note-vs6.html">How the model was tuned →</a></p>''')
+    stimm += '''<div class="stimm-studies wrap">
+<img src="assets/stimmverk-studies/signal.webp" width="573" height="629" loading="lazy" decoding="async" alt="Parallel signal paths converging on a red mark">
+<img src="assets/stimmverk-studies/formants.webp" width="570" height="616" loading="lazy" decoding="async" alt="Overlapping formant curves beside a vertical red bar">
+</div>'''
     stimm += section('The machine choir', '''<p>Each note triggers one syllable. Its vowel lasts as long as the key is held. Unison layers voices on a note. Choir staggers their consonants, Detune spreads their pitches, and Image places them across the stereo field.</p><p><a href="note-articulation.html">Articulation and polyphony →</a></p>''')
     stimm += section('External input', f'''<p>A sustained Orchestron Choir or Strings chord at the sidechain input supplies the tone and harmony. Notes played into STIMMVERK articulate the words. MIDI CH2 also lets separate MIDI parts control articulation and harmony.</p><p><a href="{MANUAL}#external-input">External input in the manual ↗</a></p>''')
     stimm += section('Availability', f'''<p>STIMMVERK 1.0 is a VST3 instrument for Windows x64. Download the Windows installer from the project page, along with source code, checksums and documentation.</p><div class="links"><a href="{STIMM}#downloads">Download STIMMVERK ↗</a><a href="{MANUAL}">Player’s manual ↗</a></div>{SUPPORT_MENU}''', 'availability')
