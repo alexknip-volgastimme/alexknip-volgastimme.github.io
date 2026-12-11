@@ -54,12 +54,14 @@ def wordmark(name):
     return '<span class="llfx-wordmark">LLFX</span>' if name == 'LLFX' else name
 
 
+COMPUTE_TAGLINE = 'Not an emulation.'
 COMPUTE_WARNING = '<div class="development-warning"><strong>COMPUTE is still in active development.</strong><span>Use at your own risk or wait for the final release.</span></div>'
 
 
 def project_row(name, category, description, url):
+    tagline = f'<p><strong>{COMPUTE_TAGLINE}</strong></p>' if name == 'COMPUTE' else ''
     return f'''<a class="project-row" href="{url}"><span class="eyebrow">{category}</span>
-<div><h2>{wordmark(name)}</h2><p>{description}</p></div><span class="row-arrow" aria-hidden="true">→</span></a>'''
+<div><h2>{wordmark(name)}</h2>{tagline}<p>{description}</p></div><span class="row-arrow" aria-hidden="true">→</span></a>'''
 
 
 def home():
@@ -84,8 +86,9 @@ def home():
 
 
 def intro(title, label, lead, links=''):
+    tagline = f'<p class="intro-text"><strong>{COMPUTE_TAGLINE}</strong></p>\n' if title == 'COMPUTE' else ''
     return f'''<header class="page-intro wrap"><div class="eyebrow">{label}</div><h1>{wordmark(title)}</h1>
-<p class="intro-text">{lead}</p>{links}</header>'''
+{tagline}<p class="intro-text">{lead}</p>{links}</header>'''
 
 
 def figure(src, alt, size, kind):
