@@ -43,7 +43,7 @@ def layout(filename, title, description, body):
 <button class="menu-toggle" hidden aria-controls="primary-nav" aria-expanded="false">Menu</button>
 <nav id="primary-nav" aria-label="Main navigation">{''.join(links)}</nav></header>
 <main id="main" tabindex="-1">{body}</main>
-<footer id="support"><div><a class="brand" href="index.html">VOLGA<span>STIMME</span></a><p>© Alex Knip</p></div><div>{SUPPORT_MENU}<p>Donations support independent development.</p></div></footer>
+<footer id="support"><div><a class="brand" href="index.html">VOLGA<span>STIMME</span></a><p>© Alex Knip · <a href="https://www.instagram.com/volgastimme/">Instagram</a></p></div><div>{SUPPORT_MENU}<p>Donations support independent development.</p></div></footer>
 </body></html>
 '''
 
