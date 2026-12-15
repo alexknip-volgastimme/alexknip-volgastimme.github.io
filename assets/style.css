@@ -211,7 +211,8 @@ button:disabled { opacity: .45; cursor: default; }
 .pedal-filmstrip-track {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: clamp(120px, calc((100% - 70px) / 8), 156px);
+  grid-auto-columns: 120px;
+  max-width: 1030px;
   gap: 10px;
   overflow-x: auto;
   padding: 10px 0;
@@ -220,17 +221,11 @@ button:disabled { opacity: .45; cursor: default; }
   scrollbar-width: thin;
   scroll-snap-type: x proximity;
 }
-.pedal-filmstrip-track a {
-  display: block;
-  background: #000;
-  cursor: zoom-in;
-  scroll-snap-align: start;
-}
 .pedal-filmstrip-track img {
   display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  image-rendering: pixelated;
+  width: 120px;
+  height: 120px;
+  background: #000;
+  scroll-snap-align: start;
+  image-rendering: auto;
 }
-.pedal-filmstrip-track a:focus-visible { outline-offset: -2px; }

@@ -102,7 +102,7 @@ def pedal_filmstrip():
         ('pitschmaschine-sequencer.png', 'PITSCHMASCHINE sequencer'),
     ]
     frames = ''.join(
-        f'<a href="assets/pedal-screens/{file}" aria-label="View full-size image: {label}"><img src="assets/pedal-screens/{file}" alt="{label}" width="240" height="240" loading="lazy"></a>'
+        f'<img src="assets/pedal-screens/{file}" alt="{label}" width="240" height="240" loading="lazy">'
         for file, label in screens
     )
     return '<figure class="wrap pedal-filmstrip"><figcaption>Pedal interface · 240 × 240</figcaption><div class="pedal-filmstrip-track" aria-label="Pedal interface screenshots" tabindex="0">' + frames + '</div></figure>'
