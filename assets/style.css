@@ -199,3 +199,38 @@ button:disabled { opacity: .45; cursor: default; }
   margin-bottom: clamp(28px, 4vw, 64px);
 }
 .stimm-studies img { display: block; width: 100%; height: auto; }
+
+/* Compact, native-resolution pedal screen filmstrip. */
+.pedal-filmstrip { margin-bottom: clamp(24px, 3.5vw, 48px); }
+.pedal-filmstrip figcaption {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: .025em;
+}
+.pedal-filmstrip-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(120px, calc((100% - 70px) / 8), 156px);
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px 0;
+  border-block: 1px solid var(--rule);
+  scrollbar-color: var(--rule) transparent;
+  scrollbar-width: thin;
+  scroll-snap-type: x proximity;
+}
+.pedal-filmstrip-track a {
+  display: block;
+  background: #000;
+  cursor: zoom-in;
+  scroll-snap-align: start;
+}
+.pedal-filmstrip-track img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
+.pedal-filmstrip-track a:focus-visible { outline-offset: -2px; }

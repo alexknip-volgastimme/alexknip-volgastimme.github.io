@@ -90,6 +90,24 @@ def intro(title, label, lead, links=''):
 {tagline}<p class="intro-text">{lead}</p>{links}</header>'''
 
 
+def pedal_filmstrip():
+    screens = [
+        ('computressor.png', 'COMPUTRESSOR controls'),
+        ('kentaur.png', 'KENTAUR controls'),
+        ('ritmik-amp.png', 'RITMIK AMP EQ'),
+        ('chorus-ensemble.png', 'CHORUS ENSEMBLE controls'),
+        ('poly24.png', 'POLY24 controls'),
+        ('nebelmaschine.png', 'NEBELMASCHINE controls'),
+        ('streckwerk-setup.png', 'STRECKWERK SETUP'),
+        ('pitschmaschine-sequencer.png', 'PITSCHMASCHINE sequencer'),
+    ]
+    frames = ''.join(
+        f'<a href="assets/pedal-screens/{file}" aria-label="View full-size image: {label}"><img src="assets/pedal-screens/{file}" alt="{label}" width="240" height="240" loading="lazy"></a>'
+        for file, label in screens
+    )
+    return '<figure class="wrap pedal-filmstrip"><figcaption>Pedal interface · 240 × 240</figcaption><div class="pedal-filmstrip-track" aria-label="Pedal interface screenshots" tabindex="0">' + frames + '</div></figure>'
+
+
 def figure(src, alt, size, kind):
     w, h = size
     return f'''<figure class="image-panel {kind}"><a href="assets/{src}" aria-label="View full-size image: {alt}"><img src="assets/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy"></a></figure>'''
@@ -148,7 +166,7 @@ def build():
     pages = {
         'index.html': ('VOLGASTIMME — Independent audio laboratory', 'Musical instruments and effects by Alex Knip.', home()),
         'stimmverk.html': ('STIMMVERK', 'Virtual analog vocal synthesis for text and keyboard.', stimm + figure('stimmverk-voice.png', 'STIMMVERK voice panel and lyric editor', (1000,650), 'voice-panel') + stimm_demo + sections['stimm']),
-        'compute.html': ('COMPUTE', 'Low-latency modular Black Box firmware with native LLFX effects, a browser editor and stock firmware migration.', compute + figure('compute-hero.webp', 'Illustration of the COMPUTE interface on a Black Box pedal', (560,420), 'pedal-panel') + sections['compute'] + figure('compute-editor.png', 'COMPUTE Sound Editor showing grouped PITSCHMASCHINE controls and a compact sequencer', (1001,930), 'editor-panel') + sections['migration'] + sections['status']),
+        'compute.html': ('COMPUTE', 'Low-latency modular Black Box firmware with native LLFX effects, a browser editor and stock firmware migration.', compute + figure('compute-hero.webp', 'Illustration of the COMPUTE interface on a Black Box pedal', (560,420), 'pedal-panel') + sections['compute'] + pedal_filmstrip() + figure('compute-editor.png', 'COMPUTE Sound Editor showing grouped PITSCHMASCHINE controls and a compact sequencer', (1001,930), 'editor-panel') + sections['migration'] + sections['status']),
         'llfx.html': ('LLFX', 'Browse and download individual DSP modules for COMPUTE.', llfx + '<section class="wrap selected-modules" id="highlights"><h2>LLFX highlights</h2>' + features + f'<p class="attribution">The library includes original COMPUTE effects and adaptations from EttoreBox and OpenPocket. NEBELMASCHINE uses the NEBULA granular core. RITMIK AMP draws on 0xFX and Swanky Amp. The <a href="{COMPUTE}/blob/main/NOTICE.md">project notices</a> and module sources list credits and licenses.</p></section>' + catalog()),
         'future.html': ('Future projects', 'Research into desktop effects and live sound processing.', intro('Future projects', 'Research', 'Experiments in running LLFX in a DAW, stretching notes and shaping instrumental sounds during performance.') + sections['future']),
         'workbench.html': ('Workbench', 'Notes on designing and playing the instruments.', intro('Workbench', 'Laboratory notes', 'Design notes on speech synthesis, musical articulation and audio processing.') + '<section class="wrap workbench-index" aria-label="All notes">' + note_links() + '</section>'),
