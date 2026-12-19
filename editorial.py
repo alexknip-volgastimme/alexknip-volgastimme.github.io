@@ -83,5 +83,5 @@ def project_sections():
     future = section('LLFX on the desktop', '<p>Research into hosting LLFX modules in a DAW covers running several modules in series and splitting the signal between parallel paths.</p>')
     future += section('Circuit Profiling', '<p>Future work will focus on profiling physical guitar and bass pedals and amplifiers. Measurements of real hardware and available circuit schematics will inform compact, adjustable DSP models.</p><p><a href="https://github.com/alexknip-volgastimme/drive-profiler">Drive Profiler research ↗</a></p>')
     future += section('Time stretching', f'<p>STRECKWERK explores the artifacts of stretching a note during live playing. The existing <a href="{COMPUTE}/tree/main/modules/pedal-effects/streckwerk">LLFX implementation</a> captures a short fragment on the attack and plays it back as a loop or a granular stretch.</p>')
-    future += section('Analog modeling drum machine', '<p>An experimental drum machine based on analog percussion modeling, with sound shaping and pattern sequencing.</p>')
+    future += section('Analog modeling drum machine', '<p>An analog-modeling drum machine built around an original resynthesis engine, with adjustable drum sounds and pattern sequencing.</p>')
     return {'stimm': stimm, 'compute': compute, 'migration': migration, 'status': status, 'future': future}
