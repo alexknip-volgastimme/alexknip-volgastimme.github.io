@@ -19,6 +19,10 @@ def asset(path):
     return f'{path}?v={digest}'
 
 
+def canonical_url(filename):
+    return SITE + ('' if filename == 'index.html' else filename)
+
+
 def layout(filename, title, description, body):
     links = []
     for label, url in NAV:
@@ -27,7 +31,7 @@ def layout(filename, title, description, body):
             current = ' aria-current="location"'
         links.append(f'<a href="{url}"{current}>{label}</a>')
     page_title = escape(title if filename == 'index.html' else title + ' — VOLGASTIMME')
-    canonical = SITE + ('' if filename == 'index.html' else filename)
+    canonical = canonical_url(filename)
     return f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -167,16 +171,26 @@ def build():
         f'<div><p>{desc}</p><a href="{COMPUTE}/{"blob" if "." in folder else "tree"}/main/modules/pedal-effects/{folder}">{"Module details" if "." in folder else "Module source"} ↗</a></div></article>'
         for name, kind, desc, folder in MODULES)
     pages = {
-        'index.html': ('VOLGASTIMME — Independent audio laboratory', 'Musical instruments and effects by Alex Knip.', home()),
-        'stimmverk.html': ('STIMMVERK', 'Virtual analog vocal synthesis for text and keyboard.', stimm + figure('stimmverk-voice.png', 'STIMMVERK voice panel and lyric editor', (1000,650), 'voice-panel') + stimm_demo + sections['stimm']),
-        'compute.html': ('COMPUTE', 'Open-source M-VAVE Black Box firmware with 120+ LLFX modules, measured analog models and a browser editor. 0.792 ms measured with three effects active.', compute + figure('compute-hero.webp', 'Illustration of the COMPUTE interface on a Black Box pedal', (560,420), 'pedal-panel') + sections['compute'] + pedal_filmstrip() + figure('compute-editor.png', 'COMPUTE Sound Editor showing grouped PITSCHMASCHINE controls and a compact sequencer', (1001,930), 'editor-panel') + sections['migration'] + sections['status']),
-        'llfx.html': ('LLFX', 'Browse and download individual DSP modules for COMPUTE.', llfx + '<section class="wrap selected-modules" id="highlights"><h2>LLFX highlights</h2>' + features + f'<p class="attribution">The library includes original COMPUTE effects and adaptations from EttoreBox and OpenPocket. NEBELMASCHINE uses the NEBULA granular core. RITMIK AMP draws on 0xFX and Swanky Amp. The <a href="{COMPUTE}/blob/main/NOTICE.md">project notices</a> and module sources list credits and licenses.</p></section>' + catalog()),
+        'index.html': ('VOLGASTIMME — Independent audio laboratory', 'Independent audio laboratory by Alex Knip. STIMMVERK vocal synthesis, COMPUTE firmware for the M-VAVE Black Box and native LLFX effects.', home()),
+        'stimmverk.html': ('STIMMVERK — Vocal Synthesizer VST3', 'Free virtual analog vocal synthesizer for text and keyboard. Play syllables, phonemes and polyphonic choirs inspired by classic speech synthesis.', stimm + figure('stimmverk-voice.png', 'STIMMVERK voice panel and lyric editor', (1000,650), 'voice-panel') + stimm_demo + sections['stimm']),
+        'compute.html': ('COMPUTE — M-VAVE Black Box Custom Firmware', 'Low-latency open-source custom firmware for M-VAVE Black Box (ANNBLACKBOX), with 120+ LLFX effects, NAM, measured pedal models and a browser editor.', compute + figure('compute-hero.webp', 'Illustration of the COMPUTE interface on a Black Box pedal', (560,420), 'pedal-panel') + sections['compute'] + pedal_filmstrip() + figure('compute-editor.png', 'COMPUTE Sound Editor showing grouped PITSCHMASCHINE controls and a compact sequencer', (1001,930), 'editor-panel') + sections['migration'] + sections['status']),
+        'llfx.html': ('LLFX — COMPUTE Effects Library', 'Browse and download native DSP effects for M-VAVE Black Box: modeled pedals and amps, chorus, pitch, granular effects, reverb and NAM.', llfx + '<section class="wrap selected-modules" id="highlights"><h2>LLFX highlights</h2>' + features + f'<p class="attribution">The library includes original COMPUTE effects and adaptations from EttoreBox and OpenPocket. NEBELMASCHINE uses the NEBULA granular core. RITMIK AMP draws on 0xFX and Swanky Amp. The <a href="{COMPUTE}/blob/main/NOTICE.md">project notices</a> and module sources list credits and licenses.</p></section>' + catalog()),
         'future.html': ('Future projects', 'Research into desktop effects and live sound processing.', intro('Future projects', 'Research', 'Experiments in circuit profiling, running LLFX in a DAW, time stretching and analog percussion modeling.') + sections['future']),
         'workbench.html': ('Workbench', 'Notes on designing and playing the instruments.', intro('Workbench', 'Laboratory notes', 'Design notes on speech synthesis, musical articulation and audio processing.') + '<section class="wrap workbench-index" aria-label="All notes">' + note_links() + '</section>'),
         **NOTES,
     }
     for filename, (title, desc, body) in pages.items():
         (ROOT / filename).write_text(layout(filename, title, desc, body), encoding='utf-8')
+
+    urls = [canonical_url(filename) for filename in pages]
+    # The installer, sound editor and controller editor live in the public project site.
+    urls += [SITE + 'compute-blackbox/', EDITOR, SITE + 'compute-blackbox/chocolate.html']
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' \
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' \
+        + ''.join(f'  <url><loc>{escape(url)}</loc></url>\n' for url in urls) \
+        + '</urlset>\n'
+    (ROOT / 'sitemap.xml').write_text(sitemap, encoding='utf-8')
+    (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

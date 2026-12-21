@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alexknip-volgastimme.github.io/sitemap.xml
