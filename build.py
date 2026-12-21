@@ -54,7 +54,7 @@ def wordmark(name):
     return '<span class="llfx-wordmark">LLFX</span>' if name == 'LLFX' else name
 
 
-COMPUTE_TAGLINE = 'Not an emulation.'
+COMPUTE_TAGLINE = 'Built for the lowest possible latency on the M-VAVE Black Box.'
 COMPUTE_WARNING = '<div class="development-warning"><strong>Development preview.</strong><span>Read the compatibility and migration notes before installing.</span></div>'
 
 
@@ -66,7 +66,7 @@ def project_row(name, category, description, url):
 def home():
     projects = [
         ('STIMMVERK', 'VST3 instrument', 'Virtual analog vocal synthesis. Each keyboard note voices a syllable of text.', 'stimmverk.html'),
-        ('COMPUTE', 'Pedal firmware', 'Low-latency modular firmware for the M-VAVE Black Box, with native effects and a browser migration tool.', 'compute.html'),
+        ('COMPUTE', 'Pedal firmware', 'Open-source firmware for the M-VAVE Black Box. Measured at 0.792 ms with three effects active.', 'compute.html'),
         ('LLFX', 'Effects library', 'Individual DSP modules for COMPUTE, from measured analog pedal models to granular pitch effects.', 'llfx.html'),
         ('Future projects', 'Research', 'Experiments in desktop DSP and time stretching.', 'future.html'),
     ]
@@ -122,7 +122,9 @@ def catalog():
         'PITSCHMASCHINE': 'Pitch shifter and 16-step sequencer', 'GLITSCHMASCHINE': 'Stereo stutter and freeze',
         'NEBELMASCHINE': 'Granular freeze', 'SCHWARZLOCH': 'Modulated stereo reverb',
         'STIMMASCHINE': 'External-input formant modulation', 'KENTAUR': 'Overdrive with parallel blend',
-        'Ampere Distortion': 'Original circuit, modeled from hardware measurements', 'RED LLAMA': 'Measured CMOS overdrive model',
+        'CHORUS BBD': 'Measured bucket-brigade chorus with stereo expansion',
+        'JVM AMP': 'OD1 channel and power amp', 'PLATFORM': 'Clean to edge of breakup',
+        'TOMMY OD': 'Three clipping modes and dry blend', 'AMPERE DISTORTION': 'Original circuit, modeled from hardware measurements', 'RED LLAMA': 'Measured CMOS overdrive model',
         'RITMIK AMP': 'Four-channel preamp', 'CAB IR': 'Impulse-response cabinet convolution',
         'CAB OPEN': 'Algorithmic speaker models', 'NAM': 'Experimental capture playback',
         'STRECKWERK': 'Attack-triggered loops and granular stretch',
@@ -156,9 +158,9 @@ def build():
     stimm = intro('STIMMVERK', 'VST3 instrument', 'STIMMVERK builds on the analogue vocal tracts and speech chips of the 20th century and takes them into polyphony. Play a syllable with each note, or hold a chord and let a whole choir speak the line.',
                   f'<div class="links"><a href="{MANUAL}">Player’s manual ↗</a><a href="{STIMM}#downloads">Downloads ↗</a></div>')
     stimm_demo = '''<div class="wrap" id="sound-demo" style="max-width:1000px;margin-bottom:clamp(36px,5vw,80px)"><iframe src="https://www.youtube-nocookie.com/embed/Klf36G87PGs" title="STIMMVERK sound demo" width="560" height="315" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe></div>'''
-    compute = intro('COMPUTE', 'Firmware / M-VAVE Black Box', 'Open-source, low-latency modular firmware for the M-VAVE Black Box. Build a guitar, bass or experimental sound-processing instrument with native LLFX effects, performance scenes and a browser editor.',
+    compute = intro('COMPUTE', 'Firmware / M-VAVE Black Box', 'Open-source firmware for guitar, bass and experimental sound processing. We measured 0.792 ms from analog input to analog output with three effects running at 48 kHz.',
                     COMPUTE_WARNING + f'<div class="links"><a href="https://alexknip-volgastimme.github.io/compute-blackbox/">Install / migrate ↗</a><a href="{EDITOR}">Sound Editor ↗</a><a href="https://alexknip-volgastimme.github.io/compute-blackbox/demo.html">Try demo editor ↗</a><a href="#migration">Restore stock ↓</a></div>')
-    llfx = intro('LLFX', 'Effects library', 'Each LLFX module adds an effect and its controls to COMPUTE. Each effect installs and updates independently. The library includes measured analog circuit models and original DSP effects. Micro presets recall a module’s settings, while LLP presets recall a whole rig.',
+    llfx = intro('LLFX', 'Effects library', 'Build a rig from over 120 modules in the COMPUTE Library. Start with a hand-built fuzz, a tube amp or a bucket-brigade chorus, then try granular processing or spectral synthesis. Install and update each effect separately.',
                  f'<div class="links"><a href="#highlights">Highlights ↓</a><a href="#catalog">Full catalog ↓</a><a href="{COMPUTE}/tree/main/sdk/llfx">LLFX SDK ↗</a></div>')
     features = ''.join(
         f'<article class="module-feature"><div><p class="eyebrow">{kind}</p><h3>{name}</h3></div>'
@@ -167,7 +169,7 @@ def build():
     pages = {
         'index.html': ('VOLGASTIMME — Independent audio laboratory', 'Musical instruments and effects by Alex Knip.', home()),
         'stimmverk.html': ('STIMMVERK', 'Virtual analog vocal synthesis for text and keyboard.', stimm + figure('stimmverk-voice.png', 'STIMMVERK voice panel and lyric editor', (1000,650), 'voice-panel') + stimm_demo + sections['stimm']),
-        'compute.html': ('COMPUTE', 'Low-latency modular Black Box firmware with native LLFX effects, a browser editor and stock firmware migration.', compute + figure('compute-hero.webp', 'Illustration of the COMPUTE interface on a Black Box pedal', (560,420), 'pedal-panel') + sections['compute'] + pedal_filmstrip() + figure('compute-editor.png', 'COMPUTE Sound Editor showing grouped PITSCHMASCHINE controls and a compact sequencer', (1001,930), 'editor-panel') + sections['migration'] + sections['status']),
+        'compute.html': ('COMPUTE', 'Open-source M-VAVE Black Box firmware with 120+ LLFX modules, measured analog models and a browser editor. 0.792 ms measured with three effects active.', compute + figure('compute-hero.webp', 'Illustration of the COMPUTE interface on a Black Box pedal', (560,420), 'pedal-panel') + sections['compute'] + pedal_filmstrip() + figure('compute-editor.png', 'COMPUTE Sound Editor showing grouped PITSCHMASCHINE controls and a compact sequencer', (1001,930), 'editor-panel') + sections['migration'] + sections['status']),
         'llfx.html': ('LLFX', 'Browse and download individual DSP modules for COMPUTE.', llfx + '<section class="wrap selected-modules" id="highlights"><h2>LLFX highlights</h2>' + features + f'<p class="attribution">The library includes original COMPUTE effects and adaptations from EttoreBox and OpenPocket. NEBELMASCHINE uses the NEBULA granular core. RITMIK AMP draws on 0xFX and Swanky Amp. The <a href="{COMPUTE}/blob/main/NOTICE.md">project notices</a> and module sources list credits and licenses.</p></section>' + catalog()),
         'future.html': ('Future projects', 'Research into desktop effects and live sound processing.', intro('Future projects', 'Research', 'Experiments in circuit profiling, running LLFX in a DAW, time stretching and analog percussion modeling.') + sections['future']),
         'workbench.html': ('Workbench', 'Notes on designing and playing the instruments.', intro('Workbench', 'Laboratory notes', 'Design notes on speech synthesis, musical articulation and audio processing.') + '<section class="wrap workbench-index" aria-label="All notes">' + note_links() + '</section>'),
