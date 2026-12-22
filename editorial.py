@@ -58,12 +58,12 @@ MODULES = [
     ("GLITSCHMASCHINE", "Glitch / freeze", "Rhythmic grains and frames, stutter, freeze and live degradation. Tempo synchronization and momentary or latched footswitch control make the capture part of a performance.", "glitschmaschine"),
     ("TOMMY OD", "Circuit Profiling · overdrive", "Choose between 2N7000 MOSFET, 1N34A germanium and 1N914 silicon clipping, then blend the dry signal back in to keep the attack.", "tommy-od"),
     ("REPEAT", "Rhythmic repetition", "Foot-controlled stereo sample repetition, with grid variation, pitch and decay, wet filtering and momentary, latch or periodic automatic triggering.", "repeat.md"),
-    ("ROTOVIBE", "Optical modulation", "Optical Uni-Vibe-inspired chorus and vibrato, with foot-controlled speed changes, ramp and optional stereo movement.", "optical-vibe.json"),
+    ("ROTORMASCHINE", "Rotary modulation", "Inspired by the Dynacord CLS-222 rotary simulator and Yamaha RA-100 / RA-200 rotating speaker cabinets. Two independently accelerating rotors, stereo motion, Doppler and adjustable inertia, with foot-controlled speed switching.", "rotormaschine.c"),
     ("SCHWARZLOCH", "Reverb", "Modulated stereo Plate, Hall and Blackhole reverbs. Decay, damping and modulation shape a sustained space; CPU0 renders the wet signal.", "schwarzloch"),
     ("RED LLAMA", "Circuit Profiling · CMOS overdrive", "A native circuit model of the CMOS-based Red Llama overdrive, fitted and tested against published measurements of a physical Musikding DIY clone. Version 2 uses 2× oversampling for both nonlinear stages.", "red-llama.c"),
     ("TRANSPOSE", "Polyphonic pitch", "Shift a chord up or down by up to an octave, with an attack control and dry/wet blend.", "transpose.json"),
     ("CHORUS ENSEMBLE", "Multi-voice modulation", "Up to six voices driven by one LFO, with DECOUPLE for phase and delay spread, feedback, stereo width, tone and a clean low-frequency band.", "CHORUS-ENSEMBLE.md"),
-    ("ROTORMASCHINE", "Rotary modulation", "Inspired by the Dynacord CLS-222 rotary simulator and Yamaha RA-100 / RA-200 rotating speaker cabinets. Two independently accelerating rotors, stereo motion, Doppler and adjustable inertia, with foot-controlled speed switching.", "rotormaschine.c"),
+    ("ROTOVIBE", "Optical modulation", "Optical Uni-Vibe-inspired chorus and vibrato, with foot-controlled speed changes, ramp and optional stereo movement.", "optical-vibe.json"),
     ("MIC PRE", "Vocal / utility", "Clean digital gain up to +48 dB, a single vocal EQ control voiced for a dynamic microphone such as the SM58, and adjustable compression.", "mic-pre.json"),
 ]
 
