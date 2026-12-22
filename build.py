@@ -70,7 +70,7 @@ def project_row(name, category, description, url):
 def home():
     projects = [
         ('STIMMVERK', 'VST3 instrument', 'Virtual analog vocal synthesis. Each keyboard note voices a syllable of text.', 'stimmverk.html'),
-        ('COMPUTE', 'Pedal firmware', 'Open-source firmware for the M-VAVE Black Box. Seven effects running at 48 kHz with an eight-sample buffer.', 'compute.html'),
+        ('COMPUTE', 'Pedal firmware', 'Open-source firmware built for the lowest possible latency on the M-VAVE Black Box.', 'compute.html'),
         ('LLFX', 'Effects library', 'Individual DSP modules for COMPUTE, from measured analog pedal models to granular pitch effects.', 'llfx.html'),
         ('Future projects', 'Research', 'Experiments in desktop DSP and time stretching.', 'future.html'),
     ]
@@ -188,7 +188,7 @@ def build():
     stimm = intro('STIMMVERK', 'VST3 instrument', 'STIMMVERK builds on the analogue vocal tracts and speech chips of the 20th century and takes them into polyphony. Play a syllable with each note, or hold a chord and let a whole choir speak the line.',
                   f'<div class="links"><a href="{MANUAL}">Player’s manual ↗</a><a href="{STIMM}#downloads">Downloads ↗</a></div>')
     stimm_demo = '''<div class="wrap" id="sound-demo" style="max-width:1000px;margin-bottom:clamp(36px,5vw,80px)"><iframe src="https://www.youtube-nocookie.com/embed/Klf36G87PGs" title="STIMMVERK sound demo" width="560" height="315" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe></div>'''
-    compute = intro('COMPUTE', 'Firmware / M-VAVE Black Box', 'Open-source firmware for guitar, bass and experimental sound processing. On our Black Box, a <a href="#audio-engine">seven-effect rig</a> runs at 48 kHz with an eight-sample buffer (DMA8).',
+    compute = intro('COMPUTE', 'Firmware / M-VAVE Black Box', 'Open-source firmware for guitar, bass and experimental sound processing.',
                     COMPUTE_WARNING + f'<div class="links"><a href="https://alexknip-volgastimme.github.io/compute-blackbox/">Install / migrate ↗</a><a href="{EDITOR}">Sound Editor ↗</a><a href="llfx.html">Explore effects →</a><a href="https://alexknip-volgastimme.github.io/compute-blackbox/demo.html">Try demo editor ↗</a></div>')
     llfx = intro('LLFX', 'Effects library', f'Build a rig from {module_count} modules in the COMPUTE Library. From pitch sequencing, spectral synthesis and granular processing to measured analog pedals, amps and modulation. Install and update each effect separately.',
                  f'<div class="links"><a href="#highlights">Highlights ↓</a><a href="#catalog">COMPUTE catalog ↓</a><a href="{COMPUTE}/tree/main/sdk/llfx">LLFX SDK ↗</a></div>')
