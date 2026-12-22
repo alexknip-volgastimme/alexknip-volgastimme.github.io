@@ -117,8 +117,7 @@ def figure(src, alt, size, kind):
     return f'''<figure class="image-panel {kind}"><a href="assets/{src}" aria-label="View full-size image: {alt}"><img src="assets/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy"></a></figure>'''
 
 
-def catalog():
-    data = json.loads((ROOT / 'assets/catalog.json').read_text())
+def catalog(data):
     # The promotional site does not feature modules still being worked on.
     modules = [m for m in data['modules'] if m.get('origin') == 'COMPUTE' and m.get('id') != 1515341389
                and m['name'].casefold() not in ('zerfallmaschine', 'organoid')]
@@ -137,6 +136,11 @@ def catalog():
         'REPEAT': 'Foot-controlled sample repetition',
         'CHORUS ENSEMBLE': 'One- to six-voice chorus',
         'ROTORMASCHINE': 'Dual-rotor modulation',
+        'MUFF PRO': 'Measured modified Sovtek Big Muff', 'HARMONIK FUZZ': 'Measured Percolator-derived fuzz',
+        'MISTRESS': 'Measured Mooer E-Lady flanger', 'OCTAVER': 'Mono octave synth with Guitar and Bass ranges',
+        'CABINET': 'Eight cabinets, 50 mic voices and stereo room', 'ROTOVIBE': 'Optical chorus and vibrato',
+        'TRANSPOSE': 'Polyphonic transposition with attack control', 'MIC PRE': 'Clean gain, vocal EQ and compression',
+        'FET COMP': 'FET compression with independent dry level', 'OPTO COMP': 'Optical compression with independent dry level',
     }
     rows = []
     for module in modules:
@@ -147,8 +151,8 @@ def catalog():
         rows.append(f'<tr><th scope="row">{name}{detail}</th><td>{category}</td><td>{origin}</td><td><a href="{url}" aria-label="Download {name} LLFX package">.llfx ↓</a></td></tr>')
     categories = sorted({m['category'] for m in modules})
     options = ''.join(f'<option>{escape(category)}</option>' for category in categories)
-    return f'''<section class="wrap catalog" id="catalog"><h2>Module catalog</h2>
-<p>Packages are available here and through the <a href="{EDITOR}#library">COMPUTE library</a>.</p>
+    return f'''<section class="wrap catalog" id="catalog"><h2>COMPUTE module catalog</h2>
+<p>Download selected native COMPUTE effects here, or browse all {len(data["modules"])} active modules in the <a href="{EDITOR}#library">full COMPUTE library</a>.</p>
 <div class="catalog-tools" hidden><div><label for="module-search">Find a module</label><input type="search" id="module-search" placeholder="Module name"></div>
 <div><label for="module-category">Category</label><select id="module-category"><option value="">All categories</option>{options}</select></div></div>
 <p class="catalog-status" role="status" id="catalog-status"></p>
@@ -158,14 +162,16 @@ def catalog():
 
 
 def build():
-    sections = project_sections()
+    data = json.loads((ROOT / 'assets/catalog.json').read_text())
+    module_count = len(data['modules'])
+    sections = project_sections(module_count)
     stimm = intro('STIMMVERK', 'VST3 instrument', 'STIMMVERK builds on the analogue vocal tracts and speech chips of the 20th century and takes them into polyphony. Play a syllable with each note, or hold a chord and let a whole choir speak the line.',
                   f'<div class="links"><a href="{MANUAL}">Player’s manual ↗</a><a href="{STIMM}#downloads">Downloads ↗</a></div>')
     stimm_demo = '''<div class="wrap" id="sound-demo" style="max-width:1000px;margin-bottom:clamp(36px,5vw,80px)"><iframe src="https://www.youtube-nocookie.com/embed/Klf36G87PGs" title="STIMMVERK sound demo" width="560" height="315" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe></div>'''
     compute = intro('COMPUTE', 'Firmware / M-VAVE Black Box', 'Open-source firmware for guitar, bass and experimental sound processing. We measured 0.792 ms from analog input to analog output with three effects running at 48 kHz.',
                     COMPUTE_WARNING + f'<div class="links"><a href="https://alexknip-volgastimme.github.io/compute-blackbox/">Install / migrate ↗</a><a href="{EDITOR}">Sound Editor ↗</a><a href="https://alexknip-volgastimme.github.io/compute-blackbox/demo.html">Try demo editor ↗</a><a href="#migration">Restore stock ↓</a></div>')
-    llfx = intro('LLFX', 'Effects library', 'Build a rig from over 120 modules in the COMPUTE Library. Start with a hand-built fuzz, a tube amp or a bucket-brigade chorus, then try granular processing or spectral synthesis. Install and update each effect separately.',
-                 f'<div class="links"><a href="#highlights">Highlights ↓</a><a href="#catalog">Full catalog ↓</a><a href="{COMPUTE}/tree/main/sdk/llfx">LLFX SDK ↗</a></div>')
+    llfx = intro('LLFX', 'Effects library', f'Build a rig from {module_count} modules in the COMPUTE Library. From pitch sequencing, spectral synthesis and granular processing to measured analog pedals, amps and modulation. Install and update each effect separately.',
+                 f'<div class="links"><a href="#highlights">Highlights ↓</a><a href="#catalog">COMPUTE catalog ↓</a><a href="{COMPUTE}/tree/main/sdk/llfx">LLFX SDK ↗</a></div>')
     features = ''.join(
         f'<article class="module-feature"><div><p class="eyebrow">{kind}</p><h3>{name}</h3></div>'
         f'<div><p>{desc}</p><a href="{COMPUTE}/{"blob" if "." in folder else "tree"}/main/modules/pedal-effects/{folder}">{"Module details" if "." in folder else "Module source"} ↗</a></div></article>'
@@ -174,7 +180,7 @@ def build():
         'index.html': ('VOLGASTIMME — Independent audio laboratory', 'Independent audio laboratory by Alex Knip. STIMMVERK vocal synthesis, COMPUTE firmware for the M-VAVE Black Box and native LLFX effects.', home()),
         'stimmverk.html': ('STIMMVERK — Vocal Synthesizer VST3', 'Free virtual analog vocal synthesizer for text and keyboard. Play syllables, phonemes and polyphonic choirs inspired by classic speech synthesis.', stimm + figure('stimmverk-voice.png', 'STIMMVERK voice panel and lyric editor', (1000,650), 'voice-panel') + stimm_demo + sections['stimm']),
         'compute.html': ('COMPUTE — M-VAVE Black Box Custom Firmware', 'Low-latency open-source custom firmware for M-VAVE Black Box (ANNBLACKBOX), with 120+ LLFX effects, NAM, measured pedal models and a browser editor.', compute + figure('compute-hero.webp', 'Illustration of the COMPUTE interface on a Black Box pedal', (560,420), 'pedal-panel') + sections['compute'] + pedal_filmstrip() + figure('compute-editor.png', 'COMPUTE Sound Editor showing grouped PITSCHMASCHINE controls and a compact sequencer', (1001,930), 'editor-panel') + sections['migration'] + sections['status']),
-        'llfx.html': ('LLFX — COMPUTE Effects Library', 'Browse and download native DSP effects for M-VAVE Black Box: modeled pedals and amps, chorus, pitch, granular effects, reverb and NAM.', llfx + '<section class="wrap selected-modules" id="highlights"><h2>LLFX highlights</h2>' + features + f'<p class="attribution">The library includes original COMPUTE effects and adaptations from EttoreBox and OpenPocket. NEBELMASCHINE uses the NEBULA granular core. RITMIK AMP draws on 0xFX and Swanky Amp. The <a href="{COMPUTE}/blob/main/NOTICE.md">project notices</a> and module sources list credits and licenses.</p></section>' + catalog()),
+        'llfx.html': ('LLFX — COMPUTE Effects Library', 'Browse and download native DSP effects for M-VAVE Black Box: modeled pedals and amps, chorus, pitch, granular effects, reverb and NAM.', llfx + '<section class="wrap selected-modules" id="highlights"><h2>LLFX highlights</h2>' + features + f'<p class="attribution">The library includes original COMPUTE effects and adaptations from EttoreBox and OpenPocket. NEBELMASCHINE uses the NEBULA granular core. RITMIK AMP draws on 0xFX and Swanky Amp. The <a href="{COMPUTE}/blob/main/NOTICE.md">project notices</a> and module sources list credits and licenses.</p></section>' + catalog(data)),
         'future.html': ('Future projects', 'Research into desktop effects and live sound processing.', intro('Future projects', 'Research', 'Experiments in circuit profiling, running LLFX in a DAW, time stretching and analog percussion modeling.') + sections['future']),
         'workbench.html': ('Workbench', 'Notes on designing and playing the instruments.', intro('Workbench', 'Laboratory notes', 'Design notes on speech synthesis, musical articulation and audio processing.') + '<section class="wrap workbench-index" aria-label="All notes">' + note_links() + '</section>'),
         **NOTES,
