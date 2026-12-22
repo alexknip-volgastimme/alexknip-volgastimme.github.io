@@ -94,6 +94,26 @@ def intro(title, label, lead, links=''):
 {tagline}<p class="intro-text">{lead}</p>{links}</header>'''
 
 
+def effects_preview():
+    examples = [
+        ('KENTAUR', 'Overdrive', 'kentaur.png'),
+        ('POLY24', 'Spectral resynthesis', 'poly24.png'),
+        ('NEBELMASCHINE', 'Granular synthesis', 'nebelmaschine.png'),
+        ('PITSCHMASCHINE', 'Pitch sequencer', 'pitschmaschine-sequencer.png'),
+    ]
+    screens = ''.join(
+        f'<figure><img src="assets/pedal-screens/{file}" alt="" width="240" height="240" loading="lazy">'
+        f'<figcaption><strong>{name}</strong>{sound}</figcaption></figure>'
+        for name, sound, file in examples
+    )
+    return f'''<section class="wrap effects-preview" aria-labelledby="effects-title">
+<a href="llfx.html" aria-labelledby="effects-title effects-action">
+<h2 id="effects-title"><span class="eyebrow">Effects library</span>{wordmark("LLFX")}</h2>
+<div class="effects-examples">{screens}</div>
+<span id="effects-action" class="text-link">Explore all effects →</span>
+</a></section>'''
+
+
 def pedal_filmstrip():
     screens = [
         ('computressor.png', 'COMPUTRESSOR controls'),
@@ -169,7 +189,7 @@ def build():
                   f'<div class="links"><a href="{MANUAL}">Player’s manual ↗</a><a href="{STIMM}#downloads">Downloads ↗</a></div>')
     stimm_demo = '''<div class="wrap" id="sound-demo" style="max-width:1000px;margin-bottom:clamp(36px,5vw,80px)"><iframe src="https://www.youtube-nocookie.com/embed/Klf36G87PGs" title="STIMMVERK sound demo" width="560" height="315" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe></div>'''
     compute = intro('COMPUTE', 'Firmware / M-VAVE Black Box', 'Open-source firmware for guitar, bass and experimental sound processing. We measured 0.792 ms from analog input to analog output with three effects running at 48 kHz.',
-                    COMPUTE_WARNING + f'<div class="links"><a href="https://alexknip-volgastimme.github.io/compute-blackbox/">Install / migrate ↗</a><a href="{EDITOR}">Sound Editor ↗</a><a href="https://alexknip-volgastimme.github.io/compute-blackbox/demo.html">Try demo editor ↗</a><a href="#migration">Restore stock ↓</a></div>')
+                    COMPUTE_WARNING + f'<div class="links"><a href="https://alexknip-volgastimme.github.io/compute-blackbox/">Install / migrate ↗</a><a href="{EDITOR}">Sound Editor ↗</a><a href="llfx.html">Explore effects →</a><a href="https://alexknip-volgastimme.github.io/compute-blackbox/demo.html">Try demo editor ↗</a></div>')
     llfx = intro('LLFX', 'Effects library', f'Build a rig from {module_count} modules in the COMPUTE Library. From pitch sequencing, spectral synthesis and granular processing to measured analog pedals, amps and modulation. Install and update each effect separately.',
                  f'<div class="links"><a href="#highlights">Highlights ↓</a><a href="#catalog">COMPUTE catalog ↓</a><a href="{COMPUTE}/tree/main/sdk/llfx">LLFX SDK ↗</a></div>')
     features = ''.join(
@@ -179,7 +199,7 @@ def build():
     pages = {
         'index.html': ('VOLGASTIMME — Independent audio laboratory', 'Independent audio laboratory by Alex Knip. STIMMVERK vocal synthesis, COMPUTE firmware for the M-VAVE Black Box and native LLFX effects.', home()),
         'stimmverk.html': ('STIMMVERK — Vocal Synthesizer VST3', 'Free virtual analog vocal synthesizer for text and keyboard. Play syllables, phonemes and polyphonic choirs inspired by classic speech synthesis.', stimm + figure('stimmverk-voice.png', 'STIMMVERK voice panel and lyric editor', (1000,650), 'voice-panel') + stimm_demo + sections['stimm']),
-        'compute.html': ('COMPUTE — M-VAVE Black Box Custom Firmware', 'Low-latency open-source custom firmware for M-VAVE Black Box (ANNBLACKBOX), with 120+ LLFX effects, NAM, measured pedal models and a browser editor.', compute + figure('compute-hero.webp', 'Illustration of the COMPUTE interface on a Black Box pedal', (560,420), 'pedal-panel') + sections['compute'] + pedal_filmstrip() + figure('compute-editor.png', 'COMPUTE Sound Editor showing grouped PITSCHMASCHINE controls and a compact sequencer', (1001,930), 'editor-panel') + sections['migration'] + sections['status']),
+        'compute.html': ('COMPUTE — M-VAVE Black Box Custom Firmware', 'Low-latency open-source custom firmware for M-VAVE Black Box (ANNBLACKBOX), with 120+ LLFX effects, NAM, measured pedal models and a browser editor.', compute + figure('compute-hero.webp', 'Illustration of the COMPUTE interface on a Black Box pedal', (560,420), 'pedal-panel') + sections['compute'] + pedal_filmstrip() + figure('compute-editor.png', 'COMPUTE Sound Editor showing grouped PITSCHMASCHINE controls and a compact sequencer', (1001,930), 'editor-panel') + sections['migration'] + sections['status'] + effects_preview()),
         'llfx.html': ('LLFX — COMPUTE Effects Library', 'Browse and download native DSP effects for M-VAVE Black Box: modeled pedals and amps, chorus, pitch, granular effects, reverb and NAM.', llfx + '<section class="wrap selected-modules" id="highlights"><h2>LLFX highlights</h2>' + features + f'<p class="attribution">The library includes original COMPUTE effects and adaptations from EttoreBox and OpenPocket. NEBELMASCHINE uses the NEBULA granular core. RITMIK AMP draws on 0xFX and Swanky Amp. The <a href="{COMPUTE}/blob/main/NOTICE.md">project notices</a> and module sources list credits and licenses.</p></section>' + catalog(data)),
         'future.html': ('Future projects', 'Research into desktop effects and live sound processing.', intro('Future projects', 'Research', 'Experiments in circuit profiling, running LLFX in a DAW, time stretching and analog percussion modeling.') + sections['future']),
         'workbench.html': ('Workbench', 'Notes on designing and playing the instruments.', intro('Workbench', 'Laboratory notes', 'Design notes on speech synthesis, musical articulation and audio processing.') + '<section class="wrap workbench-index" aria-label="All notes">' + note_links() + '</section>'),
