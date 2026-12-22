@@ -58,7 +58,7 @@ def wordmark(name):
     return '<span class="llfx-wordmark">LLFX</span>' if name == 'LLFX' else name
 
 
-COMPUTE_TAGLINE = 'Built for the lowest possible latency on the M-VAVE Black Box.'
+COMPUTE_TAGLINE = '<a href="note-latency.html" aria-label="0.792 ms — how we measured analog input-to-output latency">0.792&nbsp;ms</a> · Built for the lowest possible latency.'
 COMPUTE_WARNING = '<div class="development-warning"><strong>Development preview.</strong><span>Read the compatibility and migration notes before installing.</span></div>'
 
 
@@ -70,7 +70,7 @@ def project_row(name, category, description, url):
 def home():
     projects = [
         ('STIMMVERK', 'VST3 instrument', 'Virtual analog vocal synthesis. Each keyboard note voices a syllable of text.', 'stimmverk.html'),
-        ('COMPUTE', 'Pedal firmware', 'Open-source firmware built for the lowest possible latency on the M-VAVE Black Box.', 'compute.html'),
+        ('COMPUTE', 'Pedal firmware', 'Open-source firmware for the M-VAVE Black Box. Analog input to analog output in as little as 0.792&nbsp;ms.', 'compute.html'),
         ('LLFX', 'Effects library', 'Individual DSP modules for COMPUTE, from measured analog pedal models to granular pitch effects.', 'llfx.html'),
         ('Future projects', 'Research', 'Experiments in desktop DSP and time stretching.', 'future.html'),
     ]
