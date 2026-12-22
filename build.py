@@ -96,10 +96,10 @@ def intro(title, label, lead, links=''):
 
 def effects_preview():
     examples = [
-        ('KENTAUR', 'Overdrive', 'kentaur.png'),
         ('POLY24', 'Spectral resynthesis', 'poly24.png'),
         ('NEBELMASCHINE', 'Granular synthesis', 'nebelmaschine.png'),
         ('PITSCHMASCHINE', 'Pitch sequencer', 'pitschmaschine-sequencer.png'),
+        ('KENTAUR', 'Overdrive', 'kentaur.png'),
     ]
     screens = ''.join(
         f'<figure><img src="assets/pedal-screens/{file}" alt="" width="240" height="240" loading="lazy">'
@@ -117,13 +117,13 @@ def effects_preview():
 def pedal_filmstrip():
     screens = [
         ('computressor.png', 'COMPUTRESSOR controls'),
-        ('kentaur.png', 'KENTAUR controls'),
         ('ritmik-amp.png', 'RITMIK AMP EQ'),
         ('chorus-ensemble.png', 'CHORUS ENSEMBLE controls'),
         ('poly24.png', 'POLY24 controls'),
         ('nebelmaschine.png', 'NEBELMASCHINE controls'),
         ('streckwerk-setup.png', 'STRECKWERK SETUP'),
         ('pitschmaschine-sequencer.png', 'PITSCHMASCHINE sequencer'),
+        ('kentaur.png', 'KENTAUR controls'),
     ]
     frames = ''.join(
         f'<img src="assets/pedal-screens/{file}" alt="{label}" width="240" height="240" loading="lazy">'
