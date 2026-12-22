@@ -137,7 +137,7 @@ def catalog(data):
         'CHORUS ENSEMBLE': 'One- to six-voice chorus',
         'ROTORMASCHINE': 'Dual-rotor modulation',
         'MUFF PRO': 'Measured modified Sovtek Big Muff', 'HARMONIK FUZZ': 'Measured Percolator-derived fuzz',
-        'MISTRESS': 'Measured Mooer E-Lady flanger', 'OCTAVER': 'Mono octave synth with Guitar and Bass ranges',
+        'MISTRESS': 'Measured analog flanger', 'OCTAVER': 'Mono octave synth with Guitar and Bass ranges',
         'CABINET': 'Eight cabinets, 50 mic voices and stereo room', 'ROTOVIBE': 'Optical chorus and vibrato',
         'TRANSPOSE': 'Polyphonic transposition with attack control', 'MIC PRE': 'Clean gain, vocal EQ and compression',
         'FET COMP': 'FET compression with independent dry level', 'OPTO COMP': 'Optical compression with independent dry level',
