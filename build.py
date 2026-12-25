@@ -194,7 +194,10 @@ def build():
                  f'<div class="links"><a href="#highlights">Highlights ↓</a><a href="#catalog">COMPUTE catalog ↓</a><a href="{COMPUTE}/tree/main/sdk/llfx">LLFX SDK ↗</a></div>')
     features = ''.join(
         f'<article class="module-feature"><div><p class="eyebrow">{kind}</p><h3>{name}</h3></div>'
-        f'<div><p>{desc}</p><a href="{COMPUTE}/{"blob" if "." in folder else "tree"}/main/modules/pedal-effects/{folder}">{"Module details" if "." in folder else "Module source"} ↗</a></div></article>'
+        f'<div><p>{desc}</p>'
+        + (f'<a href="{COMPUTE}/{"blob" if "." in folder else "tree"}/main/modules/pedal-effects/{folder}">{"Module details" if "." in folder else "Module source"} ↗</a>'
+           if folder else '<a href="#catalog">Browse the catalog ↓</a>')
+        + '</div></article>'
         for name, kind, desc, folder in MODULES)
     pages = {
         'index.html': ('VOLGASTIMME — Independent audio laboratory', 'Independent audio laboratory by Alex Knip. STIMMVERK vocal synthesis, COMPUTE firmware for the M-VAVE Black Box and native LLFX effects.', home()),
