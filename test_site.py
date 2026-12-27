@@ -29,6 +29,11 @@ class Publication(unittest.TestCase):
             html = file.read_text()
             self.assertIn(f'<link rel="canonical" href="{url}">', html)
             self.assertEqual(html.count('<h1>'), 1)
+            card = file.stem if file.stem in ('compute', 'llfx', 'stimmverk') else 'volgastimme'
+            image = f'assets/og-{card}.png'
+            self.assertIn(f'property="og:image" content="{SITE}{image}"', html)
+            self.assertIn(f'name="twitter:image" content="{SITE}{image}"', html)
+            self.assertTrue((ROOT / image).is_file())
             graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html)[1])['@graph']
             if file.name in ('compute.html', 'llfx.html', 'index.html'):
                 self.assertIn(data['version'], html.split('<main')[1])

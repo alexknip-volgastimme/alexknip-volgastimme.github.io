@@ -68,7 +68,17 @@ def structured_data(filename, title, description, data):
     return json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('<', '\\u003c')
 
 
+CARDS = {
+    'compute.html': ('compute', 'COMPUTE custom firmware on the M-VAVE Black Box pedal'),
+    'llfx.html': ('llfx', 'LLFX library with four effect screens from COMPUTE'),
+    'stimmverk.html': ('stimmverk', 'STIMMVERK vocal synthesizer and its VST3 controls'),
+}
+
+
 def layout(filename, title, description, body, data):
+    card, alt = CARDS.get(filename, ('volgastimme', 'VOLGASTIMME independent audio laboratory'))
+    image = f'{SITE}assets/og-{card}.png'
+
     # Set the responsive menu state before rendering the body, even on a slow connection.
     menu = (ROOT / 'assets/menu.js').read_text()
     filters = f'<script src="{asset("assets/site.js")}" defer></script>' if filename == 'llfx.html' else ''
@@ -86,10 +96,12 @@ def layout(filename, title, description, body, data):
 <title>{page_title}</title><meta name="description" content="{escape(description)}">
 <link rel="canonical" href="{canonical}"><meta property="og:url" content="{canonical}">
 <meta property="og:type" content="{'article' if filename in NOTES else 'website'}"><meta property="og:title" content="{page_title}">
-<meta property="og:description" content="{escape(description)}"><meta property="og:image" content="{SITE}assets/og.png">
-<meta property="og:site_name" content="VOLGASTIMME"><meta property="og:image:alt" content="VOLGASTIMME">
+<meta property="og:description" content="{escape(description)}"><meta property="og:image" content="{image}">
+<meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:site_name" content="VOLGASTIMME"><meta property="og:image:alt" content="{escape(alt)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{page_title}">
-<meta name="twitter:description" content="{escape(description)}"><meta name="twitter:image" content="{SITE}assets/og.png">
+<meta name="twitter:description" content="{escape(description)}"><meta name="twitter:image" content="{image}">
+<meta name="twitter:image:alt" content="{escape(alt)}">
 <script type="application/ld+json">{structured_data(filename, title, description, data)}</script>
 <meta name="theme-color" content="#101214"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/aile-text.woff2" as="font" type="font/woff2" crossorigin>
