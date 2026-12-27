@@ -101,8 +101,8 @@ def project_sections(data):
 <p><strong>STRECKWERK</strong> stretches the attack of a note into a sustained pad. <strong>SPEKTRALMASCHINE</strong> rebuilds a sound from up to 32 moving partials. <strong>POLY24</strong> reshapes the input across 24 bands with waveshaping and a resonant filter.</p>
 <p><a href="llfx.html#highlights">Explore the instruments →</a></p>''', 'experimental-sound')
     compute += section('Circuit Profiling', f'''
-<p><strong>AMPERE DISTORTION</strong> started as a one-off, hand-built pedal. The model reproduces the original circuit’s asymmetric clipping. GAIN and BASS feed the same clipping stage, so the bass control changes how hard the low strings distort.</p>
 <p>Circuit Profiling combines schematics with measurements of real pedals and amplifiers. <strong>CHORUS BBD</strong> follows the uneven sweep of a hand-built analog chorus, right down to the loss of treble at longer delay times. A stereo mode extends the original mono design.</p>
+<p><strong>AMPERE DISTORTION</strong> started as a one-off, hand-built pedal. The model reproduces the original circuit’s asymmetric clipping. GAIN and BASS feed the same clipping stage, so the bass control changes how hard the low strings distort.</p>
 <p>Hardware-based amp models cover clean, crunch and high-gain tones. <strong>PLATFORM</strong> offers three tone stacks for clean sounds and the edge of breakup. <strong>CRUNCH 88 AMP</strong> models the X88R crunch channel. <strong>RECTO AMP</strong> and <strong>PV52 AMP</strong> capture the high-gain character of the Mesa/Boogie Dual Rectifier and Peavey 5150 heads.</p>
 <div class="links"><a href="llfx.html#highlights">Explore the models →</a><a href="{COMPUTE}/blob/main/modules/pedal-effects/README.md#ampere-distortion">Inside AMPERE DISTORTION ↗</a></div>''', 'circuit-profiling')
     compute += section('Audio engine &amp; latency', '''
