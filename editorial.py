@@ -118,7 +118,7 @@ def project_sections(data):
     rig += section('Sound Editor', f'''
 <p>Drag effects between parallel paths, edit individual steps in a pitch sequence and switch scenes in the browser. Connect the pedal over USB or Bluetooth. <a href="{EDITOR}#copilot">Copilot</a> keeps performance controls together on one screen.</p>
 <p>The Demo Editor runs on a virtual pedal and saves edits in the browser. The demo is silent.</p>
-<div class="links"><a href="{INSTALLER}demo.html">Try the demo ↗</a><a href="{EDITOR}">Open Sound Editor ↗</a></div>''')
+<div class="links"><a href="{INSTALLER}demo.html">Try the demo ↗</a><a href="{EDITOR}">Open Sound Editor ↗</a></div>''', 'sound-editor')
     live = section('Playing live', f'''
 <p>Keep the amp and cabinet on for a whole song. Start clean in scene A, add chorus in B, switch to drive in C and bring in delay for the solo in D. Each scene switches effects on or off within the same preset, sharing the routing and knob settings.</p>
 <p>Tap HOME to enter LIVE. The two footswitches step through scenes or presets. A long press on the right switch can trigger a pitch glide or freeze a loop. Hold both switches for the tuner.</p>
