@@ -1,0 +1,89 @@
+"""Offline publication checks. Run after build.py."""
+from contextlib import redirect_stdout
+from io import StringIO
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+from tempfile import TemporaryDirectory
+import unittest
+from xml.etree import ElementTree
+
+from build import ROOT, canonical_url
+from distribution import SITE, SNAPSHOT, refresh, snapshot, validate
+
+
+class Publication(unittest.TestCase):
+    def test_pages(self):
+        data = validate(json.loads(SNAPSHOT.read_text()))
+        urls = [node.text for node in ElementTree.parse(ROOT / 'sitemap.xml').iter(
+            '{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+        self.assertEqual(len(urls), len(set(urls)))
+        self.assertTrue(all(url.startswith(SITE) for url in urls))
+        self.assertIn('Sitemap: ' + SITE + 'sitemap.xml', (ROOT / 'robots.txt').read_text())
+        for file in ROOT.glob('*.html'):
+            if file.name.startswith('google'):
+                continue
+            url = canonical_url(file.name)
+            self.assertIn(url, urls)
+            html = file.read_text()
+            self.assertIn(f'<link rel="canonical" href="{url}">', html)
+            self.assertEqual(html.count('<h1>'), 1)
+            graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html)[1])['@graph']
+            if file.name in ('compute.html', 'llfx.html', 'index.html'):
+                self.assertIn(data['version'], html.split('<main')[1])
+                self.assertIn(str(data['total']), html.split('<main')[1])
+            if file.name == 'compute.html':
+                app = next(item for item in graph if item['@type'] == 'SoftwareApplication')
+                self.assertEqual(app['softwareVersion'], data['version'])
+                self.assertIn(f"Basic Pack includes {len(data['basic'])}", html)
+                self.assertNotIn('LIB5 update', html)
+            if file.name == 'llfx.html':
+                self.assertEqual(html.count('scope="row"'), sum(m['origin'] == 'COMPUTE' for m in data['modules']))
+                self.assertNotRegex(html.lower(), 'organoid|zerfallmaschine')
+
+    def test_refresh_and_fallback(self):
+        def encoded(obj):
+            return json.dumps(obj).encode()
+
+        def digest(raw):
+            return sha256(raw).hexdigest()
+
+        row = dict(id=1, name='Effect', category='Comp', origin='COMPUTE',
+                   file='a.llfx', sha256='a'*64)
+        pack = encoded(dict(format=1, modules=[row]))
+        files = {
+            'index.html': b'<script src="installer.js?v=test">',
+            'installer.js?v=test': b'from "./catalog.js"\nfrom "./storage.js"',
+            'storage.js': f'const basicManifestSHA256="{digest(pack)}"'.encode(),
+            'basic/manifest.json': pack,
+            'modules/catalog.json': encoded(dict(format=1, modules=[
+                row, dict(row, id=2, name='Organoid'), dict(row, id=3, minFirmware='1.1.0')])),
+            'modules/pedal-effects-v1/SHA256SUMS': b'',
+        }
+        for version in ('1.0.0', '1.1.0'):
+            prefix = f'firmware/{version}/'
+            packages = []
+            for profile in ('Legacy', 'Modern'):
+                name = profile + '.fwsc'
+                files[prefix + name] = b'package'
+                packages.append(dict(profile=profile, file=name, size=7, layout='LIB6', sha256=digest(b'package')))
+            meta = encoded(dict(product='COMPUTE', version=version, build='b'*12, llfxAbi='1.6', packages=packages))
+            files[prefix + 'manifest.json'] = meta
+            files['catalog.js'] = (f'const builds = [release("{version}", "{digest(meta)}")];'
+                                   'export const defaultVersion = builds[0].version;').encode()
+            data = snapshot(files.__getitem__)
+            self.assertEqual(data['version'], version)
+            self.assertEqual(data['total'], 2 if version == '1.0.0' else 3)
+            self.assertEqual(data['excluded'], 1)
+        files[prefix + 'Modern.fwsc'] = b'corrupt'
+        with self.assertRaises(ValueError):
+            snapshot(files.__getitem__)
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / 'catalog.json'
+            path.write_bytes(encoded(data))
+            def offline(url):
+                raise OSError('offline fixture')
+            with redirect_stdout(StringIO()):
+                self.assertEqual(refresh(offline, path), data)
+            self.assertEqual(path.read_bytes(), encoded(data))

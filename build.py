@@ -6,10 +6,9 @@ from pathlib import Path
 from urllib.parse import quote
 
 from editorial import NOTES, MODULES, STIMM, COMPUTE, MANUAL, SUPPORT_MENU, note_links, project_sections
+from distribution import SITE, EDITOR, INSTALLER, SNAPSHOT, validate
 
 ROOT = Path(__file__).resolve().parent
-SITE = 'https://alexknip-volgastimme.github.io/'
-EDITOR = 'https://alexknip-volgastimme.github.io/compute-blackbox/editor.html'
 NAV = [('Home', 'index.html'), ('STIMMVERK', 'stimmverk.html'), ('COMPUTE', 'compute.html'),
        ('LLFX', 'llfx.html'), ('Workbench', 'workbench.html'), ('Future projects', 'future.html')]
 
@@ -23,7 +22,53 @@ def canonical_url(filename):
     return SITE + ('' if filename == 'index.html' else filename)
 
 
-def layout(filename, title, description, body):
+def structured_data(filename, title, description, data):
+    url = canonical_url(filename)
+    author = {'@type': 'Person', '@id': SITE + '#alex-knip', 'name': 'Alex Knip', 'url': SITE}
+    by = {'@id': author['@id']}
+    website = {'@type': 'WebSite', '@id': SITE + '#website', 'name': 'VOLGASTIMME',
+               'url': SITE, 'creator': by, 'inLanguage': 'en'}
+    page = {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': title,
+            'description': description, 'isPartOf': {'@id': website['@id']}, 'author': by}
+    graph = [website, author, page]
+    if filename != 'index.html':
+        trail = [('VOLGASTIMME', SITE)]
+        if filename in NOTES:
+            trail.append(('Workbench', SITE + 'workbench.html'))
+        trail.append((title.split(' — ')[0], url))
+        graph.append({'@type': 'BreadcrumbList', '@id': url + '#breadcrumbs',
+                      'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': name, 'item': item}
+                                          for i, (name, item) in enumerate(trail, 1)]})
+        page['breadcrumb'] = {'@id': url + '#breadcrumbs'}
+    if filename in ('compute.html', 'stimmverk.html'):
+        pedal = filename == 'compute.html'
+        name = 'COMPUTE' if pedal else 'STIMMVERK'
+        app = {'@type': 'SoftwareApplication', '@id': url + '#software', 'name': name, 'url': url,
+               'author': by, 'description': description, 'applicationCategory': 'MultimediaApplication',
+               'operatingSystem': 'M-VAVE Black Box' if pedal else 'Windows x64',
+               'softwareVersion': data['version'] if pedal else '1.0',
+               'installUrl': INSTALLER if pedal else STIMM + '#downloads',
+               'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}
+        if pedal:
+            app['softwareHelp'] = {'@type': 'CreativeWork', 'url': COMPUTE + '/blob/main/docs/LLP.md'}
+            app['supportingData'] = {'@type': 'DataFeed', 'url': INSTALLER + 'modules/catalog.json',
+                                     'name': 'LLFX catalog', 'mainEntityOfPage': SITE + 'llfx.html'}
+            graph.append({'@type': 'SoftwareSourceCode', '@id': url + '#source', 'name': 'COMPUTE',
+                          'codeRepository': COMPUTE, 'author': by, 'targetProduct': {'@id': app['@id']}})
+        else:
+            app['sameAs'] = STIMM
+            app['softwareHelp'] = {'@type': 'CreativeWork', 'url': MANUAL}
+        graph.append(app)
+        page['mainEntity'] = {'@id': app['@id']}
+    if filename == 'llfx.html':
+        page.update({'@type': 'CollectionPage', 'about': {'@id': SITE + 'compute.html#software'},
+                     'mainEntity': {'@type': 'ItemList', 'name': 'LLFX featured COMPUTE modules',
+                                    'numberOfItems': sum(m['origin'] == 'COMPUTE' for m in data['modules']),
+                                    'itemListElement': [m['name'] for m in data['modules'] if m['origin'] == 'COMPUTE']}})
+    return json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('<', '\\u003c')
+
+
+def layout(filename, title, description, body, data):
     links = []
     for label, url in NAV:
         current = ' aria-current="page"' if filename == url else ''
@@ -39,11 +84,15 @@ def layout(filename, title, description, body):
 <link rel="canonical" href="{canonical}"><meta property="og:url" content="{canonical}">
 <meta property="og:type" content="{'article' if filename in NOTES else 'website'}"><meta property="og:title" content="{page_title}">
 <meta property="og:description" content="{escape(description)}"><meta property="og:image" content="{SITE}assets/og.png">
+<meta property="og:site_name" content="VOLGASTIMME"><meta property="og:image:alt" content="VOLGASTIMME">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{page_title}">
+<meta name="twitter:description" content="{escape(description)}"><meta name="twitter:image" content="{SITE}assets/og.png">
+<script type="application/ld+json">{structured_data(filename, title, description, data)}</script>
 <meta name="theme-color" content="#101214"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/aile-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset('assets/style.css')}"><script src="{asset('assets/site.js')}" defer></script>
 </head><body><a class="skip" href="#main">Skip to content</a>
-<header class="header"><a class="brand" href="index.html" aria-label="Volgastimme home">VOLGA<span>STIMME</span></a>
+<header class="header"><a class="brand" href="index.html" aria-label="VOLGASTIMME home">VOLGA<span>STIMME</span></a>
 <button class="menu-toggle" hidden aria-controls="primary-nav" aria-expanded="false">Menu</button>
 <nav id="primary-nav" aria-label="Main navigation">{''.join(links)}</nav></header>
 <main id="main" tabindex="-1">{body}</main>
@@ -58,8 +107,8 @@ def wordmark(name):
     return '<span class="llfx-wordmark">LLFX</span>' if name == 'LLFX' else name
 
 
-COMPUTE_TAGLINE = '<a href="note-latency.html" aria-label="0.792 ms — how we measured analog input-to-output latency">0.792&nbsp;ms</a> · Built for the lowest possible latency.'
-COMPUTE_WARNING = '<div class="development-warning"><strong>Development preview.</strong><span>Read the compatibility and migration notes before installing.</span></div>'
+COMPUTE_TAGLINE = '<a href="note-latency.html" aria-label="0.792 ms — how we measured analog input-to-output latency">0.792&nbsp;ms</a> · Analog latency at 48 kHz, DMA8.'
+COMPUTE_WARNING = '<div class="development-warning"><strong>Development preview.</strong><span>Check <a href="#development">compatibility and backup instructions</a> before installing.</span></div>'
 
 
 def project_row(name, category, description, url):
@@ -67,11 +116,11 @@ def project_row(name, category, description, url):
 <div><h2>{wordmark(name)}</h2><p>{description}</p></div><span class="row-arrow" aria-hidden="true">→</span></a>'''
 
 
-def home():
+def home(data):
     projects = [
-        ('STIMMVERK', 'VST3 instrument', 'Virtual analog vocal synthesis. Each keyboard note voices a syllable of text.', 'stimmverk.html'),
-        ('COMPUTE', 'Pedal firmware', 'Open-source firmware for the M-VAVE Black Box. Analog input to analog output in as little as 0.792&nbsp;ms.', 'compute.html'),
-        ('LLFX', 'Effects library', 'Individual DSP modules for COMPUTE, from measured analog pedal models to granular pitch effects.', 'llfx.html'),
+        ('STIMMVERK', 'VST3 instrument', 'Free vocal synthesizer for Windows x64. Play a syllable of text with each note.', 'stimmverk.html'),
+        ('COMPUTE', 'Pedal firmware', f'Free, open-source custom firmware for the M-VAVE Black Box. Recommended version {data["version"]}.', 'compute.html'),
+        ('LLFX', 'Effects library', f'{data["total"]} independently installable effects for COMPUTE, from measured pedal models to granular pitch effects.', 'llfx.html'),
         ('Future projects', 'Research', 'Experiments in desktop DSP and time stretching.', 'future.html'),
     ]
     gallery = [('voice-study.webp', 'Four graphic studies of voice and sound'), ('spectrum-study.webp', 'Abstract blue-gray signal study'),
@@ -117,7 +166,6 @@ def effects_preview():
 def pedal_filmstrip():
     screens = [
         ('computressor.png', 'COMPUTRESSOR controls'),
-        ('ritmik-amp.png', 'RITMIK AMP EQ'),
         ('chorus-ensemble.png', 'CHORUS ENSEMBLE controls'),
         ('poly24.png', 'POLY24 controls'),
         ('nebelmaschine.png', 'NEBELMASCHINE controls'),
@@ -134,14 +182,43 @@ def pedal_filmstrip():
 
 def figure(src, alt, size, kind):
     w, h = size
-    return f'''<figure class="image-panel {kind}"><a href="assets/{src}" aria-label="View full-size image: {alt}"><img src="assets/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy"></a></figure>'''
+    loading = 'loading="lazy"' if kind == 'editor-panel' else 'fetchpriority="high"'
+    return f'''<figure class="image-panel {kind}"><a href="assets/{src}" aria-label="View full-size image: {alt}"><img src="assets/{src}" alt="{alt}" width="{w}" height="{h}" {loading}></a></figure>'''
 
 
 def catalog(data):
-    # The promotional site does not feature modules still being worked on.
-    modules = [m for m in data['modules'] if m.get('origin') == 'COMPUTE' and m.get('id') != 1515341389
-               and m['name'].casefold() not in ('zerfallmaschine', 'organoid')]
+    modules = [m for m in data['modules'] if m['origin'] == 'COMPUTE']
     summaries = {
+        'COMPUTRESSOR': 'Compressor with attack, release and dry blend',
+        'ORANGE SQUEEZER': 'Parallel compression with a separate dry level',
+        'MEGA DISTORTION': 'Distortion with gain boost and low-end control',
+        'BLUES DRIVER': 'Overdrive with gain, tone and level',
+        'HM2': 'Distortion with low and high EQ and a dry blend',
+        'PRECISE OD': 'Overdrive with attack, brightness and parallel blend',
+        'MESH 33': 'Boost with adjustable tightness',
+        'ROCKMAN DIST': 'Distortion with a selectable cabinet setting',
+        'CRUNCH 88 AMP': 'Amplifier with presence and depth controls',
+        'XTC AMP': 'Ecstasy-inspired amp with boost',
+        'PV52 AMP': '5150-inspired amp with presence and resonance',
+        'RECTO AMP': 'Dual Rectifier-inspired amp with a three-band tone stack',
+        'BASS DRIVER': 'Bass drive with presence and dry blend',
+        'DI CONSOLE': 'Channel EQ, compression and high and low cuts',
+        'PITSCHLOCK': 'Scale-based pitch correction with glide and formant control',
+        'H910': 'Pitch shifting with delay and feedback',
+        'TREMOLO': 'Tremolo, auto-pan and harmonic modulation',
+        'PHASER': 'Variable stages, feedback and stereo phase',
+        'FLANGER': 'Swept delay with feedback and optional stereo processing',
+        'RING MOD': 'Single or detuned dual carriers with envelope modulation',
+        'DOPPELFILTER': 'Envelope-controlled dual resonant filter',
+        'DIGITAL DELAY': 'Modulated repeats with stereo spread',
+        'REVERB': 'Modulated reverb with pre-delay and width controls',
+        'SPRING': 'Spring reverb with a foot-controlled kick',
+        'ENV SHAPER': 'Attack and decay shaping with a resonant filter',
+        'FRAMERATE': 'Short repeating frames with random timing and pan',
+        'USBMASCHINE': 'USB audio send and return with a mix control',
+        'STEREOTOOL': 'Width, pan, mid/side conversion and polarity inversion',
+        **{model + ' DISTORTION': 'Distortion with three-band EQ and boost'
+           for model in ('JVM', 'PV52', 'RECTO', 'X88', 'XTC')},
         'PITSCHMASCHINE': 'Pitch shifter and 16-step sequencer', 'GLITSCHMASCHINE': 'Stereo stutter and freeze',
         'NEBELMASCHINE': 'Granular freeze', 'SCHWARZLOCH': 'Modulated stereo reverb',
         'STIMMASCHINE': 'External-input formant modulation', 'KENTAUR': 'Overdrive with parallel blend',
@@ -149,8 +226,8 @@ def catalog(data):
         'JVM AMP': 'OD1 channel and power amp', 'PLATFORM': 'Clean to edge of breakup',
         'QUADRAMASCHINE': 'Four-voice polyphonic harmonizer and wavefolder',
         'TOMMY OD': 'Our take on a very distant cousin of the Tube Screamer', 'AMPERE DISTORTION': 'Original circuit, modeled from hardware measurements', 'RED LLAMA': 'Measured CMOS overdrive model',
-        'RITMIK AMP': 'Four-channel preamp', 'CAB IR': 'Impulse-response cabinet convolution',
-        'CAB OPEN': 'Algorithmic speaker models', 'NAM': 'Experimental capture playback',
+        'CAB IR': 'Impulse-response cabinet convolution',
+        'NAM': 'Experimental capture playback',
         'STRECKWERK': 'Attack-triggered loops and granular stretch',
         'POLY24': '24-band waveshaping and experimental resynthesis',
         'SPEKTRALMASCHINE': 'Additive spectral motion',
@@ -162,18 +239,24 @@ def catalog(data):
         'CABINET': 'Eight cabinets, 50 mic voices and stereo room', 'ROTOVIBE': 'Optical chorus and vibrato',
         'TRANSPOSE': 'Polyphonic transposition with attack control', 'MIC PRE': 'Clean gain, vocal EQ and compression',
         'FET COMP': 'FET compression with independent dry level', 'OPTO COMP': 'Optical compression with independent dry level',
+        'HARD GATE': 'Noise gate with adjustable sensitivity and decay', 'MULTIGATE': 'Three-band noise gate',
+        'NIETZSCHE DLY': 'Four-head delay', 'PALINDROM DLY': 'Stereo reverse delay with phrase retrigger',
+        'SCHIM DLY': 'Pitch-shifting delay', 'SCHIMVERB': 'Shimmer reverb',
+        'STUTTER': 'Tempo or free-rate amplitude stutter', 'POLYPITCH': 'Pitch shift with adjustable glide',
+        'POLYOCTAVE': 'Independent upper and lower octave levels', 'POLYHARM': 'Two harmony voices with a dry mix',
+        'FLÜRESCENT MICRO': 'Experimental drum machine', '3 BAND EQ': 'Shelves and a tunable mid bell',
     }
     rows = []
     for module in modules:
         name, category, origin = (escape(module.get(k) or '—') for k in ('name', 'category', 'origin'))
-        url = 'https://alexknip-volgastimme.github.io/compute-blackbox/modules/' + quote(module['file'])
+        url = INSTALLER + 'modules/' + quote(module['file']) + '?sha256=' + module['sha256']
         summary = summaries.get(module['name'])
         detail = f'<small>{summary}</small>' if summary else ''
         rows.append(f'<tr><th scope="row">{name}{detail}</th><td>{category}</td><td>{origin}</td><td><a href="{url}" aria-label="Download {name} LLFX package">.llfx ↓</a></td></tr>')
     categories = sorted({m['category'] for m in modules})
     options = ''.join(f'<option>{escape(category)}</option>' for category in categories)
     return f'''<section class="wrap catalog" id="catalog"><h2>COMPUTE module catalog</h2>
-<p>Download selected native COMPUTE effects here, or browse all {len(data["modules"])} active modules in the <a href="{EDITOR}#library">full COMPUTE library</a>.</p>
+<p>Download {len(modules)} featured COMPUTE modules here, or browse all {data["total"]} compatible effects in the <a href="{EDITOR}#library">full COMPUTE library</a>.</p>
 <div class="catalog-tools" hidden><div><label for="module-search">Find a module</label><input type="search" id="module-search" placeholder="Module name"></div>
 <div><label for="module-category">Category</label><select id="module-category"><option value="">All categories</option>{options}</select></div></div>
 <p class="catalog-status" role="status" id="catalog-status"></p>
@@ -183,38 +266,42 @@ def catalog(data):
 
 
 def build():
-    data = json.loads((ROOT / 'assets/catalog.json').read_text())
-    module_count = len(data['modules'])
-    sections = project_sections(module_count)
-    stimm = intro('STIMMVERK', 'VST3 instrument', 'STIMMVERK builds on the analogue vocal tracts and speech chips of the 20th century and takes them into polyphony. Play a syllable with each note, or hold a chord and let a whole choir speak the line.',
+    data = validate(json.loads(SNAPSHOT.read_text()))
+    module_count, basic, version = data['total'], len(data['basic']), data['version']
+    sections = project_sections(data)
+    stimm = intro('STIMMVERK', 'VST3 instrument', 'STIMMVERK is a free vocal and speech synthesizer VST3 for Windows x64. Type a line, play one syllable per note or let a whole choir sing the words. Its voices draw on vintage speech chips and the Votrax VS-6.',
                   f'<div class="links"><a href="{MANUAL}">Player’s manual ↗</a><a href="{STIMM}#downloads">Downloads ↗</a></div>')
     stimm_demo = '''<div class="wrap" id="sound-demo" style="max-width:1000px;margin-bottom:clamp(36px,5vw,80px)"><iframe src="https://www.youtube-nocookie.com/embed/Klf36G87PGs" title="STIMMVERK sound demo" width="560" height="315" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe></div>'''
-    compute = intro('COMPUTE', 'Firmware / M-VAVE Black Box', 'Open-source firmware for guitar, bass and experimental sound processing.',
-                    COMPUTE_WARNING + f'<div class="links"><a href="https://alexknip-volgastimme.github.io/compute-blackbox/">Install / migrate ↗</a><a href="{EDITOR}">Sound Editor ↗</a><a href="llfx.html">Explore effects →</a><a href="https://alexknip-volgastimme.github.io/compute-blackbox/demo.html">Try demo editor ↗</a></div>')
-    llfx = intro('LLFX', 'Effects library', f'Build a rig from {module_count} modules in the COMPUTE Library. From pitch sequencing, spectral synthesis and granular processing to measured analog pedals, amps and modulation. Install and update each effect separately.',
-                 f'<div class="links"><a href="#highlights">Highlights ↓</a><a href="#catalog">COMPUTE catalog ↓</a><a href="{COMPUTE}/tree/main/sdk/llfx">LLFX SDK ↗</a></div>')
+    compute = intro('COMPUTE', 'Firmware / M-VAVE Black Box',
+                    'COMPUTE is free, open-source custom firmware for the M-VAVE Black Box guitar and bass pedal. Developed by Alex Knip (VOLGASTIMME), it offers low-latency processing, individually installable effects, parallel routing and a browser editor.',
+                    COMPUTE_WARNING + f'''<div class="links"><a href="{INSTALLER}">Install {version} ↗</a><a href="{EDITOR}">Sound Editor ↗</a><a href="llfx.html">LLFX library →</a><a href="{INSTALLER}demo.html">Demo Editor ↗</a><a href="{COMPUTE}/blob/main/docs/LLP.md">Player’s guide ↗</a><a href="{COMPUTE}">Source ↗</a><a href="#faq">FAQ ↓</a></div>''')
+    llfx = intro('LLFX', 'Effects library',
+                 'LLFX is the native effects format for <a href="compute.html">COMPUTE</a> on the M-VAVE Black Box. Each module contains the audio processing code and its controls. Install, update or remove individual effects in Sound Editor without reflashing the pedal.',
+                 f'''<div class="links"><a href="#highlights">Highlights ↓</a><a href="#catalog">Catalog ↓</a><a href="{EDITOR}#library">Sound Editor ↗</a><a href="{INSTALLER}demo.html">Demo Editor ↗</a><a href="{COMPUTE}/tree/main/sdk/llfx">LLFX SDK ↗</a></div>
+<p class="attribution">COMPUTE {version} supports {module_count} library effects. The optional <a href="compute.html#basic-pack">Basic Pack</a> includes {basic}. To add one, open Library, select the module and install it, then add it to your chain. Each instance has its own settings and processing state. <a href="note-llfx.html">How LLFX works →</a></p>''')
+    active = {m['name'] for m in data['modules']}
     features = ''.join(
         f'<article class="module-feature"><div><p class="eyebrow">{kind}</p><h3>{name}</h3></div>'
         f'<div><p>{desc}</p>'
         + (f'<a href="{COMPUTE}/{"blob" if "." in folder else "tree"}/main/modules/pedal-effects/{folder}">{"Module details" if "." in folder else "Module source"} ↗</a>'
            if folder else '<a href="#catalog">Browse the catalog ↓</a>')
         + '</div></article>'
-        for name, kind, desc, folder in MODULES)
+        for name, kind, desc, folder in MODULES if name in active or name == 'AMP MODELING')
     pages = {
-        'index.html': ('VOLGASTIMME — Independent audio laboratory', 'Independent audio laboratory by Alex Knip. STIMMVERK vocal synthesis, COMPUTE firmware for the M-VAVE Black Box and native LLFX effects.', home()),
-        'stimmverk.html': ('STIMMVERK — Vocal Synthesizer VST3', 'Free virtual analog vocal synthesizer for text and keyboard. Play syllables, phonemes and polyphonic choirs inspired by classic speech synthesis.', stimm + figure('stimmverk-voice.png', 'STIMMVERK voice panel and lyric editor', (1000,650), 'voice-panel') + stimm_demo + sections['stimm']),
-        'compute.html': ('COMPUTE — M-VAVE Black Box Custom Firmware', 'Low-latency open-source custom firmware for M-VAVE Black Box (ANNBLACKBOX), with 120+ LLFX effects, NAM, measured pedal models and a browser editor.', compute + figure('compute-hero.webp', 'Illustration of the COMPUTE interface on a Black Box pedal', (560,420), 'pedal-panel') + sections['compute'] + pedal_filmstrip() + figure('compute-editor.png', 'COMPUTE Sound Editor showing grouped PITSCHMASCHINE controls and a compact sequencer', (1001,930), 'editor-panel') + sections['migration'] + sections['status'] + effects_preview()),
-        'llfx.html': ('LLFX — COMPUTE Effects Library', 'Browse and download native DSP effects for M-VAVE Black Box: modeled pedals and amps, chorus, pitch, granular effects, reverb and NAM.', llfx + '<section class="wrap selected-modules" id="highlights"><h2>LLFX highlights</h2>' + features + f'<p class="attribution">The library includes original COMPUTE effects and adaptations from EttoreBox and OpenPocket. NEBELMASCHINE uses the NEBULA granular core. RITMIK AMP draws on 0xFX and Swanky Amp. The <a href="{COMPUTE}/blob/main/NOTICE.md">project notices</a> and module sources list credits and licenses.</p></section>' + catalog(data)),
+        'index.html': ('VOLGASTIMME — Independent audio laboratory', 'Independent audio laboratory by Alex Knip. STIMMVERK vocal synthesis, COMPUTE firmware for the M-VAVE Black Box and native LLFX effects.', home(data)),
+        'stimmverk.html': ('STIMMVERK — Free Vocal Synthesizer VST3 for Windows', 'Turn text into singing, electronic speech and polyphonic choirs with STIMMVERK, a free Windows x64 VST3 instrument inspired by the Votrax VS-6.', stimm + figure('stimmverk-voice.png', 'STIMMVERK voice panel and lyric editor', (1000,650), 'voice-panel') + stimm_demo + sections['stimm']),
+        'compute.html': ('COMPUTE — M-VAVE Black Box Custom Firmware', f'Install COMPUTE {version} on a compatible M-VAVE Black Box (ANNBLACKBOX). Explore {module_count} LLFX effects, the browser editor, backups and stock firmware recovery.', compute + figure('compute-hero.webp', 'Illustration of the COMPUTE interface on a Black Box pedal', (560,420), 'pedal-panel') + sections['migration'] + sections['compute'] + pedal_filmstrip() + figure('compute-editor.png', 'COMPUTE Sound Editor showing grouped PITSCHMASCHINE controls and a compact sequencer', (1001,930), 'editor-panel') + sections['status'] + effects_preview()),
+        'llfx.html': ('LLFX — COMPUTE Effects Library', f'Browse {module_count} LLFX effects for COMPUTE on the M-VAVE Black Box. Download individual modules or install the {basic}-effect Basic Pack. Find the SDK and Sound Editor.', llfx + '<section class="wrap selected-modules" id="highlights"><h2>LLFX highlights</h2>' + features + f'<p class="attribution">The library includes original COMPUTE effects and adaptations from EttoreBox and OpenPocket. NEBELMASCHINE uses the NEBULA granular core. The <a href="{COMPUTE}/blob/main/NOTICE.md">project notices</a> and module sources list credits and licenses.</p></section>' + catalog(data)),
         'future.html': ('Future projects', 'Research into desktop effects and live sound processing.', intro('Future projects', 'Research', 'Experiments in circuit profiling, running LLFX in a DAW, time stretching and analog percussion modeling.') + sections['future']),
         'workbench.html': ('Workbench', 'Notes on designing and playing the instruments.', intro('Workbench', 'Laboratory notes', 'Design notes on speech synthesis, musical articulation and audio processing.') + '<section class="wrap workbench-index" aria-label="All notes">' + note_links() + '</section>'),
         **NOTES,
     }
     for filename, (title, desc, body) in pages.items():
-        (ROOT / filename).write_text(layout(filename, title, desc, body), encoding='utf-8')
+        (ROOT / filename).write_text(layout(filename, title, desc, body, data), encoding='utf-8')
 
     urls = [canonical_url(filename) for filename in pages]
-    # The installer, sound editor and controller editor live in the public project site.
-    urls += [SITE + 'compute-blackbox/', EDITOR, SITE + 'compute-blackbox/chocolate.html']
+    # Public tools live on the project site. Verification files are never pages.
+    urls += [INSTALLER, EDITOR, INSTALLER + 'chocolate.html', INSTALLER + 'demo.html']
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' \
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' \
         + ''.join(f'  <url><loc>{escape(url)}</loc></url>\n' for url in urls) \

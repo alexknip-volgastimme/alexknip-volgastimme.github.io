@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '17 4 * * 1'
+    - cron: '17 4 * * *'
 permissions:
   contents: read
   pages: write
@@ -15,23 +15,22 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
-      - name: Refresh LLFX metadata
+      - name: Refresh verified installer and library data
+        run: python3 distribution.py
+      - name: Generate and check static pages
         run: |
-          if curl -fsSL --retry 2 https://raw.githubusercontent.com/alexknip-volgastimme/compute-blackbox/main/web/modules/catalog.json -o /tmp/catalog.json &&
-             python3 -c 'import json; m=json.load(open("/tmp/catalog.json"))["modules"]; assert isinstance(m,list) and m and all(all(isinstance(x.get(k),str) and x[k] for k in ("name","category","file")) for x in m)'; then
-            # Keep not-yet-promoted modules out of the public site catalog.
-            python3 -c 'import json; d=json.load(open("/tmp/catalog.json")); d["modules"]=[m for m in d["modules"] if m.get("id") != 1515341389 and m["name"].casefold() not in ("zerfallmaschine", "organoid")]; print(json.dumps(d, ensure_ascii=False, indent=2))' > assets/catalog.json
-          else
-            echo "Using checked-in catalog"
-          fi
-      - name: Generate static pages
-        run: python3 build.py
+          python3 build.py
+          python3 -m unittest
+          mkdir public
+          cp -R assets *.html robots.txt sitemap.xml public/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: public
   deploy:
     needs: build
     runs-on: ubuntu-latest

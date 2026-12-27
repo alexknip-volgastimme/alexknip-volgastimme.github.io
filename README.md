@@ -1,6 +1,8 @@
 # VOLGASTIMME site
 
-A static, dependency-free website for GitHub Pages. Edit page content in `build.py`, run `python3 build.py`, and commit the generated HTML. Styles and the LLFX filter live in `assets/`. The deployment workflow refreshes the LLFX catalog from COMPUTE, falling back to the checked-in snapshot if unavailable. Images of product interfaces are from the respective public project repositories. Relative paths support both project Pages and a custom domain.
+A static, dependency-free website for GitHub Pages. Edit `build.py` and `editorial.py`, run `python3 build.py` and `python3 -m unittest`, then commit the generated HTML. Styles and the LLFX filter live in `assets/`.
+
+Pages runs on main pushes, manual dispatch and daily at 04:17 UTC. Run `python3 distribution.py` to refresh `assets/catalog.json` from the public installer and library before an offline build. The snapshot holds the Recommended version, build, ABI, compatible library total and Basic Pack IDs. Promotion exclusions apply to displayed modules. An invalid refresh retains the last deployed snapshot. If both endpoints fail, local builds use the checked-in snapshot and Actions leaves the live site intact.
 
 To publish, configure GitHub Pages to use GitHub Actions as its source and push to `main`.
 
