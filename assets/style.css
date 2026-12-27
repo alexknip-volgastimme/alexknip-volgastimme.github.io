@@ -101,37 +101,8 @@ footer p { margin-top: 6px; color: var(--muted); font-size: 13px; }
 .image-panel a, .image-panel img { display: block; width: fit-content; max-width: 100%; margin: auto; }
 .image-panel a { cursor: zoom-in; }
 .image-panel img { height: auto; }
-/* Keep the controls in place when switching between screenshots of different heights. */
-html:has(.editor-panel:focus-within) { overflow-anchor: none; }
-.editor-panel {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  min-width: 0;
-  max-width: 1030px;
-  padding: 0;
-  border: 0;
-  margin-block: 0 clamp(36px, 5vw, 80px);
-}
-.editor-panel input { position: absolute; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; }
-.editor-panel label {
-  text-align: center;
-  white-space: nowrap;
-  cursor: pointer;
-  padding-block: 14px;
-  font-size: clamp(11px, 3.2vw, 16px);
-  color: var(--muted);
-  border-bottom: 2px solid var(--rule);
-}
-.editor-panel label:hover, .editor-panel input:checked + label {
-  color: var(--paper);
-  background: var(--steel);
-  border-color: var(--accent);
-}
-.editor-panel input:focus-visible + label { outline: 2px solid #aac6e1; outline-offset: -2px; }
-.editor-panel a { display: none; grid-column: 1 / -1; grid-row: 2; cursor: zoom-in; }
-.editor-panel input:checked + label + a { display: block; }
-.editor-panel img { display: block; width: 100%; height: auto; }
+.editor-panel { margin-top: 16px; }
+.editor-panel img { max-height: 760px; width: auto; object-fit: contain; }
 .editorial-section { padding-block: clamp(28px, 3.5vw, 58px); }
 .editorial-body, .module-feature p, .note-body, .attribution { color: #c3cccf; }
 .editorial-body, .module-feature > div:last-child { max-width: 66ch; }

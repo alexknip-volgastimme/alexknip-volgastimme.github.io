@@ -197,23 +197,8 @@ def pedal_filmstrip():
 
 def figure(src, alt, size, kind):
     w, h = size
-    return f'''<figure class="image-panel {kind}"><a href="assets/{src}" aria-label="View full-size image: {alt}"><img src="assets/{src}" alt="{alt}" width="{w}" height="{h}" fetchpriority="high"></a></figure>'''
-
-
-def editor_gallery():
-    screens = [
-        ('POLYSYNTH', 'compute-editor-polysynth.png', 1473, 'oscillators, filter and modulation matrix'),
-        ('PITSCHMASCHINE', 'compute-editor.png', 1214, '16-step pitch sequencer'),
-        ('CLASSIC FUZZ', 'compute-editor-classic-fuzz.png', 890, 'drive, bias and transistor controls'),
-    ]
-    items = []
-    for index, (name, filename, height, controls) in enumerate(screens):
-        src = asset('assets/' + filename)
-        checked = ' checked' if index == 0 else ''
-        items.append(f'''<input type="radio" name="editor-screen" id="screen-{index}"{checked}>
-<label for="screen-{index}">{name}</label>
-<a href="{src}" aria-label="View {name} full size"><img src="{src}" width="1238" height="{height}" loading="lazy" alt="{name} in Sound Editor with {controls}"></a>''')
-    return '<fieldset class="editor-panel wrap" aria-label="Sound Editor screenshots">' + '\n'.join(items) + '</fieldset>'
+    loading = 'loading="lazy"' if kind == 'editor-panel' else 'fetchpriority="high"'
+    return f'''<figure class="image-panel {kind}"><a href="assets/{src}" aria-label="View full-size image: {alt}"><img src="assets/{src}" alt="{alt}" width="{w}" height="{h}" {loading}></a></figure>'''
 
 
 def catalog(data):
@@ -307,7 +292,7 @@ def build():
                     f'''<div class="links"><a href="{INSTALLER}">Install COMPUTE {version} ↗</a><a href="{INSTALLER}demo.html">Try the demo ↗</a><a href="llfx.html">LLFX library →</a><a href="{EDITOR}">Sound Editor ↗</a><a href="{COMPUTE}/blob/main/docs/LLP.md#pedal">Player’s guide ↗</a><a href="{COMPUTE}">Source ↗</a></div>''')
     compute += figure('compute-hero.webp', 'Illustration of the COMPUTE interface on a Black Box pedal', (560,420), 'pedal-panel')
     compute += sections['compute'] + effects_preview() + sections['rig']
-    compute += editor_gallery()
+    compute += figure('compute-editor.png', 'PITSCHMASCHINE in Sound Editor with a 16-step pitch sequence', (1001,930), 'editor-panel')
     compute += pedal_filmstrip() + sections['live'] + sections['install'] + sections['status']
     llfx = intro('LLFX', 'Effects library',
                  'LLFX is the native effects format for <a href="compute.html">COMPUTE</a> on the M-VAVE Black Box. Each module contains the audio processing code and its controls. Install, update or remove individual effects in Sound Editor without reflashing the pedal.',
