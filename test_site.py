@@ -42,7 +42,10 @@ class Publication(unittest.TestCase):
                 app = next(item for item in graph if item['@type'] == 'SoftwareApplication')
                 self.assertEqual(app['softwareVersion'], data['version'])
                 self.assertIn(f"Basic Pack includes {len(data['basic'])}", html)
-                self.assertNotIn('LIB5 update', html)
+                headings = re.findall(r'<h2>(.*?)</h2>', html)
+                self.assertEqual(headings[:3], [
+                    'Experimental sound', 'Circuit Profiling', 'Audio engine &amp; latency'])
+                self.assertNotRegex(html, r'\bLIB[56]\b|Migration Tool|Restore Stock')
             if file.name == 'llfx.html':
                 self.assertEqual(html.count('scope="row"'), sum(m['origin'] == 'COMPUTE' for m in data['modules']))
                 self.assertNotRegex(html.lower(), 'organoid|zerfallmaschine')
