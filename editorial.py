@@ -121,10 +121,11 @@ def project_sections(data):
 <p><a href="{docs}LLP.md">Player’s guide ↗</a></p>''')
     compute += section('Audio engine and latency', f'''
 <p>The 48 kHz LL Modular Engine runs synchronous effects on the current audio block. A second core can handle wet paths, convolution tails or analysis and synthesis. These tasks share processing resources.</p>
-<p>With Adaptive DMA set to MINIMAL, the engine adjusts the buffer to the active chain. FIXED offers 8, 16, 32, 64 or 128 frames. A preliminary analog input-to-output test on hardware measured <a href="note-latency.html">0.792 ms with three effects at DMA8</a>. Buffer size and the algorithms in a preset both affect latency.</p>
+<p>With Adaptive DMA set to MINIMAL, the engine adjusts the buffer to the active chain. The pedal remembers measured processing costs for LLFX across preset changes, edits and power cycles. LIB6 can reclaim the 4 KiB cache when storage is needed. FIXED offers 8, 16, 32, 64 or 128 frames.</p>
+<p>A preliminary analog input-to-output test on hardware measured <a href="note-latency.html">0.792 ms with three effects at DMA8</a>. Buffer size and the algorithms in a preset both affect latency.</p>
 <p><strong>Master EQ</strong> gives the stereo output three global, selectable EQ settings plus OFF. Adjust the low and high shelves and the mid bell after the chain, before Master volume. For EQ inside a preset, use 3 BAND EQ.</p>''')
     compute += section('MIDI and USB Audio', f'''
-<p>Use USB or Bluetooth LE MIDI for preset changes, scene selection and effect commands. Map expression to parameters, sync to MIDI Clock or tap the tempo. Program Change 0–39 selects positions in the active bank.</p>
+<p>Use USB or Bluetooth LE MIDI for preset changes, scene selection and effect commands. Map expression to parameters, sync to MIDI Clock or tap the tempo. Program Change 0–39 selects positions in the active bank. For MIDI-controlled voices, the pedal waits for a complete USB chord message batch before updating the notes.</p>
 <p>USB Audio can record the dry input, the signal after the gate or the processed stereo output. Send playback through the effects or mix it at the output. Disable DAW monitoring when routing a recorded output back into the chain to avoid feedback. An open USB Audio stream locks the DMA size, even during silence.</p>
 <p>Testing of sustained USB audio loads, wireless reconnection and complex chains on physical pedals continues.</p>
 <div class="links"><a href="{docs}MIDI-CONTROL.md">MIDI control ↗</a><a href="{docs}LLP.md#usb-audio">USB routing ↗</a></div>''')

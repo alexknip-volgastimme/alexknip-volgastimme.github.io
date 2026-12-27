@@ -69,6 +69,9 @@ def structured_data(filename, title, description, data):
 
 
 def layout(filename, title, description, body, data):
+    # Set the responsive menu state before rendering the body, even on a slow connection.
+    menu = (ROOT / 'assets/menu.js').read_text()
+    filters = f'<script src="{asset("assets/site.js")}" defer></script>' if filename == 'llfx.html' else ''
     links = []
     for label, url in NAV:
         current = ' aria-current="page"' if filename == url else ''
@@ -90,11 +93,12 @@ def layout(filename, title, description, body, data):
 <script type="application/ld+json">{structured_data(filename, title, description, data)}</script>
 <meta name="theme-color" content="#101214"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/aile-text.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{asset('assets/style.css')}"><script src="{asset('assets/site.js')}" defer></script>
+<link rel="preload" href="assets/fonts/aile-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{asset('assets/style.css')}">{filters}
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="header"><a class="brand" href="index.html" aria-label="VOLGASTIMME home">VOLGA<span>STIMME</span></a>
 <button class="menu-toggle" hidden aria-controls="primary-nav" aria-expanded="false">Menu</button>
-<nav id="primary-nav" aria-label="Main navigation">{''.join(links)}</nav></header>
+<nav id="primary-nav" aria-label="Main navigation">{''.join(links)}</nav></header><script>{menu}</script>
 <main id="main" tabindex="-1">{body}</main>
 <footer id="support"><div><a class="brand" href="index.html">VOLGA<span>STIMME</span></a><p>© Alex Knip · <a href="https://www.instagram.com/volgastimme/">Instagram</a></p></div><div>{SUPPORT_MENU}<p>Donations support independent development.</p></div></footer>
 </body></html>
@@ -301,7 +305,7 @@ def build():
 
     urls = [canonical_url(filename) for filename in pages]
     # Public tools live on the project site. Verification files are never pages.
-    urls += [INSTALLER, EDITOR, INSTALLER + 'chocolate.html', INSTALLER + 'demo.html']
+    urls += [INSTALLER, EDITOR, INSTALLER + 'chocolate.html']
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' \
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' \
         + ''.join(f'  <url><loc>{escape(url)}</loc></url>\n' for url in urls) \
