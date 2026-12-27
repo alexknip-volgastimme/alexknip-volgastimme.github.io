@@ -95,16 +95,16 @@ def project_sections(data):
     names = {m['id']: escape(m['name']) for m in data['modules']}
     contents = ', '.join(names[i] for i in data['basic'])
     docs = COMPUTE + '/blob/main/docs/'
-    compute = section('Circuit Profiling', f'''
-<p><strong>AMPERE DISTORTION</strong> started as a one-off, hand-built pedal. The model reproduces the original circuit’s asymmetric clipping. GAIN and BASS feed the same clipping stage, so the bass control changes how hard the low strings distort.</p>
-<p>Circuit Profiling combines schematics with measurements of real pedals. <strong>CHORUS BBD</strong> follows the uneven sweep of a hand-built analog chorus, right down to the loss of treble at longer delay times. A stereo mode extends the original mono design.</p>
-<p>For a full rig, run AMPERE DISTORTION into a clean <strong>PLATFORM</strong> amp, pick a close-mic sound in <strong>CABINET</strong> and add CHORUS BBD in stereo.</p>
-<div class="links"><a href="llfx.html#highlights">Explore the models →</a><a href="{COMPUTE}/blob/main/modules/pedal-effects/README.md#ampere-distortion">Inside AMPERE DISTORTION ↗</a></div>''', 'circuit-profiling')
-    compute += section('Experimental sound', '''
+    compute = section('Experimental sound', '''
 <p><strong>PITSCHMASCHINE</strong> shifts a held chord through a 16-step sequence. With retrigger enabled, each new pick attack starts the pattern again.</p>
 <p>Freeze a chord in <strong>NEBELMASCHINE</strong> and play a melody over the moving grains. The dry signal stays live while the grains spread across the stereo field.</p>
 <p><strong>STRECKWERK</strong> stretches the attack of a note into a sustained pad. <strong>SPEKTRALMASCHINE</strong> rebuilds a sound from up to 32 moving partials. <strong>POLY24</strong> reshapes the input across 24 bands with waveshaping and a resonant filter.</p>
 <p><a href="llfx.html#highlights">Explore the instruments →</a></p>''', 'experimental-sound')
+    compute += section('Circuit Profiling', f'''
+<p><strong>AMPERE DISTORTION</strong> started as a one-off, hand-built pedal. The model reproduces the original circuit’s asymmetric clipping. GAIN and BASS feed the same clipping stage, so the bass control changes how hard the low strings distort.</p>
+<p>Circuit Profiling combines schematics with measurements of real pedals. <strong>CHORUS BBD</strong> follows the uneven sweep of a hand-built analog chorus, right down to the loss of treble at longer delay times. A stereo mode extends the original mono design.</p>
+<p>For a full rig, run AMPERE DISTORTION into a clean <strong>PLATFORM</strong> amp, pick a close-mic sound in <strong>CABINET</strong> and add CHORUS BBD in stereo.</p>
+<div class="links"><a href="llfx.html#highlights">Explore the models →</a><a href="{COMPUTE}/blob/main/modules/pedal-effects/README.md#ampere-distortion">Inside AMPERE DISTORTION ↗</a></div>''', 'circuit-profiling')
     compute += section('Audio engine &amp; latency', '''
 <p>The 48 kHz LL Modular Engine processes compatible effects in the same audio block. Several drives and filters can run in series without adding a buffer of delay at every stage.</p>
 <p>A hardware test with three effects active and an eight-frame buffer measured <strong>38 samples (0.792 ms)</strong> from analog input to analog output. All four test impulses returned the same result.</p>

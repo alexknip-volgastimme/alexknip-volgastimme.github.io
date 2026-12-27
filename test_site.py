@@ -44,7 +44,7 @@ class Publication(unittest.TestCase):
                 self.assertIn(f"Basic Pack includes {len(data['basic'])}", html)
                 headings = re.findall(r'<h2>(.*?)</h2>', html)
                 self.assertEqual(headings[:3], [
-                    'Circuit Profiling', 'Experimental sound', 'Audio engine &amp; latency'])
+                    'Experimental sound', 'Circuit Profiling', 'Audio engine &amp; latency'])
                 self.assertNotRegex(html, r'\bLIB[56]\b|Migration Tool|Restore Stock')
             if file.name == 'llfx.html':
                 self.assertEqual(html.count('scope="row"'), sum(m['origin'] == 'COMPUTE' for m in data['modules']))
