@@ -1,4 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 21 234 30" role="img" aria-label="COMPUTE">
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="48" viewBox="0 0 27 6" role="img" aria-label="COMPUTE">
   <title>COMPUTE</title>
-  <path fill="#ffcf00" transform="translate(8 8)" shape-rendering="crispEdges" d="M13 13h12v6h-12z M49 13h12v6h-12z M79 13h6v6h-6z M103 13h6v6h-6z M121 13h18v6h-18z M157 13h6v6h-6z M175 13h6v6h-6z M193 13h18v6h-18z M223 13h18v6h-18z M7 19h6v6h-6z M25 19h6v6h-6z M43 19h6v6h-6z M61 19h6v6h-6z M79 19h12v6h-12z M97 19h12v6h-12z M121 19h6v6h-6z M139 19h6v6h-6z M157 19h6v6h-6z M175 19h6v6h-6z M199 19h6v6h-6z M223 19h6v6h-6z M7 25h6v6h-6z M43 25h6v6h-6z M61 25h6v6h-6z M79 25h6v6h-6z M91 25h6v6h-6z M103 25h6v6h-6z M121 25h18v6h-18z M157 25h6v6h-6z M175 25h6v6h-6z M199 25h6v6h-6z M223 25h18v6h-18z M7 31h6v6h-6z M25 31h6v6h-6z M43 31h6v6h-6z M61 31h6v6h-6z M79 31h6v6h-6z M103 31h6v6h-6z M121 31h6v6h-6z M157 31h6v6h-6z M175 31h6v6h-6z M199 31h6v6h-6z M223 31h6v6h-6z M13 37h12v6h-12z M49 37h12v6h-12z M79 37h6v6h-6z M103 37h6v6h-6z M121 37h6v6h-6z M163 37h12v6h-12z M199 37h6v6h-6z M223 37h18v6h-18z"/>
+  <!-- Pono 048, the 27 × 6 startup bitmap in firmware/hardware/boot_logo.h -->
+  <g fill="#ffcf00" shape-rendering="crispEdges">
+    <path d="M1 0h2v1H1zM0 1h1v4h2v1H0z"/>
+    <path fill-rule="evenodd" d="M5 0h1v1h1v4H6v1H5V5H4V1h1zM5 1v4h1V1z"/>
+    <path d="M8 0h1v1h1V0h1v6h-1V3H9v3H8z"/>
+    <path d="M12 0h2v1h-1v1h1V1h1v2h-2v3h-1z"/>
+    <path d="M16 0h1v5h1V0h1v6h-3z"/>
+    <path d="M20 0h3v1h-1v5h-1V1h-1z"/>
+    <path d="M24 0h3v1h-2v1h2v1h-2v2h2v1h-3z"/>
+  </g>
 </svg>
