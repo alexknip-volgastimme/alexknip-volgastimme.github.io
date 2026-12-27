@@ -251,7 +251,7 @@ def catalog(data):
         'ROTORMASCHINE': 'Dual-rotor modulation',
         'MUFF PRO': 'Measured modified Sovtek Big Muff', 'HARMONIK FUZZ': 'Measured Percolator-derived fuzz',
         'MISTRESS': 'Measured analog flanger', 'OCTAVER': 'Mono octave synth with Guitar and Bass ranges',
-        'CABINET': 'Eight cabinets, 50 mic voices and stereo room', 'ROTOVIBE': 'Optical chorus and vibrato',
+        'CABINET': '11 cabinets, 58 cab and mic combinations, stereo room', 'ROTOVIBE': 'Optical chorus and vibrato',
         'TRANSPOSE': 'Polyphonic transposition with attack control', 'MIC PRE': 'Clean gain, vocal EQ and compression',
         'FET COMP': 'FET compression with independent dry level', 'OPTO COMP': 'Optical compression with independent dry level',
         'HARD GATE': 'Noise gate with adjustable sensitivity and decay', 'MULTIGATE': 'Three-band noise gate',

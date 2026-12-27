@@ -53,7 +53,7 @@ MODULES = [
     ("SPEKTRALMASCHINE", "Additive synthesis · experimental", "Captures a spectrum and resynthesizes up to 32 partials, with spectral glide, moving stereo positions, a variable partial count and a momentary hold. CPU1 renders the wet signal.", "SPEKTRALMASCHINE.md"),
     ("HARMONIK FUZZ", "Circuit Profiling · original design", "A measured model of a hand-built, four-knob Harmonic Percolator-derived fuzz. The coupled nonlinear stages reproduce its asymmetric clipping and approximate the pedal’s recovery after overload.", "harmonik-fuzz"),
     ("STRECKWERK", "Loop / granular stretch", "Captures a fragment on an attack and transforms it into overlapping loops, granular stretches or sustained pads. Variable windows, random stretch and retrigger make the captured sound playable.", "streckwerk"),
-    ("CABINET", "Speaker / room modeling", "Eight guitar and bass cabinets, 50 fitted close-mic voices and adjustable stereo early room reflections. A compact filter model, with the room path inactive at zero Room.", "cabinet"),
+    ("CABINET", "Speaker / room modeling", "11 guitar and bass cabinets with 58 cabinet and mic combinations. Shift the cabinet resonances, shape the lows and highs, and adjust the width and pre-delay of stereo room reflections. Compact filters keep CPU use low.", "cabinet"),
     ("STIMMASCHINE", "Formant / articulation", "External-input formant processing with attack-triggered TALK articulation and a tempo-synchronized or free-running shift LFO.", "stimmaschine"),
     ("CHORUS BBD", "Circuit Profiling · modulation", "Based on measurements of a hand-built bucket-brigade chorus. The model follows its uneven delay sweep and the loss of high frequencies at longer delay times. Optional stereo expansion extends the original mono circuit.", "chorus-bbd.c"),
     ("OCTAVER", "Monophonic pitch tracking", "A new BACF/YIN hybrid tracker with two suboctaves and an upper octave. An extended Bass mode tracks down to A0 (27.5 Hz). The dry signal remains immediate.", "OCTAVER.md"),
@@ -129,8 +129,10 @@ def project_sections(data):
 <p>The <a href="{INSTALLER}chocolate.html">Chocolate Editor</a> sets up M-VAVE Chocolate Plus and supported original Chocolate controllers. With the Scenes template, A–D select scenes while the Black Box footswitches change presets.</p>
 <p>Record the dry input, the signal after the gate or the processed stereo output over USB. Route a recorded take back through the pedal to try a different rig. Disable monitoring on the return track to avoid feedback.</p>
 <div class="links"><a href="{docs}MIDI-CONTROL.md">MIDI control ↗</a><a href="{docs}CHOCOLATE.md">Chocolate setup ↗</a><a href="{docs}LLP.md#usb-audio">USB routing ↗</a></div>''')
-    live += section('NAM and cabinet impulses', f'''
-<p>The experimental Neural Amp Modeler (NAM) module plays compatible 48 kHz A2-Lite captures. CAB IR loads speaker impulse responses. Import files locally or connect Sound Editor to TONE3000. Installed captures and impulses work offline.</p>
+    live += section('Cabinet modeling, IRs and NAM', f'''
+<p><strong>CABINET</strong> is COMPUTE’s own speaker cabinet modeler. Choose from 58 cabinet and mic combinations across 11 guitar and bass cabinets. Compact filters keep CPU use low and leave the second core free for other effects.</p>
+<p>Move the cabinet resonances up or down with <strong>SHIFT</strong>. Add low-end punch with <strong>THUMP</strong>, brighten the top end with <strong>AIR</strong> and trim the lows with <strong>LOW CUT</strong>. Dial in stereo room reflections with adjustable width and pre-delay.</p>
+<p><strong>CAB IR</strong> loads speaker impulse responses. The experimental Neural Amp Modeler (NAM) module plays compatible 48 kHz A2-Lite captures. Import files locally or connect Sound Editor to TONE3000. Installed captures and impulses work offline.</p>
 <p><a href="{COMPUTE}#models-and-impulses">Model compatibility ↗</a></p>''')
     install = section('Install COMPUTE', f'''
 <p>One installer covers both revisions of the M-VAVE Black Box. Connect the pedal over USB and open the installer in desktop Chrome or Edge. Choose <strong>Connect</strong>, allow MIDI and SysEx access, then select <strong>Install COMPUTE</strong>. The installer detects the revision and selects the latest firmware automatically.</p>
