@@ -11,6 +11,7 @@ from distribution import SITE, EDITOR, INSTALLER, SNAPSHOT, validate
 ROOT = Path(__file__).resolve().parent
 NAV = [('Home', 'index.html'), ('STIMMVERK', 'stimmverk.html'), ('COMPUTE', 'compute.html'),
        ('LLFX', 'llfx.html'), ('Workbench', 'workbench.html'), ('Future projects', 'future.html')]
+YOUTUBE = 'https://www.youtube.com/@alexknip'
 COMPUTE_CREDIT = 'VOLGASTIMME / ALEX KNIP'
 
 
@@ -25,7 +26,8 @@ def canonical_url(filename):
 
 def structured_data(filename, title, description, data):
     url = canonical_url(filename)
-    author = {'@type': 'Person', '@id': SITE + '#alex-knip', 'name': 'Alex Knip', 'url': SITE}
+    author = {'@type': 'Person', '@id': SITE + '#alex-knip', 'name': 'Alex Knip',
+              'url': SITE, 'sameAs': YOUTUBE}
     by = {'@id': author['@id']}
     website = {'@type': 'WebSite', '@id': SITE + '#website', 'name': 'VOLGASTIMME',
                'url': SITE, 'creator': by, 'inLanguage': 'en'}
@@ -98,11 +100,12 @@ def layout(filename, title, description, body, data):
     canonical = canonical_url(filename)
     author_meta = ''
     footer_brand = '<a class="brand" href="index.html">VOLGA<span>STIMME</span></a>'
-    footer_author = 'Alex Knip'
+    socials = f'<a href="https://www.instagram.com/volgastimme/">Instagram</a> · <a href="{YOUTUBE}">YouTube</a>'
+    footer_credit = f'<p>© Alex Knip · {socials}</p>'
     if filename == 'compute.html':
         author_meta = f'<meta name="author" content="{COMPUTE_CREDIT}">'
         footer_brand = ''
-        footer_author = f'<a href="index.html">{COMPUTE_CREDIT}</a>'
+        footer_credit = f'<p>© <a href="index.html">{COMPUTE_CREDIT}</a></p><p>{socials}</p>'
     return f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -125,7 +128,7 @@ def layout(filename, title, description, body, data):
 <button class="menu-toggle" hidden aria-controls="primary-nav" aria-expanded="false">Menu</button>
 <nav id="primary-nav" aria-label="Main navigation">{''.join(links)}</nav></header><script>{menu}</script>
 <main id="main" tabindex="-1">{body}</main>
-<footer id="support"><div>{footer_brand}<p>© {footer_author} · <a href="https://www.instagram.com/volgastimme/">Instagram</a></p></div><div>{SUPPORT_MENU}<p>Donations support independent development.</p></div></footer>
+<footer id="support"><div>{footer_brand}{footer_credit}</div><div>{SUPPORT_MENU}<p>Donations support independent development.</p></div></footer>
 </body></html>
 '''
 

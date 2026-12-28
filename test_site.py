@@ -35,6 +35,9 @@ class Publication(unittest.TestCase):
             self.assertIn(f'name="twitter:image" content="{SITE}{image}"', html)
             self.assertTrue((ROOT / image).is_file())
             graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html)[1])['@graph']
+            author = next(item for item in graph if item['@type'] == 'Person')
+            self.assertEqual(author['sameAs'], 'https://www.youtube.com/@alexknip')
+            self.assertIn(f'<a href="{author["sameAs"]}">YouTube</a>', html.split('<footer')[1])
             if file.name in ('compute.html', 'llfx.html', 'index.html'):
                 self.assertIn(data['version'], html.split('<main')[1])
                 self.assertIn(str(data['total']), html.split('<main')[1])
