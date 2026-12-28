@@ -58,7 +58,7 @@ class Publication(unittest.TestCase):
             return sha256(raw).hexdigest()
 
         row = dict(id=1, name='Effect', category='Comp', origin='COMPUTE',
-                   file='a.llfx', sha256='a'*64)
+                   file='a.llfx', sha256='a'*64, version=2)
         pack = encoded(dict(format=1, modules=[row]))
         files = {
             'index.html': b'<script src="installer.js?v=test">',
@@ -84,6 +84,16 @@ class Publication(unittest.TestCase):
             self.assertEqual(data['version'], version)
             self.assertEqual(data['total'], 2 if version == '1.0.0' else 3)
             self.assertEqual(data['excluded'], 1)
+        old_binary = b'pinned Basic Pack effect'
+        old_pack = encoded(dict(format=1, modules=[dict(row, sha256=digest(old_binary), version=1)]))
+        files['basic/manifest.json'] = old_pack
+        files['storage.js'] = f'const basicManifestSHA256="{digest(old_pack)}"'.encode()
+        files['basic/a.llfx'] = old_binary
+        self.assertEqual(snapshot(files.__getitem__), data)
+        files['basic/a.llfx'] = b'corrupt'
+        with self.assertRaises(ValueError):
+            snapshot(files.__getitem__)
+        files['basic/a.llfx'] = old_binary
         files[prefix + 'Modern.fwsc'] = b'corrupt'
         with self.assertRaises(ValueError):
             snapshot(files.__getitem__)

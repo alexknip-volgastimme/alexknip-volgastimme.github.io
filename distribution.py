@@ -97,7 +97,15 @@ def snapshot(get):
     require(sorted(sums) == sorted(m['sha256'] + '  ' + m['file'][len(prefix):]
                                    for m in library['modules'] if m['file'].startswith(prefix)))
     for item in pack['modules']:
-        require(available[item['id']]['sha256'] == item['sha256'])
+        active = available[item['id']]
+        if active['sha256'] == item['sha256']:
+            continue
+        # An installer may retain a pinned older version of a library effect.
+        require(type(item['version']) is int and 0 < item['version'] < active['version'])
+        file = item['file']
+        require(file == active['file'].rsplit('/', 1)[-1] and re.fullmatch(r'[\w.-]+\.llfx', file))
+        require(re.fullmatch(DIGEST, item['sha256']))
+        require(sha256(get('basic/' + file)).hexdigest() == item['sha256'])
     visible = [m for m in rows if promote(m)]
     return validate(dict(version=version, build=meta['build'], abi=meta['llfxAbi'],
                          total=len(rows), excluded=len(rows)-len(visible),
