@@ -11,6 +11,7 @@ from distribution import SITE, EDITOR, INSTALLER, SNAPSHOT, validate
 ROOT = Path(__file__).resolve().parent
 NAV = [('Home', 'index.html'), ('STIMMVERK', 'stimmverk.html'), ('COMPUTE', 'compute.html'),
        ('LLFX', 'llfx.html'), ('Workbench', 'workbench.html'), ('Future projects', 'future.html')]
+COMPUTE_CREDIT = 'VOLGASTIMME / ALEX KNIP'
 
 
 def asset(path):
@@ -50,11 +51,16 @@ def structured_data(filename, title, description, data):
                'installUrl': INSTALLER if pedal else STIMM + '#downloads',
                'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}
         if pedal:
+            publisher = {'@id': SITE + '#volgastimme'}
+            graph.append({'@type': 'Organization', **publisher, 'name': 'VOLGASTIMME', 'url': SITE})
+            credit = {'creator': by, 'publisher': publisher}
+            page.update(credit)
+            app.update(credit, sameAs=COMPUTE)
             app['softwareHelp'] = {'@type': 'CreativeWork', 'url': COMPUTE + '/blob/main/docs/LLP.md'}
             app['supportingData'] = {'@type': 'DataFeed', 'url': INSTALLER + 'modules/catalog.json',
                                      'name': 'LLFX catalog', 'mainEntityOfPage': SITE + 'llfx.html'}
             graph.append({'@type': 'SoftwareSourceCode', '@id': url + '#source', 'name': 'COMPUTE',
-                          'codeRepository': COMPUTE, 'author': by, 'targetProduct': {'@id': app['@id']}})
+                          'codeRepository': COMPUTE, 'author': by, **credit, 'targetProduct': {'@id': app['@id']}})
         else:
             app['sameAs'] = STIMM
             app['softwareHelp'] = {'@type': 'CreativeWork', 'url': MANUAL}
@@ -90,10 +96,17 @@ def layout(filename, title, description, body, data):
         links.append(f'<a href="{url}"{current}>{label}</a>')
     page_title = escape(title if filename == 'index.html' else title + ' — VOLGASTIMME')
     canonical = canonical_url(filename)
+    author_meta = ''
+    footer_brand = '<a class="brand" href="index.html">VOLGA<span>STIMME</span></a>'
+    footer_author = 'Alex Knip'
+    if filename == 'compute.html':
+        author_meta = f'<meta name="author" content="{COMPUTE_CREDIT}">'
+        footer_brand = ''
+        footer_author = f'<a href="index.html">{COMPUTE_CREDIT}</a>'
     return f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{page_title}</title><meta name="description" content="{escape(description)}">
+<title>{page_title}</title>{author_meta}<meta name="description" content="{escape(description)}">
 <link rel="canonical" href="{canonical}"><meta property="og:url" content="{canonical}">
 <meta property="og:type" content="{'article' if filename in NOTES else 'website'}"><meta property="og:title" content="{page_title}">
 <meta property="og:description" content="{escape(description)}"><meta property="og:image" content="{image}">
@@ -112,7 +125,7 @@ def layout(filename, title, description, body, data):
 <button class="menu-toggle" hidden aria-controls="primary-nav" aria-expanded="false">Menu</button>
 <nav id="primary-nav" aria-label="Main navigation">{''.join(links)}</nav></header><script>{menu}</script>
 <main id="main" tabindex="-1">{body}</main>
-<footer id="support"><div><a class="brand" href="index.html">VOLGA<span>STIMME</span></a><p>© Alex Knip · <a href="https://www.instagram.com/volgastimme/">Instagram</a></p></div><div>{SUPPORT_MENU}<p>Donations support independent development.</p></div></footer>
+<footer id="support"><div>{footer_brand}<p>© {footer_author} · <a href="https://www.instagram.com/volgastimme/">Instagram</a></p></div><div>{SUPPORT_MENU}<p>Donations support independent development.</p></div></footer>
 </body></html>
 '''
 

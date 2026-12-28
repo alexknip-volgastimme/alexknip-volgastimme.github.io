@@ -40,6 +40,18 @@ class Publication(unittest.TestCase):
                 self.assertIn(str(data['total']), html.split('<main')[1])
             if file.name == 'compute.html':
                 app = next(item for item in graph if item['@type'] == 'SoftwareApplication')
+                credit = 'VOLGASTIMME / ALEX KNIP'
+                self.assertIn(f'<meta name="author" content="{credit}">', html)
+                self.assertNotIn('ALEX KNIP', html.split('<title>')[1].split('</title>')[0].upper())
+                body, footer = html.split('<body>')[1].split('<footer')
+                self.assertNotIn('ALEX KNIP', body.split('<main')[1].split('</header>')[0].upper())
+                self.assertNotIn(credit, body)
+                self.assertIn(credit, footer)
+                nodes = {item['@id']: item for item in graph}
+                for item in (app, nodes[url + '#source'], nodes[url + '#page']):
+                    self.assertEqual(nodes[item['creator']['@id']]['name'], 'Alex Knip')
+                    self.assertEqual(nodes[item['publisher']['@id']]['name'], 'VOLGASTIMME')
+                self.assertEqual(app['sameAs'], nodes[url + '#source']['codeRepository'])
                 self.assertEqual(app['softwareVersion'], data['version'])
                 self.assertIn(f"Basic Pack includes {len(data['basic'])}", html)
                 headings = re.findall(r'<h2>(.*?)</h2>', html)
