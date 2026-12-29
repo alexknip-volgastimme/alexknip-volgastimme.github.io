@@ -304,14 +304,14 @@ def build():
                   f'<div class="links"><a href="{MANUAL}">Player’s manual ↗</a><a href="{STIMM}#downloads">Downloads ↗</a></div>')
     stimm_demo = '''<div class="wrap" id="sound-demo" style="max-width:1000px;margin-bottom:clamp(36px,5vw,80px)"><iframe src="https://www.youtube-nocookie.com/embed/Klf36G87PGs" title="STIMMVERK sound demo" width="560" height="315" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe></div>'''
     compute = intro('COMPUTE', 'Firmware / M-VAVE Black Box',
-                    'Free, open-source firmware for guitar and bass. Shift a chord through a 16-step sequence, freeze a note into a stereo cloud or run a model of a hand-built fuzz pedal into a clean amp.',
+                    'COMPUTE is free, open-source custom firmware for the M-VAVE Black Box (ANN BlackBox) guitar and bass pedal. Shift a chord through a 16-step sequence, freeze a note into a stereo cloud or run a model of a hand-built fuzz pedal into a clean amp.',
                     f'''<div class="links"><a href="{INSTALLER}">Install COMPUTE {version} ↗</a><a href="{INSTALLER}demo.html">Try the demo ↗</a><a href="llfx.html">LLFX library →</a><a href="{EDITOR}">Sound Editor ↗</a><a href="{COMPUTE}/blob/main/docs/LLP.md#pedal">Player’s guide ↗</a><a href="{COMPUTE}">Source ↗</a></div>''')
     compute += figure('compute-hero.webp', 'Illustration of the COMPUTE interface on a Black Box pedal', (560,420), 'pedal-panel')
     compute += sections['compute'] + effects_preview() + sections['rig']
     compute += figure('compute-editor.png', 'PITSCHMASCHINE in Sound Editor with a 16-step pitch sequence', (1001,930), 'editor-panel')
     compute += pedal_filmstrip() + sections['live'] + sections['install'] + sections['status']
     llfx = intro('LLFX', 'Effects library',
-                 'LLFX is the native effects format for <a href="compute.html">COMPUTE</a> on the M-VAVE Black Box. Each module contains the audio processing code and its controls. Install, update or remove individual effects in Sound Editor without reflashing the pedal.',
+                 'LLFX is the native effects format used by <a href="compute.html">COMPUTE firmware for the M-VAVE Black Box</a>. Each module contains the audio processing code and its controls. Install, update or remove individual effects in Sound Editor without reflashing the pedal.',
                  f'''<div class="links"><a href="#highlights">Highlights ↓</a><a href="#catalog">Catalog ↓</a><a href="{EDITOR}#library">Sound Editor ↗</a><a href="{INSTALLER}demo.html">Demo Editor ↗</a><a href="{COMPUTE}/tree/main/sdk/llfx">LLFX SDK ↗</a></div>
 <p class="attribution">COMPUTE {version} supports {module_count} library effects. The optional <a href="compute.html#basic-pack">Basic Pack</a> includes {basic}. To add one, open Library, select the module and install it, then add it to your chain. Each instance has its own settings and processing state. <a href="note-llfx.html">How LLFX works →</a></p>''')
     active = {m['name'] for m in data['modules']}
@@ -325,8 +325,8 @@ def build():
     pages = {
         'index.html': ('VOLGASTIMME — Independent audio laboratory', 'Independent audio laboratory by Alex Knip. STIMMVERK vocal synthesis, COMPUTE firmware for the M-VAVE Black Box and native LLFX effects.', home(data)),
         'stimmverk.html': ('STIMMVERK — Free Vocal Synthesizer VST3 for Windows', 'Turn text into singing, electronic speech and polyphonic choirs with STIMMVERK, a free Windows x64 VST3 instrument inspired by the Votrax VS-6.', stimm + figure('stimmverk-voice.png', 'STIMMVERK voice panel and lyric editor', (1000,650), 'voice-panel') + stimm_demo + sections['stimm']),
-        'compute.html': ('COMPUTE — M-VAVE Black Box Custom Firmware',
-                         f'COMPUTE {version} for M-VAVE Black Box. Explore pitch sequencing, granular effects, measured pedal models and low-latency processing across {module_count} LLFX effects.',
+        'compute.html': ('COMPUTE — Free Custom Firmware for M-VAVE Black Box',
+                         'Free custom firmware for the M-VAVE ANN BlackBox guitar and bass pedal. Install COMPUTE, browse LLFX effects and edit presets with Sound Editor.',
                          compute),
         'llfx.html': ('LLFX — COMPUTE Effects Library', f'Browse {module_count} LLFX effects for COMPUTE on the M-VAVE Black Box. Download individual modules or install the {basic}-effect Basic Pack. Find the SDK and Sound Editor.', llfx + '<section class="wrap selected-modules" id="highlights"><h2>LLFX highlights</h2>' + features + f'<p class="attribution">The library includes original COMPUTE effects and adaptations from EttoreBox and OpenPocket. NEBELMASCHINE uses the NEBULA granular core. The <a href="{COMPUTE}/blob/main/NOTICE.md">project notices</a> and module sources list credits and licenses.</p></section>' + catalog(data)),
         'future.html': ('Future projects', 'Research into desktop effects and live sound processing.', intro('Future projects', 'Research', 'Experiments in circuit profiling, running LLFX in a DAW, time stretching and analog percussion modeling.') + sections['future']),
