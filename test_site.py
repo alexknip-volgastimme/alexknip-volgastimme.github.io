@@ -56,12 +56,20 @@ class Publication(unittest.TestCase):
                     self.assertEqual(nodes[item['publisher']['@id']]['name'], 'VOLGASTIMME')
                 self.assertEqual(app['sameAs'], nodes[url + '#source']['codeRepository'])
                 self.assertEqual(app['softwareVersion'], data['version'])
+                self.assertIn('Free Custom Firmware for M-VAVE Black Box', html.split('<title>')[1].split('</title>')[0])
+                self.assertIn('Free custom firmware for the M-VAVE ANN BlackBox', app['description'])
+                self.assertIn('COMPUTE is free, open-source custom firmware for the M-VAVE Black Box (ANN BlackBox)', body)
+                self.assertIn('Legacy and Modern revisions', body)
+                self.assertEqual(app['installUrl'], SITE + 'compute-blackbox/')
                 self.assertIn(f"Basic Pack includes {len(data['basic'])}", html)
                 headings = re.findall(r'<h2>(.*?)</h2>', html)
                 self.assertEqual(headings[:3], [
                     'Experimental sound', 'Circuit Profiling', 'Audio engine &amp; latency'])
                 self.assertNotRegex(html, r'\bLIB[56]\b|Migration Tool|Restore Stock')
+            if file.name in ('note-latency.html', 'note-llfx.html'):
+                self.assertIn(f'<a href="{SITE}compute.html">COMPUTE firmware for M-VAVE Black Box', html)
             if file.name == 'llfx.html':
+                self.assertIn('<a href="compute.html">COMPUTE firmware for the M-VAVE Black Box</a>', html)
                 self.assertEqual(html.count('scope="row"'), sum(m['origin'] == 'COMPUTE' for m in data['modules']))
                 self.assertNotRegex(html.lower(), 'organoid|zerfallmaschine')
 
