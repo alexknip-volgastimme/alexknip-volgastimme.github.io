@@ -45,7 +45,7 @@ def note_links(files=NOTE_ORDER):
 MODULES = [
     ("PITSCHMASCHINE", "Pitch / sequencing", "Polyphonic and classic mono pitch shifting with an editable pitch sequencer, tempo, attack retrigger and momentary foot-controlled glide.", "pitschmaschine"),
     ("AMPERE DISTORTION", "Circuit Profiling · original design", "A measurement-based model of a one-off, hand-built distortion pedal. Its asymmetric clipping and response to picking dynamics follow the original circuit.", "ampere-distortion"),
-    ("POLY24", "Multiband synthesis", "An experimental 24-band waveshaping and approximate resynthesis instrument, with per-band oscillatory release, drift and a resonant filter. It follows the spectrum rather than detecting individual notes.", "POLY24.md"),
+    ("SYNFORMER24", "Multiband synthesis", "An experimental 24-band waveshaping and approximate resynthesis instrument, with per-band oscillatory release, drift and a resonant filter. It follows the spectrum rather than detecting individual notes.", "POLY24.md"),
     ("AMP MODELING", "Guitar amplifiers", "Hardware-based models of the Marshall JVM, Mesa/Boogie Dual Rectifier, Peavey 5150 and Bogner Ecstasy capture the character of their preamp channels and power stages.", None),
     ("MUFF PRO", "Circuit Profiling · original design", "Based on a modified Sovtek Big Muff, with two interacting clipping stages, a measured RAT-style filter, optional Sovtek tone stack and a separate dry blend.", "MUFF-PRO.md"),
     ("NEBELMASCHINE", "Granular / freeze", "A stereo cloud of up to 48 overlapping grains. Density, pitch, grain position, reverse probability, pan and regenerative feedback shape the texture; freeze can be held or latched.", "nebelmaschine"),
@@ -98,7 +98,7 @@ def project_sections(data):
     compute = section('Experimental sound', '''
 <p><strong>PITSCHMASCHINE</strong> shifts a held chord through a 16-step sequence. With retrigger enabled, each new pick attack starts the pattern again.</p>
 <p>Freeze a chord in <strong>NEBELMASCHINE</strong> and play a melody over the moving grains. The dry signal stays live while the grains spread across the stereo field.</p>
-<p><strong>STRECKWERK</strong> stretches the attack of a note into a sustained pad. <strong>SPEKTRALMASCHINE</strong> rebuilds a sound from up to 32 moving partials. <strong>POLY24</strong> reshapes the input across 24 bands with waveshaping and a resonant filter.</p>
+<p><strong>STRECKWERK</strong> stretches the attack of a note into a sustained pad. <strong>SPEKTRALMASCHINE</strong> rebuilds a sound from up to 32 moving partials. <strong>SYNFORMER24</strong> reshapes the input across 24 bands with waveshaping and a resonant filter.</p>
 <p><a href="llfx.html#highlights">Explore the instruments →</a></p>''', 'experimental-sound')
     compute += section('Circuit Profiling', f'''
 <p>Circuit Profiling combines schematics with measurements of real pedals and amplifiers. <strong>CHORUS BBD</strong> follows the uneven sweep of a hand-built analog chorus, right down to the loss of treble at longer delay times. A stereo mode extends the original mono design.</p>

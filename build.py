@@ -176,7 +176,7 @@ def intro(title, label, lead, links=''):
 
 def effects_preview():
     examples = [
-        ('POLY24', 'Spectral resynthesis', 'poly24.png'),
+        ('SYNFORMER24', 'Spectral resynthesis', 'poly24.png'),
         ('NEBELMASCHINE', 'Granular synthesis', 'nebelmaschine.png'),
         ('PITSCHMASCHINE', 'Pitch sequencer', 'pitschmaschine-sequencer.png'),
         ('KENTAUR', 'Overdrive', 'kentaur.png'),
@@ -198,7 +198,7 @@ def pedal_filmstrip():
     screens = [
         ('computressor.png', 'COMPUTRESSOR controls'),
         ('chorus-ensemble.png', 'CHORUS ENSEMBLE controls'),
-        ('poly24.png', 'POLY24 controls'),
+        ('poly24.png', 'SYNFORMER24 controls'),
         ('nebelmaschine.png', 'NEBELMASCHINE controls'),
         ('streckwerk-setup.png', 'STRECKWERK SETUP'),
         ('pitschmaschine-sequencer.png', 'PITSCHMASCHINE sequencer'),
@@ -260,7 +260,7 @@ def catalog(data):
         'CAB IR': 'Impulse-response cabinet convolution',
         'NAM': 'Experimental capture playback',
         'STRECKWERK': 'Attack-triggered loops and granular stretch',
-        'POLY24': '24-band waveshaping and experimental resynthesis',
+        'SYNFORMER24': '24-band waveshaping and experimental resynthesis',
         'SPEKTRALMASCHINE': 'Additive spectral motion',
         'REPEAT': 'Foot-controlled sample repetition',
         'CHORUS ENSEMBLE': 'One- to six-voice chorus',
