@@ -67,9 +67,13 @@ class Publication(unittest.TestCase):
                     self.assertIn('<strong>Previous</strong> for 0.9.7', html)
                 self.assertIn(f"Basic Pack includes {len(data['basic'])}", html)
                 headings = re.findall(r'<h2>(.*?)</h2>', html)
-                self.assertEqual(headings[:5], [
-                    'What’s new in 0.9.9-alpha', 'Experimental sound', 'Circuit Profiling',
+                self.assertEqual(headings[:4], [
+                    'Experimental sound', 'Circuit Profiling',
                     'Audio engine &amp; latency', 'Community Library α'])
+                self.assertEqual(headings[-3:], [
+                    'Install COMPUTE', 'What’s new in 0.9.9-alpha', 'Frequently asked questions'])
+                self.assertIn('href="#release"', html)
+                self.assertEqual(html.count('id="release"'), 1)
                 self.assertNotRegex(html, r'\bLIB[56]\b|Migration Tool|Restore Stock')
             if file.name == 'llfx.html':
                 self.assertEqual(html.count('scope="row"'), sum(m['origin'] == 'COMPUTE' for m in data['modules']))

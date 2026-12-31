@@ -313,9 +313,9 @@ def build():
                     'Free, open-source firmware for the M-VAVE Black Box. Build your own signal chains, switch scenes on stage and share effects through Community Library α.',
                     f'''<div class="links"><a href="{INSTALLER}">Install {label} ↗</a><a href="{INSTALLER}demo.html">Try the demo ↗</a><a href="#release">What’s new ↓</a><a href="llfx.html">LLFX library →</a><a href="{EDITOR}">Sound Editor ↗</a><a href="{COMPUTE}/blob/main/docs/LLP.md#pedal">Player’s guide ↗</a><a href="{COMPUTE}">Source ↗</a></div>''')
     compute += figure('compute-hero.webp', 'Illustration of the COMPUTE interface on a Black Box pedal', (560,420), 'pedal-panel')
-    compute += sections['news'] + sections['compute'] + effects_preview() + sections['rig']
+    compute += sections['compute'] + effects_preview() + sections['rig']
     compute += figure('compute-editor.png', 'PITSCHMASCHINE in Sound Editor with a 16-step pitch sequence', (1001,930), 'editor-panel')
-    compute += pedal_filmstrip() + sections['live'] + sections['install'] + sections['status']
+    compute += pedal_filmstrip() + sections['live'] + sections['install'] + sections['news'] + sections['status']
     llfx = intro('LLFX', 'Effects library',
                  'LLFX is the native effects format for <a href="compute.html">COMPUTE</a> on the M-VAVE Black Box. Each module contains the audio processing code and its controls. Install, update or remove individual effects in Sound Editor without reflashing the pedal.',
                  f'''<div class="links"><a href="#highlights">Highlights ↓</a><a href="#catalog">Official catalog ↓</a><a href="{COMMUNITY_EDITOR}">Community α ↗</a><a href="{EDITOR}#library">Sound Editor ↗</a><a href="{INSTALLER}demo.html">Demo Editor ↗</a><a href="{COMPUTE}/tree/main/sdk/llfx">LLFX SDK ↗</a></div>
