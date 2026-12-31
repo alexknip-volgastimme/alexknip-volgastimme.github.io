@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from urllib.parse import quote
 
-from editorial import NOTES, MODULES, STIMM, COMPUTE, MANUAL, SUPPORT_MENU, note_links, project_sections
+from editorial import release_label, COMMUNITY_EDITOR, NOTES, MODULES, STIMM, COMPUTE, MANUAL, SUPPORT_MENU, note_links, project_sections
 from distribution import SITE, EDITOR, INSTALLER, SNAPSHOT, validate
 
 ROOT = Path(__file__).resolve().parent
@@ -49,10 +49,12 @@ def structured_data(filename, title, description, data):
         app = {'@type': 'SoftwareApplication', '@id': url + '#software', 'name': name, 'url': url,
                'author': by, 'description': description, 'applicationCategory': 'MultimediaApplication',
                'operatingSystem': 'M-VAVE Black Box' if pedal else 'Windows x64',
-               'softwareVersion': data['version'] if pedal else '1.0',
+               'softwareVersion': release_label(data) if pedal else '1.0',
                'installUrl': INSTALLER if pedal else STIMM + '#downloads',
                'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}
         if pedal:
+            if not app['softwareVersion']:
+                del app['softwareVersion']
             publisher = {'@id': SITE + '#volgastimme'}
             graph.append({'@type': 'Organization', **publisher, 'name': 'VOLGASTIMME', 'url': SITE})
             credit = {'creator': by, 'publisher': publisher}
@@ -148,10 +150,12 @@ def project_row(name, category, description, url):
 
 
 def home(data):
+    version = release_label(data)
+    label = f'COMPUTE {version}' if version else 'COMPUTE'
     projects = [
         ('STIMMVERK', 'VST3 instrument', 'Free vocal synthesizer for Windows x64. Play a syllable of text with each note.', 'stimmverk.html'),
-        ('COMPUTE', 'Pedal firmware', f'Free, open-source custom firmware for the M-VAVE Black Box. Recommended version {data["version"]}.', 'compute.html'),
-        ('LLFX', 'Effects library', f'{data["total"]} independently installable effects for COMPUTE, from measured pedal models to granular pitch effects.', 'llfx.html'),
+        ('COMPUTE', 'Pedal firmware', f'{label} turns the M-VAVE Black Box into a modular guitar and bass rig. Free and open source.', 'compute.html'),
+        ('LLFX', 'Effects library', f'Explore {data["total"]} official effects and discover independent developers in Community Library α.', 'llfx.html'),
         ('Future projects', 'Research', 'Experiments in desktop DSP and time stretching.', 'future.html'),
     ]
     gallery = [('voice-study.webp', 'Four graphic studies of voice and sound'), ('spectrum-study.webp', 'Abstract blue-gray signal study'),
@@ -240,6 +244,7 @@ def catalog(data):
         'PHASER': 'Variable stages, feedback and stereo phase',
         'FLANGER': 'Swept delay with feedback and optional stereo processing',
         'RING MOD': 'Single or detuned dual carriers with envelope modulation',
+        'STEREO VCF': 'Resonant filter with input envelope and tempo-synced stereo LFO',
         'DOPPELFILTER': 'Envelope-controlled dual resonant filter',
         'DIGITAL DELAY': 'Modulated repeats with stereo spread',
         'REVERB': 'Modulated reverb with pre-delay and width controls',
@@ -298,22 +303,24 @@ def catalog(data):
 
 def build():
     data = validate(json.loads(SNAPSHOT.read_text()))
-    module_count, basic, version = data['total'], len(data['basic']), data['version']
+    module_count, basic, version = data['total'], len(data['basic']), release_label(data)
+    label = f'COMPUTE {version}' if version else 'COMPUTE'
     sections = project_sections(data)
     stimm = intro('STIMMVERK', 'VST3 instrument', 'STIMMVERK is a free vocal and speech synthesizer VST3 for Windows x64. Type a line, play one syllable per note or let a whole choir sing the words. Its voices draw on vintage speech chips and the Votrax VS-6.',
                   f'<div class="links"><a href="{MANUAL}">Player’s manual ↗</a><a href="{STIMM}#downloads">Downloads ↗</a></div>')
     stimm_demo = '''<div class="wrap" id="sound-demo" style="max-width:1000px;margin-bottom:clamp(36px,5vw,80px)"><iframe src="https://www.youtube-nocookie.com/embed/Klf36G87PGs" title="STIMMVERK sound demo" width="560" height="315" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe></div>'''
     compute = intro('COMPUTE', 'Firmware / M-VAVE Black Box',
-                    'Free, open-source firmware for guitar and bass. Shift a chord through a 16-step sequence, freeze a note into a stereo cloud or run a model of a hand-built fuzz pedal into a clean amp.',
-                    f'''<div class="links"><a href="{INSTALLER}">Install COMPUTE {version} ↗</a><a href="{INSTALLER}demo.html">Try the demo ↗</a><a href="llfx.html">LLFX library →</a><a href="{EDITOR}">Sound Editor ↗</a><a href="{COMPUTE}/blob/main/docs/LLP.md#pedal">Player’s guide ↗</a><a href="{COMPUTE}">Source ↗</a></div>''')
+                    'Free, open-source firmware for guitar and bass. Build a rig from individual effects, play it on the Black Box and share your own designs through Community Library α.',
+                    f'''<div class="links"><a href="{INSTALLER}">Install {label} ↗</a><a href="{INSTALLER}demo.html">Try the demo ↗</a><a href="#release">What’s new ↓</a><a href="llfx.html">LLFX library →</a><a href="{EDITOR}">Sound Editor ↗</a><a href="{COMPUTE}/blob/main/docs/LLP.md#pedal">Player’s guide ↗</a><a href="{COMPUTE}">Source ↗</a></div>''')
     compute += figure('compute-hero.webp', 'Illustration of the COMPUTE interface on a Black Box pedal', (560,420), 'pedal-panel')
-    compute += sections['compute'] + effects_preview() + sections['rig']
+    compute += sections['news'] + sections['compute'] + effects_preview() + sections['rig']
     compute += figure('compute-editor.png', 'PITSCHMASCHINE in Sound Editor with a 16-step pitch sequence', (1001,930), 'editor-panel')
     compute += pedal_filmstrip() + sections['live'] + sections['install'] + sections['status']
     llfx = intro('LLFX', 'Effects library',
                  'LLFX is the native effects format for <a href="compute.html">COMPUTE</a> on the M-VAVE Black Box. Each module contains the audio processing code and its controls. Install, update or remove individual effects in Sound Editor without reflashing the pedal.',
-                 f'''<div class="links"><a href="#highlights">Highlights ↓</a><a href="#catalog">Catalog ↓</a><a href="{EDITOR}#library">Sound Editor ↗</a><a href="{INSTALLER}demo.html">Demo Editor ↗</a><a href="{COMPUTE}/tree/main/sdk/llfx">LLFX SDK ↗</a></div>
-<p class="attribution">COMPUTE {version} supports {module_count} library effects. The optional <a href="compute.html#basic-pack">Basic Pack</a> includes {basic}. To add one, open Library, select the module and install it, then add it to your chain. Each instance has its own settings and processing state. <a href="note-llfx.html">How LLFX works →</a></p>''')
+                 f'''<div class="links"><a href="#highlights">Highlights ↓</a><a href="#catalog">Official catalog ↓</a><a href="{COMMUNITY_EDITOR}">Community α ↗</a><a href="{EDITOR}#library">Sound Editor ↗</a><a href="{INSTALLER}demo.html">Demo Editor ↗</a><a href="{COMPUTE}/tree/main/sdk/llfx">LLFX SDK ↗</a></div>
+<p class="attribution">{label} supports {module_count} effects in the Official library. The optional <a href="compute.html#basic-pack">Basic Pack</a> includes {basic}. To add one, open Library, select the module and install it, then add it to your chain. Each instance has its own settings and processing state. <a href="note-llfx.html">How LLFX works →</a></p>''')
+    llfx += sections['community']
     active = {m['name'] for m in data['modules']}
     features = ''.join(
         f'<article class="module-feature"><div><p class="eyebrow">{kind}</p><h3>{name}</h3></div>'
@@ -326,9 +333,9 @@ def build():
         'index.html': ('VOLGASTIMME — Independent audio laboratory', 'Independent audio laboratory by Alex Knip. STIMMVERK vocal synthesis, COMPUTE firmware for the M-VAVE Black Box and native LLFX effects.', home(data)),
         'stimmverk.html': ('STIMMVERK — Free Vocal Synthesizer VST3 for Windows', 'Turn text into singing, electronic speech and polyphonic choirs with STIMMVERK, a free Windows x64 VST3 instrument inspired by the Votrax VS-6.', stimm + figure('stimmverk-voice.png', 'STIMMVERK voice panel and lyric editor', (1000,650), 'voice-panel') + stimm_demo + sections['stimm']),
         'compute.html': ('COMPUTE — M-VAVE Black Box Custom Firmware',
-                         f'COMPUTE {version} for M-VAVE Black Box. Explore pitch sequencing, granular effects, measured pedal models and low-latency processing across {module_count} LLFX effects.',
+                         f'{label} for M-VAVE Black Box. Build a low-latency guitar or bass rig with {module_count} official effects and Community Library α.',
                          compute),
-        'llfx.html': ('LLFX — COMPUTE Effects Library', f'Browse {module_count} LLFX effects for COMPUTE on the M-VAVE Black Box. Download individual modules or install the {basic}-effect Basic Pack. Find the SDK and Sound Editor.', llfx + '<section class="wrap selected-modules" id="highlights"><h2>LLFX highlights</h2>' + features + f'<p class="attribution">The library includes original COMPUTE effects and adaptations from EttoreBox and OpenPocket. NEBELMASCHINE uses the NEBULA granular core. The <a href="{COMPUTE}/blob/main/NOTICE.md">project notices</a> and module sources list credits and licenses.</p></section>' + catalog(data)),
+        'llfx.html': ('LLFX — COMPUTE Effects Library', f'Explore {module_count} official effects for COMPUTE, install independent effects from Community Library α or build your own with the LLFX SDK.', llfx + '<section class="wrap selected-modules" id="highlights"><h2>LLFX highlights</h2>' + features + f'<p class="attribution">The library includes original COMPUTE effects and adaptations from EttoreBox and OpenPocket. NEBELMASCHINE uses the NEBULA granular core. The <a href="{COMPUTE}/blob/main/NOTICE.md">project notices</a> and module sources list credits and licenses.</p></section>' + catalog(data)),
         'future.html': ('Future projects', 'Research into desktop effects and live sound processing.', intro('Future projects', 'Research', 'Experiments in circuit profiling, running LLFX in a DAW, time stretching and analog percussion modeling.') + sections['future']),
         'workbench.html': ('Workbench', 'Notes on designing and playing the instruments.', intro('Workbench', 'Laboratory notes', 'Design notes on speech synthesis, musical articulation and audio processing.') + '<section class="wrap workbench-index" aria-label="All notes">' + note_links() + '</section>'),
         **NOTES,
