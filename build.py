@@ -141,7 +141,7 @@ def wordmark(name):
     return '<span class="llfx-wordmark">LLFX</span>' if name == 'LLFX' else name
 
 
-COMPUTE_TAGLINE = '<a href="#audio-engine">0.792&nbsp;ms</a> analog latency · 3 effects at 48&nbsp;kHz'
+COMPUTE_TAGLINE = '<a href="#audio-engine">0.792&nbsp;ms</a> analog latency'
 
 
 def project_row(name, category, description, url):
