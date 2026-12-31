@@ -303,7 +303,7 @@ def catalog(data):
 
 def build():
     data = validate(json.loads(SNAPSHOT.read_text()))
-    module_count, basic, version = data['total'], len(data['basic']), release_label(data)
+    module_count, version = data['total'], release_label(data)
     label = f'COMPUTE {version}' if version else 'COMPUTE'
     sections = project_sections(data)
     stimm = intro('STIMMVERK', 'VST3 instrument', 'STIMMVERK is a free vocal and speech synthesizer VST3 for Windows x64. Type a line, play one syllable per note or let a whole choir sing the words. Its voices draw on vintage speech chips and the Votrax VS-6.',
@@ -318,8 +318,7 @@ def build():
     compute += pedal_filmstrip() + sections['live'] + sections['install'] + sections['news'] + sections['status']
     llfx = intro('LLFX', 'Effects library',
                  'LLFX is the native effects format for <a href="compute.html">COMPUTE</a> on the M-VAVE Black Box. Each module contains the audio processing code and its controls. Install, update or remove individual effects in Sound Editor without reflashing the pedal.',
-                 f'''<div class="links"><a href="#highlights">Highlights ↓</a><a href="#catalog">Official catalog ↓</a><a href="{COMMUNITY_EDITOR}">Community α ↗</a><a href="{EDITOR}#library">Sound Editor ↗</a><a href="{INSTALLER}demo.html">Demo Editor ↗</a><a href="{COMPUTE}/tree/main/sdk/llfx">LLFX SDK ↗</a></div>
-<p class="attribution">{label} supports {module_count} effects in the Official library. The optional <a href="compute.html#basic-pack">Basic Pack</a> includes {basic}. To add one, open Library, select the module and install it, then add it to your chain. Each instance has its own settings and processing state. <a href="note-llfx.html">How LLFX works →</a></p>''')
+                 f'''<div class="links"><a href="#highlights">Highlights ↓</a><a href="#catalog">Official catalog ↓</a><a href="{COMMUNITY_EDITOR}">Community α ↗</a><a href="{EDITOR}#library">Sound Editor ↗</a><a href="{INSTALLER}demo.html">Demo Editor ↗</a><a href="{COMPUTE}/tree/main/sdk/llfx">LLFX SDK ↗</a></div>''')
     active = {m['name'] for m in data['modules']}
     features = ''.join(
         f'<article class="module-feature"><div><p class="eyebrow">{kind}</p><h3>{name}</h3></div>'

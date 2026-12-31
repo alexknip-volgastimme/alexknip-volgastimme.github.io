@@ -40,15 +40,16 @@ class Publication(unittest.TestCase):
             self.assertEqual(author['sameAs'], 'https://www.youtube.com/@alexknip')
             self.assertIn(f'<a href="{author["sameAs"]}">YouTube</a>', html.split('<footer')[1])
             if file.name in ('compute.html', 'llfx.html', 'index.html'):
-                if release_label(data):
-                    self.assertIn(data['version'], html.split('<main')[1])
-                else:
-                    self.assertNotIn(data['version'], html.split('<main')[1])
                 if file.name == 'llfx.html':
                     self.assertIn('?source=community#library', html)
+                    self.assertIn('LLFX SDK ↗</a></div></header><section class="wrap selected-modules" id="highlights">', html)
                     self.assertNotIn('id="community"', html)
                     self.assertNotIn('The library includes original COMPUTE effects', html)
                 else:
+                    if release_label(data):
+                        self.assertIn(data['version'], html.split('<main')[1])
+                    else:
+                        self.assertNotIn(data['version'], html.split('<main')[1])
                     self.assertIn('Community Library α', html.split('<main')[1])
                     self.assertNotIn('llfx.html#community', html)
                 self.assertIn(str(data['total']), html.split('<main')[1])
