@@ -10,7 +10,7 @@ import unittest
 from xml.etree import ElementTree
 
 from build import ROOT, canonical_url
-from editorial import release_label
+from editorial import release_label, SUPPORT_MENU
 from distribution import SITE, SNAPSHOT, refresh, snapshot, validate
 
 
@@ -59,6 +59,8 @@ class Publication(unittest.TestCase):
                 self.assertIn(f'<meta name="author" content="{credit}">', html)
                 self.assertNotIn('ALEX KNIP', html.split('<title>')[1].split('</title>')[0].upper())
                 body, footer = html.split('<body>')[1].split('<footer')
+                intro = body.split('<main')[1].split('</header>')[0]
+                self.assertIn(f'<div class="hero-actions">{SUPPORT_MENU}</div><div class="links">', intro)
                 self.assertNotIn('ALEX KNIP', body.split('<main')[1].split('</header>')[0].upper())
                 self.assertNotIn(credit, body)
                 self.assertIn(credit, footer)
