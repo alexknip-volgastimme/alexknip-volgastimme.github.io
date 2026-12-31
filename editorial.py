@@ -59,10 +59,9 @@ def note_links(files=NOTE_ORDER):
 
 MODULES = [
     ("PITSCHMASCHINE", "Pitch / sequencing", "Polyphonic and classic mono pitch shifting with an editable pitch sequencer, tempo, attack retrigger and momentary foot-controlled glide.", "pitschmaschine"),
-    ("STEREO VCF", "Envelope filter / stereo modulation", "Put the filter after a drive, choose LP24 and turn up ENV. The envelope follows your clean input, so picking harder still opens the filter even with the drive turned all the way up. Sync the LFO to the song and raise WIDTH to offset the left and right sweeps.", "stereo-vcf.c"),
     ("AMPERE DISTORTION", "Circuit Profiling · original design", "A measurement-based model of a one-off, hand-built distortion pedal. Its asymmetric clipping and response to picking dynamics follow the original circuit.", "ampere-distortion"),
-    ("SYNFORMER24", "Multiband synthesis", "An experimental 24-band waveshaping and approximate resynthesis instrument, with per-band oscillatory release, drift and a resonant filter. It follows the spectrum rather than detecting individual notes.", "POLY24.md"),
     ("AMP MODELING", "Guitar amplifiers", "Hardware-based models of the Marshall JVM, Mesa/Boogie Dual Rectifier, Peavey 5150 and Bogner Ecstasy capture the character of their preamp channels and power stages.", None),
+    ("SYNFORMER24", "Multiband synthesis", "An experimental 24-band waveshaping and approximate resynthesis instrument, with per-band oscillatory release, drift and a resonant filter. It follows the spectrum rather than detecting individual notes.", "POLY24.md"),
     ("MUFF PRO", "Circuit Profiling · original design", "Based on a modified Sovtek Big Muff, with two interacting clipping stages, a measured RAT-style filter, optional Sovtek tone stack and a separate dry blend.", "MUFF-PRO.md"),
     ("NEBELMASCHINE", "Granular / freeze", "A stereo cloud of up to 48 overlapping grains. Density, pitch, grain position, reverse probability, pan and regenerative feedback shape the texture; freeze can be held or latched.", "nebelmaschine"),
     ("MISTRESS", "Circuit Profiling · flanger", "Based on measurements of an analog flanger pedal. Swept bucket-brigade-style delay, resonant feedback, a fixed Filter mode, Manual and optional stereo movement.", "ELADY.md"),
@@ -83,6 +82,7 @@ MODULES = [
     ("RED LLAMA", "Circuit Profiling · CMOS overdrive", "A native circuit model of the CMOS-based Red Llama overdrive, fitted and tested against published measurements of a physical Musikding DIY clone. Version 2 uses 2× oversampling for both nonlinear stages.", "red-llama.c"),
     ("TRANSPOSE", "Polyphonic pitch", "Shift a chord up or down by up to an octave, with an attack control and dry/wet blend.", "transpose.json"),
     ("CHORUS ENSEMBLE", "Multi-voice modulation", "Up to six voices driven by one LFO, with DECOUPLE for phase and delay spread, feedback, stereo width, tone and a clean low-frequency band.", "CHORUS-ENSEMBLE.md"),
+    ("STEREO VCF", "Envelope filter / stereo modulation", "Put the filter after a drive, choose LP24 and turn up ENV. The envelope follows your clean input, so picking harder still opens the filter even with the drive turned all the way up. Sync the LFO to the song and raise WIDTH to offset the left and right sweeps.", "stereo-vcf.c"),
     ("ROTOVIBE", "Optical modulation", "Optical Uni-Vibe-inspired chorus and vibrato, with foot-controlled speed changes, ramp and optional stereo movement.", "optical-vibe.json"),
     ("MIC PRE", "Vocal / utility", "Clean digital gain up to +48 dB, a single vocal EQ control voiced for a dynamic microphone such as the SM58, and adjustable compression.", "mic-pre.json"),
 ]
