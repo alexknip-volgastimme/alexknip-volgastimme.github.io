@@ -44,7 +44,13 @@ class Publication(unittest.TestCase):
                     self.assertIn(data['version'], html.split('<main')[1])
                 else:
                     self.assertNotIn(data['version'], html.split('<main')[1])
-                self.assertIn('Community Library α', html.split('<main')[1])
+                if file.name == 'llfx.html':
+                    self.assertIn('?source=community#library', html)
+                    self.assertNotIn('id="community"', html)
+                    self.assertNotIn('The library includes original COMPUTE effects', html)
+                else:
+                    self.assertIn('Community Library α', html.split('<main')[1])
+                    self.assertNotIn('llfx.html#community', html)
                 self.assertIn(str(data['total']), html.split('<main')[1])
             if file.name == 'compute.html':
                 app = next(item for item in graph if item['@type'] == 'SoftwareApplication')

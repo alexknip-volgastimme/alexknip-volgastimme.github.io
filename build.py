@@ -320,7 +320,6 @@ def build():
                  'LLFX is the native effects format for <a href="compute.html">COMPUTE</a> on the M-VAVE Black Box. Each module contains the audio processing code and its controls. Install, update or remove individual effects in Sound Editor without reflashing the pedal.',
                  f'''<div class="links"><a href="#highlights">Highlights ↓</a><a href="#catalog">Official catalog ↓</a><a href="{COMMUNITY_EDITOR}">Community α ↗</a><a href="{EDITOR}#library">Sound Editor ↗</a><a href="{INSTALLER}demo.html">Demo Editor ↗</a><a href="{COMPUTE}/tree/main/sdk/llfx">LLFX SDK ↗</a></div>
 <p class="attribution">{label} supports {module_count} effects in the Official library. The optional <a href="compute.html#basic-pack">Basic Pack</a> includes {basic}. To add one, open Library, select the module and install it, then add it to your chain. Each instance has its own settings and processing state. <a href="note-llfx.html">How LLFX works →</a></p>''')
-    llfx += sections['community']
     active = {m['name'] for m in data['modules']}
     features = ''.join(
         f'<article class="module-feature"><div><p class="eyebrow">{kind}</p><h3>{name}</h3></div>'
@@ -335,7 +334,7 @@ def build():
         'compute.html': ('COMPUTE — M-VAVE Black Box Custom Firmware',
                          f'{label} for M-VAVE Black Box. Build a low-latency guitar or bass rig with {module_count} official effects and Community Library α.',
                          compute),
-        'llfx.html': ('LLFX — COMPUTE Effects Library', f'Explore {module_count} official effects for COMPUTE, install independent effects from Community Library α or build your own with the LLFX SDK.', llfx + '<section class="wrap selected-modules" id="highlights"><h2>LLFX highlights</h2>' + features + f'<p class="attribution">The library includes original COMPUTE effects and adaptations from EttoreBox and OpenPocket. NEBELMASCHINE uses the NEBULA granular core. The <a href="{COMPUTE}/blob/main/NOTICE.md">project notices</a> and module sources list credits and licenses.</p></section>' + catalog(data)),
+        'llfx.html': ('LLFX — COMPUTE Effects Library', f'Explore {module_count} official effects for COMPUTE, install independent effects from Community Library α or build your own with the LLFX SDK.', llfx + '<section class="wrap selected-modules" id="highlights"><h2>LLFX highlights</h2>' + features + '</section>' + catalog(data)),
         'future.html': ('Future projects', 'Research into desktop effects and live sound processing.', intro('Future projects', 'Research', 'Experiments in circuit profiling, running LLFX in a DAW, time stretching and analog percussion modeling.') + sections['future']),
         'workbench.html': ('Workbench', 'Notes on designing and playing the instruments.', intro('Workbench', 'Laboratory notes', 'Design notes on speech synthesis, musical articulation and audio processing.') + '<section class="wrap workbench-index" aria-label="All notes">' + note_links() + '</section>'),
         **NOTES,

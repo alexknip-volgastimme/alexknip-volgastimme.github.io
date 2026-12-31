@@ -135,11 +135,7 @@ def project_sections(data):
     compute += section('Community Library α', f'''
 <p>Try effects by independent developers directly on your Black Box. In Sound Editor, open <strong>Library</strong> and switch from <strong>Official</strong> to <strong>Community α</strong>. Pick an effect, choose <strong>Install</strong>, then <strong>Add</strong> to play it in your rig.</p>
 <p>Each effect comes with its own controls for the pedal and editor. You can install it without reflashing the pedal or creating an account.</p>
-<div class="links"><a href="{COMMUNITY_EDITOR}">Browse Community Library ↗</a><a href="llfx.html#community">Build and share an effect →</a></div>''', 'community')
-    community = section('Community Library α', f'''
-<p>Search by effect, category or developer. Open <strong>Details</strong> to check memory use and follow the link to the developer’s project. Community effects may be experimental.</p>
-<p>Building your own effect? Start with the stereo trim example in the submission guide. Define the controls once for the pedal and Sound Editor, test the sound in COMPUMULATOR and submit your source for review.</p>
-<div class="links"><a href="{COMMUNITY_EDITOR}">Browse Community Library ↗</a><a href="{COMMUNITY}/blob/main/CONTRIBUTING.md">Submit an effect ↗</a><a href="{COMMUNITY}/issues/new?template=suggest-an-effect.yml">Suggest an effect ↗</a></div>''', 'community')
+<div class="links"><a href="{COMMUNITY_EDITOR}">Browse Community Library ↗</a><a href="{COMMUNITY}/blob/main/CONTRIBUTING.md">Build and share an effect ↗</a></div>''', 'community')
     rig = section('Build a signal chain', f'''
 <p>For bass, split the signal before a fuzz. Keep one path clean, put <strong>MUFF PRO</strong> on the other and blend both at <strong>MERGE</strong>. The clean path keeps the attack and low end intact.</p>
 <p>A chain holds up to 16 effects in series or 14 with SPLIT and MERGE, depending on processing power and memory. The <a href="{EDITOR}#library">Official library</a> offers {total} effects you can install individually. The optional Basic Pack includes {basic}.</p>
@@ -185,4 +181,4 @@ def project_sections(data):
     future += section('Circuit Profiling', '<p>We’re extending Circuit Profiling to more guitar and bass hardware. The first drive, amp and chorus models are already in the <a href="llfx.html#highlights">LLFX library</a>.</p><p><a href="compute.html#circuit-profiling">Circuit Profiling →</a></p>')
     future += section('Time stretching', f'<p>STRECKWERK explores the artifacts of stretching a note during live playing. The existing <a href="{COMPUTE}/tree/main/modules/pedal-effects/streckwerk">LLFX implementation</a> captures a short fragment on the attack and plays it back as a loop or a granular stretch.</p>')
     future += section('Analog modeling drum machine', '<p>An analog-modeling drum machine built around an original resynthesis engine, with adjustable drum sounds and pattern sequencing.</p>')
-    return {'news': news, 'community': community, 'stimm': stimm, 'compute': compute, 'rig': rig, 'live': live, 'install': install, 'status': status, 'future': future}
+    return {'news': news, 'stimm': stimm, 'compute': compute, 'rig': rig, 'live': live, 'install': install, 'status': status, 'future': future}
