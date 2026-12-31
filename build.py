@@ -310,7 +310,7 @@ def build():
                   f'<div class="links"><a href="{MANUAL}">Player’s manual ↗</a><a href="{STIMM}#downloads">Downloads ↗</a></div>')
     stimm_demo = '''<div class="wrap" id="sound-demo" style="max-width:1000px;margin-bottom:clamp(36px,5vw,80px)"><iframe src="https://www.youtube-nocookie.com/embed/Klf36G87PGs" title="STIMMVERK sound demo" width="560" height="315" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe></div>'''
     compute = intro('COMPUTE', 'Firmware / M-VAVE Black Box',
-                    'Free, open-source firmware for guitar and bass. Build a rig from individual effects, play it on the Black Box and share your own designs through Community Library α.',
+                    'Free, open-source firmware for the M-VAVE Black Box. Build your own signal chains, switch scenes on stage and share effects through Community Library α.',
                     f'''<div class="links"><a href="{INSTALLER}">Install {label} ↗</a><a href="{INSTALLER}demo.html">Try the demo ↗</a><a href="#release">What’s new ↓</a><a href="llfx.html">LLFX library →</a><a href="{EDITOR}">Sound Editor ↗</a><a href="{COMPUTE}/blob/main/docs/LLP.md#pedal">Player’s guide ↗</a><a href="{COMPUTE}">Source ↗</a></div>''')
     compute += figure('compute-hero.webp', 'Illustration of the COMPUTE interface on a Black Box pedal', (560,420), 'pedal-panel')
     compute += sections['news'] + sections['compute'] + effects_preview() + sections['rig']
