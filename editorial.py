@@ -6,10 +6,12 @@ Product chapters and Workbench notes share the same page layout.
 
 from html import escape
 
-from distribution import EDITOR, INSTALLER
+from distribution import EDITOR, INSTALLER, protocol
 
 STIMM = 'https://github.com/alexknip-volgastimme/stimmverk-downloads'
 COMPUTE = 'https://github.com/alexknip-volgastimme/compute-blackbox'
+COMMUNITY = 'https://github.com/alexknip-volgastimme/COMPUTE-community'
+COMMUNITY_EDITOR = EDITOR + '?source=community#library'
 MANUAL = STIMM + '/blob/main/manual/USAGE.en.md'
 HISTORY = 'https://www.juliensauctions.com/en/articles/florian-schneider-new-documents-reveal-the-dna-of-robot-pop'
 SUPPORT = 'https://t.me/tribute/app?startapp=dVJH'
@@ -17,6 +19,12 @@ BOOSTY = 'https://boosty.to/volgastimme/donate'
 SUPPORT_MENU = f'''<details class="support-menu"><summary><span>Donate</span> Support VOLGASTIMME</summary>
 <div class="support-options"><a href="{SUPPORT}" aria-label="Tribute via Telegram">Tribute<img src="assets/telegram.svg" width="18" height="18" alt=""></a><a href="{BOOSTY}">Boosty<img src="assets/web.svg" width="18" height="18" alt=""></a></div></details>'''
 
+
+
+def release_label(data):
+    # A cached pre-release catalog cannot establish which build is Current.
+    version = data['version']
+    return version if protocol(version) >= (0, 9, 9) else None
 
 
 def section(heading, text, anchor=''):
@@ -30,8 +38,15 @@ def note(title, lead, body, links):
 
 NOTES = {
     'note-vs6.html': note('Reconstructing the Votrax VS-6', 'Tuning a five-stage vocal tract against recordings of the original instrument.', '''<p>The VS-6 used a five-stage analogue resonator tract. STIMMVERK’s VT06 model reconstructs that signal path from Richard Gagnon’s patent; VT06HF extends the bandwidth and uses a different output EQ.</p><p>The player’s manual describes using recordings to tune the resonances, their movement and the consonants. In a German count, a slightly longer hiss in <em>zwei</em> can shift the vowel against the beat. In <em>drei</em>, the second formant rises over roughly 10–20 milliseconds: measurements located the transition, with the final adjustment made by ear.</p><p>Florian Schneider’s correspondence with Gagnon also describes sending another musical source through a speech synthesizer’s vocal tract. That idea informed STIMMVERK’s EXT INPUT, where an incoming sound supplies the carrier and harmony.</p>''', [('Player’s manual', MANUAL+'#how-the-models-were-developed'), ('Letters and diagrams', HISTORY)]),
-    'note-latency.html': note('Audio latency in COMPUTE', 'Measuring the delay between the pedal’s input and output.', '''<p>COMPUTE processes audio at 48 kHz. Its MINIMAL policy adapts the DMA setting to the active graph, while FIXED offers a choice of frame counts. Compatible synchronous modules process the current block; some wet paths and algorithms have different timing requirements.</p><p>The buffer size determines how many samples the engine handles at a time. A pitch shifter may also need to collect a window of sound before it can return a note. Measuring from the analogue input to the analogue output includes that processing time and the delay through both converters.</p><p>One preliminary hardware measurement reported 38 samples, or 0.792 ms, with three effects active at 48 kHz and DMA8, after subtracting the RME reference offset. All four test impulses returned the same delay. Changing the chain or the DMA setting changes the result. Hardware testing continues.</p>''', [('COMPUTE README', COMPUTE+'#ll-modular-engine'), ('Bench records', COMPUTE+'/blob/main/docs/BENCH.md')]),
-    'note-llfx.html': note('The LLFX module format', 'How the pedal loads an effect and exposes its controls.', '''<p>An LLFX package carries a native effect implementation together with controls and parameter descriptors. The host loads compatible executable code, allocates state for each instance and exposes its controls on the pedal and in the browser editor.</p><p>Modules can be installed, updated and removed independently of the firmware. The engine checks compatibility and available resources; the number of effects in the catalog is not the number that can necessarily run in one chain.</p><p>LLFX is distinct from an effect preset or a model capture. Micro presets recall settings for a compatible module, while LLP presets describe a complete rig. The library includes original work alongside effects adapted from other projects; the source tree records their licenses and credits.</p>''', [('LLFX SDK', COMPUTE+'/tree/main/sdk/llfx'), ('COMPUTE README', COMPUTE+'#llfx--the-effects-library'), ('Credits and licenses', COMPUTE+'/blob/main/NOTICE.md')]),
+    'note-latency.html': note('Audio latency in COMPUTE', 'Measuring the delay between the pedal’s input and output.', '''<p>Pick a string and listen for the attack. The time it takes to travel from the analog input to the analog output includes conversion at both ends, buffering and any delay introduced by the effects.</p>
+<h2>How long does a note take?</h2>
+<p>At 48 kHz, each sample lasts about 21 microseconds. In a hardware test with three effects active and an eight-frame buffer, all four impulses reached the output 38 samples later. That’s <strong>0.792 ms</strong> after subtracting the delay of the RME reference path.</p>
+<p>Drives and filters can process the same block in sequence. A pitch shifter may need to collect part of a note first. The BASE LATENCY readout describes the engine’s contribution, so the complete rig can take longer.</p>
+<h2>What happens between presets?</h2>
+<p>A gap when changing rigs is a separate measurement. A demanding preset may need a larger buffer. On Legacy hardware, COMPUTE can now keep the audio clock running through that change.</p>
+<p>We recorded a continuous tone through a Black Box Legacy with an RME Fireface UCX. In the through path, changing from eight to sixteen frames interrupted the output for an average of 45 ms with the earlier method and 4 ms with the new one. Going back took 45.78 ms and 3 ms respectively.</p>
+<p>These figures isolate the buffer change during development of 0.9.9-alpha. Loading effects and preparing a new chain can add time. MINIMAL waits for a pause in your playing before automatically reducing the buffer.</p>''', [('COMPUTE README', COMPUTE+'#ll-modular-engine'), ('Bench records', COMPUTE+'/blob/main/docs/BENCH.md')]),
+    'note-llfx.html': note('The LLFX module format', 'How the pedal loads an effect and exposes its controls.', '''<p>An LLFX package carries a native effect implementation together with controls and parameter descriptors. The host loads compatible executable code, allocates state for each instance and exposes its controls on the pedal and in the browser editor.</p><p>Modules can be installed, updated and removed independently of the firmware. The engine checks compatibility and available resources; the number of effects in the catalog is not the number that can necessarily run in one chain.</p><p>LLFX is distinct from an effect preset or a model capture. Micro presets recall settings for a compatible module, while LLP presets describe a complete rig. The library includes original work alongside effects adapted from other projects; the source tree records their licenses and credits.</p>''', [('Community Library α', COMMUNITY_EDITOR), ('Submit an effect', COMMUNITY+'/blob/main/CONTRIBUTING.md'), ('LLFX SDK', COMPUTE+'/tree/main/sdk/llfx'), ('COMPUTE README', COMPUTE+'#llfx--the-effects-library'), ('Credits and licenses', COMPUTE+'/blob/main/NOTICE.md')]),
     'note-articulation.html': note('Articulation and polyphony in STIMMVERK', 'Playing a phrase syllable by syllable and spreading a chord across voices.', '''<p>In syllable mode, each keystroke advances to the next syllable and a held note can sustain its vowel. SPEAK can run a phrase while a key is held; NEWSPEAK advances phoneme by phoneme. Chord entrances can share or restart articulation according to the selected mode.</p><p>Unison lets several voice layers share a note. Choir staggers their consonant entrances, Detune spreads their pitches, and Image places them across the stereo field. A word beginning with an <em>s</em> makes the timing especially audible before the voices settle into a vowel.</p><p>Shift moves the vocal formants without changing the played melody. In MIDI CH2 mode, one MIDI part controls articulation while another supplies harmony, so a chord can change within a held vowel.</p>''', [('Player’s manual', MANUAL+'#text-and-performance'), ('Sound controls', MANUAL+'#sound-controls'), ('MIDI CH2', MANUAL+'#midi-ch2')]),
 }
 
@@ -44,6 +59,7 @@ def note_links(files=NOTE_ORDER):
 
 MODULES = [
     ("PITSCHMASCHINE", "Pitch / sequencing", "Polyphonic and classic mono pitch shifting with an editable pitch sequencer, tempo, attack retrigger and momentary foot-controlled glide.", "pitschmaschine"),
+    ("STEREO VCF", "Envelope filter / stereo modulation", "Put the filter after a drive, choose LP24 and turn up ENV. The envelope follows your clean input, so picking harder still opens the filter even with the drive turned all the way up. Sync the LFO to the song and raise WIDTH to offset the left and right sweeps.", "stereo-vcf.c"),
     ("AMPERE DISTORTION", "Circuit Profiling · original design", "A measurement-based model of a one-off, hand-built distortion pedal. Its asymmetric clipping and response to picking dynamics follow the original circuit.", "ampere-distortion"),
     ("SYNFORMER24", "Multiband synthesis", "An experimental 24-band waveshaping and approximate resynthesis instrument, with per-band oscillatory release, drift and a resonant filter. It follows the spectrum rather than detecting individual notes.", "POLY24.md"),
     ("AMP MODELING", "Guitar amplifiers", "Hardware-based models of the Marshall JVM, Mesa/Boogie Dual Rectifier, Peavey 5150 and Bogner Ecstasy capture the character of their preamp channels and power stages.", None),
@@ -91,16 +107,21 @@ def project_sections(data):
 
     stimm += section('Press', '''<p><a href="https://bedroomproducersblog.com/2026/12/17/stimmverk-vocal-synth/">Bedroom Producers Blog ↗</a><br>Play Kraftwerk-style robot vocals with STIMMVERK, a FREE synth for Windows</p><p><a href="https://www.gearnews.com/stimmverk-free-plugins/">Gearnews ↗</a><br>Free Plugins of the Week · STIMMVERK, VORLAN, loadNgo</p>''', 'press')
 
-    version, total, basic = data['version'], data['total'], len(data['basic'])
+    version, total, basic = release_label(data), data['total'], len(data['basic'])
     names = {m['id']: escape(m['name']) for m in data['modules']}
     contents = ', '.join(names[i] for i in data['basic'])
     docs = COMPUTE + '/blob/main/docs/'
+    news = section('What’s new in 0.9.9-alpha', '''
+<p><strong>CHAIN</strong> shows up to eight effects in two rows. Turn PARA to move through a longer chain. The display scrolls one row at a time.</p>
+<p><strong>MINIMAL</strong> learns how much processing power your rig needs as you play. When a smaller buffer will work, it waits for a break in the phrase before switching. On Legacy pedals, the audio clock can keep running during a buffer change, shortening the gap between sounds.</p>
+<p>Some demanding rigs can still pause when switching presets or scenes. <a href="note-latency.html">Read the hardware measurements →</a></p>''', 'release')
     compute = section('Experimental sound', '''
 <p><strong>PITSCHMASCHINE</strong> shifts a held chord through a 16-step sequence. With retrigger enabled, each new pick attack starts the pattern again.</p>
 <p>Freeze a chord in <strong>NEBELMASCHINE</strong> and play a melody over the moving grains. The dry signal stays live while the grains spread across the stereo field.</p>
 <p><strong>STRECKWERK</strong> stretches the attack of a note into a sustained pad. <strong>SPEKTRALMASCHINE</strong> rebuilds a sound from up to 32 moving partials. <strong>SYNFORMER24</strong> reshapes the input across 24 bands with waveshaping and a resonant filter.</p>
 <p><a href="llfx.html#highlights">Explore the instruments →</a></p>''', 'experimental-sound')
     compute += section('Circuit Profiling', f'''
+<p><strong>Authentic, yet lightweight.</strong> Pair a modeled amp with CABINET. Its compact filters leave the second core available for other effects.</p>
 <p>Circuit Profiling combines schematics with measurements of real pedals and amplifiers. <strong>CHORUS BBD</strong> follows the uneven sweep of a hand-built analog chorus, right down to the loss of treble at longer delay times. A stereo mode extends the original mono design.</p>
 <p><strong>AMPERE DISTORTION</strong> started as a one-off, hand-built pedal. The model reproduces the original circuit’s asymmetric clipping. GAIN and BASS feed the same clipping stage, so the bass control changes how hard the low strings distort.</p>
 <p>Hardware-based amp models cover clean, crunch and high-gain tones. <strong>PLATFORM</strong> offers three tone stacks for clean sounds and the edge of breakup. <strong>CRUNCH 88 AMP</strong> models the X88R crunch channel. <strong>RECTO AMP</strong> and <strong>PV52 AMP</strong> capture the high-gain character of the Mesa/Boogie Dual Rectifier and Peavey 5150 heads.</p>
@@ -108,12 +129,20 @@ def project_sections(data):
     compute += section('Audio engine &amp; latency', '''
 <p>The 48 kHz LL Modular Engine processes compatible effects in the same audio block. Several drives and filters can run in series without adding a buffer of delay at every stage.</p>
 <p>A hardware test with three effects active and an eight-frame buffer measured <strong>38 samples (0.792 ms)</strong> from analog input to analog output. All four test impulses returned the same result.</p>
-<p>MINIMAL adjusts the buffer to the active chain. A pitch shifter can add delay of its own while gathering enough sound to process a note.</p>
+<p>Choose <strong>MINIMAL</strong> for the quickest response or <strong>AUTO SAFE</strong> for more processing headroom. Sound Editor shows <strong>BASE LATENCY</strong>. Additional effect latency may apply.</p>
 <p><a href="note-latency.html">How latency was measured →</a></p>''', 'audio-engine')
 
+    compute += section('Community Library α', f'''
+<p>Try effects by independent developers directly on your Black Box. In Sound Editor, open <strong>Library</strong> and switch from <strong>Official</strong> to <strong>Community α</strong>. Pick an effect, choose <strong>Install</strong>, then <strong>Add</strong> to play it in your rig.</p>
+<p>Each effect comes with its own controls for the pedal and editor. You can install it without reflashing the pedal or creating an account.</p>
+<div class="links"><a href="{COMMUNITY_EDITOR}">Browse Community Library ↗</a><a href="llfx.html#community">Build and share an effect →</a></div>''', 'community')
+    community = section('Community Library α', f'''
+<p>Search by effect, category or developer. Open <strong>Details</strong> to check memory use and follow the link to the developer’s project. Community effects may be experimental.</p>
+<p>Building your own effect? Start with the stereo trim example in the submission guide. Define the controls once for the pedal and Sound Editor, test the sound in COMPUMULATOR and submit your source for review.</p>
+<div class="links"><a href="{COMMUNITY_EDITOR}">Browse Community Library ↗</a><a href="{COMMUNITY}/blob/main/CONTRIBUTING.md">Submit an effect ↗</a><a href="{COMMUNITY}/issues/new?template=suggest-an-effect.yml">Suggest an effect ↗</a></div>''', 'community')
     rig = section('Build a signal chain', f'''
 <p>For bass, split the signal before a fuzz. Keep one path clean, put <strong>MUFF PRO</strong> on the other and blend both at <strong>MERGE</strong>. The clean path keeps the attack and low end intact.</p>
-<p>A chain holds up to 16 effects in series or 14 with SPLIT and MERGE, depending on processing power and memory. Each effect installs separately from the <a href="{EDITOR}#library">LLFX library</a> of {total} effects. The optional Basic Pack includes {basic}.</p>
+<p>A chain holds up to 16 effects in series or 14 with SPLIT and MERGE, depending on processing power and memory. The <a href="{EDITOR}#library">Official library</a> offers {total} effects you can install individually. The optional Basic Pack includes {basic}.</p>
 <details id="basic-pack"><summary>What’s in the Basic Pack?</summary><p>{contents}.</p></details>''')
     rig += section('Sound Editor', f'''
 <p>Drag effects between parallel paths, edit individual steps in a pitch sequence and switch scenes in the browser. Connect the pedal over USB or Bluetooth. <a href="{EDITOR}#copilot">Copilot</a> keeps performance controls together on one screen.</p>
@@ -134,10 +163,13 @@ def project_sections(data):
 <p>Move the cabinet resonances up or down with <strong>SHIFT</strong>. Add low-end punch with <strong>THUMP</strong>, brighten the top end with <strong>AIR</strong> and trim the lows with <strong>LOW CUT</strong>. Dial in stereo room reflections with adjustable width and pre-delay.</p>
 <p><strong>CAB IR</strong> loads speaker impulse responses. The experimental Neural Amp Modeler (NAM) module plays compatible 48 kHz A2-Lite captures. Import files locally or connect Sound Editor to TONE3000. Installed captures and impulses work offline.</p>
 <p><a href="{COMPUTE}#models-and-impulses">Model compatibility ↗</a></p>''')
+    label = f'COMPUTE {version}' if version else 'COMPUTE'
+    options = '<p>Choose <strong>Current</strong> for 0.9.9-alpha or <strong>Previous</strong> for 0.9.7.</p>' if version in (None, '0.9.9-alpha') else ''
     install = section('Install COMPUTE', f'''
-<p>One installer covers both revisions of the M-VAVE Black Box. Connect the pedal over USB and open the installer in desktop Chrome or Edge. Choose <strong>Connect</strong>, allow MIDI and SysEx access, then select <strong>Install COMPUTE</strong>. The installer detects the revision and selects the latest firmware automatically.</p>
+{options}
+<p>The installer automatically detects Legacy and Modern Black Box revisions. Connect the pedal over USB and open the installer in desktop Chrome or Edge. Choose <strong>Connect</strong>, allow MIDI and SysEx access, then select <strong>Install COMPUTE</strong>.</p>
 <p>Keep USB and power connected until verification finishes.</p>
-<div class="links"><a href="{INSTALLER}">Install COMPUTE {version} ↗</a><a href="{COMPUTE}">Source code ↗</a></div>''', 'development')
+<div class="links"><a href="{INSTALLER}">Install {label} ↗</a><a href="{COMPUTE}">Source code ↗</a></div>''', 'development')
 
     questions = [
         ('How many effects fit on the pedal?', 'Capacity depends on the size of the effects, banks, impulses and models. The Memory tab in Sound Editor shows the available space.'),
@@ -153,4 +185,4 @@ def project_sections(data):
     future += section('Circuit Profiling', '<p>We’re extending Circuit Profiling to more guitar and bass hardware. The first drive, amp and chorus models are already in the <a href="llfx.html#highlights">LLFX library</a>.</p><p><a href="compute.html#circuit-profiling">Circuit Profiling →</a></p>')
     future += section('Time stretching', f'<p>STRECKWERK explores the artifacts of stretching a note during live playing. The existing <a href="{COMPUTE}/tree/main/modules/pedal-effects/streckwerk">LLFX implementation</a> captures a short fragment on the attack and plays it back as a loop or a granular stretch.</p>')
     future += section('Analog modeling drum machine', '<p>An analog-modeling drum machine built around an original resynthesis engine, with adjustable drum sounds and pattern sequencing.</p>')
-    return {'stimm': stimm, 'compute': compute, 'rig': rig, 'live': live, 'install': install, 'status': status, 'future': future}
+    return {'news': news, 'community': community, 'stimm': stimm, 'compute': compute, 'rig': rig, 'live': live, 'install': install, 'status': status, 'future': future}

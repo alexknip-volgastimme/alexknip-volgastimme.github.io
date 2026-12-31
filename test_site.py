@@ -10,6 +10,7 @@ import unittest
 from xml.etree import ElementTree
 
 from build import ROOT, canonical_url
+from editorial import release_label
 from distribution import SITE, SNAPSHOT, refresh, snapshot, validate
 
 
@@ -39,7 +40,11 @@ class Publication(unittest.TestCase):
             self.assertEqual(author['sameAs'], 'https://www.youtube.com/@alexknip')
             self.assertIn(f'<a href="{author["sameAs"]}">YouTube</a>', html.split('<footer')[1])
             if file.name in ('compute.html', 'llfx.html', 'index.html'):
-                self.assertIn(data['version'], html.split('<main')[1])
+                if release_label(data):
+                    self.assertIn(data['version'], html.split('<main')[1])
+                else:
+                    self.assertNotIn(data['version'], html.split('<main')[1])
+                self.assertIn('Community Library α', html.split('<main')[1])
                 self.assertIn(str(data['total']), html.split('<main')[1])
             if file.name == 'compute.html':
                 app = next(item for item in graph if item['@type'] == 'SoftwareApplication')
@@ -55,15 +60,25 @@ class Publication(unittest.TestCase):
                     self.assertEqual(nodes[item['creator']['@id']]['name'], 'Alex Knip')
                     self.assertEqual(nodes[item['publisher']['@id']]['name'], 'VOLGASTIMME')
                 self.assertEqual(app['sameAs'], nodes[url + '#source']['codeRepository'])
-                self.assertEqual(app['softwareVersion'], data['version'])
+                self.assertEqual(app.get('softwareVersion'), release_label(data))
+                self.assertIn('Authentic, yet lightweight.', html)
+                self.assertIn('?source=community#library', html)
+                if app.get('softwareVersion') in (None, '0.9.9-alpha'):
+                    self.assertIn('<strong>Previous</strong> for 0.9.7', html)
                 self.assertIn(f"Basic Pack includes {len(data['basic'])}", html)
                 headings = re.findall(r'<h2>(.*?)</h2>', html)
-                self.assertEqual(headings[:3], [
-                    'Experimental sound', 'Circuit Profiling', 'Audio engine &amp; latency'])
+                self.assertEqual(headings[:5], [
+                    'What’s new in 0.9.9-alpha', 'Experimental sound', 'Circuit Profiling',
+                    'Audio engine &amp; latency', 'Community Library α'])
                 self.assertNotRegex(html, r'\bLIB[56]\b|Migration Tool|Restore Stock')
             if file.name == 'llfx.html':
                 self.assertEqual(html.count('scope="row"'), sum(m['origin'] == 'COMPUTE' for m in data['modules']))
                 self.assertNotRegex(html.lower(), 'organoid|zerfallmaschine')
+
+    def test_release_labels(self):
+        self.assertIsNone(release_label({'version': '0.9.6'}))
+        for version in ('0.9.9-alpha', '0.9.9', '0.10.0', '1.0.0'):
+            self.assertEqual(release_label({'version': version}), version)
 
     def test_refresh_and_fallback(self):
         def encoded(obj):
