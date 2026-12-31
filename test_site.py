@@ -53,14 +53,15 @@ class Publication(unittest.TestCase):
                     self.assertIn('Community Library α', html.split('<main')[1])
                     self.assertNotIn('llfx.html#community', html)
                 self.assertIn(str(data['total']), html.split('<main')[1])
+            if file.name in ('compute.html', 'stimmverk.html'):
+                intro = html.split('<main')[1].split('</header>')[0]
+                self.assertIn(f'<div class="hero-actions">{SUPPORT_MENU}</div><div class="links">', intro)
             if file.name == 'compute.html':
                 app = next(item for item in graph if item['@type'] == 'SoftwareApplication')
                 credit = 'VOLGASTIMME / ALEX KNIP'
                 self.assertIn(f'<meta name="author" content="{credit}">', html)
                 self.assertNotIn('ALEX KNIP', html.split('<title>')[1].split('</title>')[0].upper())
                 body, footer = html.split('<body>')[1].split('<footer')
-                intro = body.split('<main')[1].split('</header>')[0]
-                self.assertIn(f'<div class="hero-actions">{SUPPORT_MENU}</div><div class="links">', intro)
                 self.assertNotIn('ALEX KNIP', body.split('<main')[1].split('</header>')[0].upper())
                 self.assertNotIn(credit, body)
                 self.assertIn(credit, footer)

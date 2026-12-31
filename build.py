@@ -307,7 +307,7 @@ def build():
     label = f'COMPUTE {version}' if version else 'COMPUTE'
     sections = project_sections(data)
     stimm = intro('STIMMVERK', 'VST3 instrument', 'STIMMVERK is a free vocal and speech synthesizer VST3 for Windows x64. Type a line, play one syllable per note or let a whole choir sing the words. Its voices draw on vintage speech chips and the Votrax VS-6.',
-                  f'<div class="links"><a href="{MANUAL}">Player’s manual ↗</a><a href="{STIMM}#downloads">Downloads ↗</a></div>')
+                  f'<div class="hero-actions">{SUPPORT_MENU}</div><div class="links"><a href="{MANUAL}">Player’s manual ↗</a><a href="{STIMM}#downloads">Downloads ↗</a></div>')
     stimm_demo = '''<div class="wrap" id="sound-demo" style="max-width:1000px;margin-bottom:clamp(36px,5vw,80px)"><iframe src="https://www.youtube-nocookie.com/embed/Klf36G87PGs" title="STIMMVERK sound demo" width="560" height="315" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe></div>'''
     compute = intro('COMPUTE', 'Firmware / M-VAVE Black Box',
                     'Free, open-source firmware for the M-VAVE Black Box. Build your own signal chains, switch scenes on stage and share effects through Community Library α.',
